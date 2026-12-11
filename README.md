@@ -1,15 +1,8 @@
-# Landing Page — Template de Captura de Leads
+# Landing Pages
 
-Página única, rápida e pronta para celular, para captar leads por formulário e WhatsApp.
+Cada pasta é uma landing page completa e independente.
 
-**Quer adaptar para a sua empresa? Não precisa programar.**
-Tudo (textos, cores, foto, WhatsApp e destino dos leads) se configura em um arquivo só: `src/config.ts`.
+- template-base: modelo limpo para copiar a cada projeto novo
+- regulariza-sp: regularização de imóveis em São Paulo
 
-Leia o passo a passo completo em [GUIA-DE-CONFIGURACAO.md](GUIA-DE-CONFIGURACAO.md).
-
-Para rodar no seu computador:
-
-```
-npm install
-npm run dev
-```
+Para rodar uma delas: entre na pasta, rode npm install e depois npm run dev.
