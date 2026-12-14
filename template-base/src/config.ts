@@ -79,6 +79,13 @@ export const HERO_BADGE = 'Regulariza SP · São Paulo';
 export const HERO_SUBTITLE =
   'Cuidamos de todo o processo para você, com transparência e sem dor de cabeça.';
 
+// Estilo do texto rotativo (cor, tamanho e sombra)
+export const HERO_ROTATING_STYLE = {
+  color: '#FFFFFF',
+  fontSize: '1.25rem',
+  textShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
+};
+
 // Frases que trocam sozinhas a cada 3,5 segundos
 export const ROTATING_PHRASES = [
   'Seu imóvel pode estar irregular.',

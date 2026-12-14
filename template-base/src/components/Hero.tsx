@@ -7,6 +7,7 @@ import {
   overlayColor,
   overlayOpacity,
   ROTATING_PHRASES,
+  HERO_ROTATING_STYLE,
   HERO_TITLE,
   HERO_BADGE,
   HERO_SUBTITLE,
@@ -41,7 +42,12 @@ function FrasesRotativas() {
       aria-live="polite"
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
-      className={`min-h-[3rem] text-lg font-semibold leading-snug text-white sm:text-xl lg:text-2xl ${
+      style={{
+        color: HERO_ROTATING_STYLE.color,
+        fontSize: HERO_ROTATING_STYLE.fontSize,
+        textShadow: HERO_ROTATING_STYLE.textShadow,
+      }}
+      className={`min-h-[3rem] font-semibold leading-snug ${
         fase === 'entra' ? 'frase-entra' : 'frase-sai'
       }`}
     >

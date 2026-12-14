@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+}
+
+@keyframes wa-wobble {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-10deg); }
+  95% { transform: rotate(10deg); }
+  98% { transform: rotate(-5deg); }
+}
+
+.animate-wa-wobble {
+  animation: wa-wobble 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wa-wobble {
+    animation: none !important;
+  }
+}
