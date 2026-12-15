@@ -4,3 +4,5 @@ Blog de aquisição e captura de leads para **Regulariza Real** (`Regulariza Rea
 
 - **Hospedagem**: Cloudflare Pages Free (Static First).
 - **Comandos**: `pnpm install`, `pnpm run dev`, `pnpm run check`, `pnpm run build`.
+
+![alt text](image.png)

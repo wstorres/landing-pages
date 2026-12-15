@@ -4,6 +4,7 @@ dist
 *.local
 .DS_Store
 prompt
+contexto.md 
 
 
 
