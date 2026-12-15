@@ -1,0 +1,33 @@
+name: Deploy advogado-cardoso-blog
+on:
+  push:
+    branches: [main]
+    paths: ['Advogado-cardoso-blog/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-cardoso
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+        working-directory: Advogado-cardoso-blog
+      - run: cp dist/index.html dist/404.html
+        working-directory: Advogado-cardoso-blog
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: Advogado-cardoso-blog/dist
+          publish_branch: gh-pages
