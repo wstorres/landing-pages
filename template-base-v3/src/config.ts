@@ -1,0 +1,312 @@
+/* ============================================================================
+   ARQUIVO DE CONFIGURAÇÃO — ADVOCACIA CARDOSO E ASSOCIADOS (LP FACTORY V2)
+   ========================================================================== */
+
+export const LP_ID = import.meta.env.VITE_LP_ID || 'advogado-cardoso-blog';
+export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
+
+export const BRAND_NAME = 'Advocacia Cardoso e Associados';
+export const BRAND_LEGAL_NAME = 'Advocacia Luiz e Associados Ltda';
+export const BRAND_SLOGAN = 'Respeito e Compromisso é o Nosso Maior Patrimônio';
+export const BRAND_CITY = 'São Paulo · Zona Oeste';
+export const LOGO_PATH = '';
+export const FAVICON_PATH = '/favicon.png';
+
+export const WHATSAPP_NUMBER = '5511999999999';
+
+export const whatsapp = {
+  messages: {
+    header: 'Olá! Gostaria de agendar uma orientação jurídica com a {marca}.',
+    schedule: 'Olá! Gostaria de agendar uma consulta na {marca}.',
+    floating: 'Olá! Precisa de orientação em Direito Previdenciário, Civil ou Família?',
+    mobileBar: 'Olá! Gostaria de falar com um advogado da {marca}.',
+    formSuccess:
+      'Olá! Me chamo {nome}. Enviei uma solicitação no site da {marca} sobre: {situacao}.',
+  },
+};
+
+export const theme = {
+  dark: '#0F1115',      // Preto/grafite muito escuro (referência)
+  primary: '#181B22',   // Grafite secundário
+  accent: '#D4A017',    // Dourado clássico (referência)
+  button: '#D4A017',    // Botão primário dourado
+  buttonHover: '#EAB308',
+  text: '#1E293B',
+  cardBg: '#FFFFFF',
+  lightBg: '#F5F1E8',   // Bege / off-white claro (referência)
+};
+
+export const headerConfig = {
+  showLogoText: true,
+  showMenu: true,
+  showWhatsAppButton: true,
+  whatsAppButtonText: 'Agendar pelo WhatsApp',
+  menuItems: [
+    { label: 'Início', id: 'inicio' },
+    { label: 'Quem somos', id: 'quem-somos' },
+    { label: 'Como funciona', id: 'como-funciona' },
+    { label: 'Dúvidas', id: 'duvidas' },
+    { label: 'Contato', id: 'contato' },
+  ],
+};
+
+export const HERO_IMAGE =
+  'https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1067&fit=crop';
+export const overlayColor = '#0B192C';
+export const overlayOpacity = 0.78;
+
+export const HERO_TITLE = {
+  line1: 'Consultoria Jurídica com',
+  line2: 'ética e precisão',
+};
+
+export const HERO_BADGE = `${BRAND_NAME} · ${BRAND_CITY}`;
+
+export const HERO_ROTATING_STYLE = {
+  color: '#FDE68A',
+  fontSize: '1.125rem',
+  textShadow: '0 2px 6px rgba(0, 0, 0, 0.55)',
+};
+
+export const HERO_ROTATING_PHRASES = [
+  'Precisa de orientação sobre aposentadoria ou benefício do INSS?',
+  'Está enfrentando questões em Direito de Família ou sucessões?',
+  'Busca respaldo jurídico em contratos ou demandas de Direito Civil?',
+  'Atendimento para pessoas físicas e empresas na Zona Oeste de SP.',
+  'Solicite uma análise preliminar do seu caso com sigilo.',
+];
+
+export const HERO_SUBTITLE =
+  'Atuação dedicada em Direito Previdenciário, Direito Civil e Direito de Família para pessoas físicas e empresas em São Paulo.';
+
+export const HERO_TRUST_BADGES = [
+  'Atendimento ético e sigiloso',
+  'Análise documental individualizada',
+  'Atuação na Zona Oeste de São Paulo',
+];
+
+export const TRUST_BAR_ITEMS = [
+  { icon: 'clock', text: 'Atendimento ágil e claro' },
+  { icon: 'clipboard', text: 'Análise do seu caso' },
+  { icon: 'shield', text: 'Ética e sigilo profissional' },
+  { icon: 'heart', text: 'Acompanhamento dedicado' },
+];
+
+export interface FormFieldConfig {
+  name: string;
+  label: string;
+  type: 'text' | 'tel' | 'email' | 'select' | 'textarea';
+  required: boolean;
+  placeholder?: string;
+  options?: string[];
+  enabled?: boolean;
+}
+
+export const formConfig = {
+  mode: 'native' as 'native' | 'embed',
+  version: '2.0',
+  title: 'Solicite uma orientação jurídica',
+  subtitle: 'Preencha em 30 segundos. Retornamos pelo WhatsApp.',
+  submitText: 'Solicitar orientação pelo WhatsApp',
+  securityNote: 'Seus dados são tratados com sigilo e conforme a LGPD.',
+  requireConsent: false,
+  consentText: 'Concordo com o tratamento dos meus dados para retorno.',
+  fields: [
+    {
+      name: 'nome',
+      label: 'Seu nome completo',
+      type: 'text',
+      required: true,
+      placeholder: 'Ex.: Roberto Cardoso',
+      enabled: true,
+    },
+    {
+      name: 'telefone',
+      label: 'WhatsApp com DDD',
+      type: 'tel',
+      required: true,
+      placeholder: '(11) 99999-9999',
+      enabled: true,
+    },
+    {
+      name: 'email',
+      label: 'E-mail (opcional)',
+      type: 'email',
+      required: false,
+      placeholder: 'seuemail@exemplo.com',
+      enabled: true,
+    },
+    {
+      name: 'situacao',
+      label: 'Área jurídica de interesse',
+      type: 'select',
+      required: true,
+      placeholder: 'Selecione uma opção',
+      enabled: true,
+      options: [
+        'Direito Previdenciário (INSS / Aposentadoria)',
+        'Direito Civil (Contratos / Cobranças / Indenizações)',
+        'Direito de Família (Divórcio / Pensão / Inventário)',
+        'Consultoria Jurídica Empresarial',
+      ],
+    },
+  ] as FormFieldConfig[],
+  embed: {
+    type: 'iframe' as 'iframe' | 'html',
+    iframeUrl: '',
+    height: 460,
+    html: '',
+  },
+};
+
+export const formEffects = {
+  enabled: true,
+  shakeOnLoad: true,
+  glowEveryMs: 8000,
+};
+
+export const leadDestination = {
+  type: 'centralApi' as 'centralApi',
+  apiUrl: LEAD_API_URL,
+};
+
+export const aboutSection = {
+  enabled: true,
+  image:
+    'https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop',
+  imageAlt: 'Profissional responsável pelo atendimento jurídico',
+  title: 'Quem somos',
+  highlightsTitle: 'Nossas Especialidades',
+  subtitle: 'Consultoria jurídica pautada pelo respeito, sigilo e clareza.',
+  description:
+    'A Advocacia Cardoso e Associados (Advocacia Luiz e Associados Ltda) atua na Zona Oeste de São Paulo oferecendo consultoria e acompanhamento jurídico nas áreas Previdenciária, Civil e de Família para pessoas físicas e empresas.',
+  highlights: [
+    {
+      title: 'Direito Previdenciário',
+      description: 'Análise de histórico contributivo, aposentadorias, auxílios e revisões no INSS.',
+    },
+    {
+      title: 'Direito Civil',
+      description: 'Assessoria em contratos, obrigações, responsabilidade civil e demandas empresariais.',
+    },
+    {
+      title: 'Direito de Família',
+      description: 'Condução acolhedora e discreta de divórcios, guarda, pensão e inventários.',
+    },
+  ],
+};
+
+export const howItWorksSection = {
+  enabled: true,
+  title: 'Como funciona o atendimento',
+  subtitle: 'Etapas organizadas para analisar sua documentação e orientar o melhor caminho.',
+  steps: [
+    {
+      number: '1',
+      icon: 'clipboard',
+      title: 'Triagem inicial',
+      description: 'Entendemos sua dúvida ou demanda jurídica pelo formulário ou WhatsApp.',
+    },
+    {
+      number: '2',
+      icon: 'scan',
+      title: 'Análise documental',
+      description: 'Verificamos os documentos pertinentes ao caso com sigilo profissional.',
+    },
+    {
+      number: '3',
+      icon: 'shield',
+      title: 'Orientação jurídica',
+      description: 'Apresentamos os caminhos legais cabíveis de forma clara e objetiva.',
+    },
+    {
+      number: '4',
+      icon: 'smile',
+      title: 'Acompanhamento',
+      description: 'Condução transparente das medidas administrativas ou judiciais.',
+    },
+  ],
+};
+
+export const faqSection = {
+  enabled: true,
+  title: 'Dúvidas frequentes',
+  subtitle: 'Esclarecimentos gerais sobre atendimento jurídico.',
+  items: [
+    {
+      question: 'Vocês atendem tanto pessoas físicas quanto empresas?',
+      answer:
+        'Sim. Atuamos em demandas individuais (Previdenciário, Família e Civil) e em consultoria jurídica para empresas.',
+    },
+    {
+      question: 'O atendimento inicial pode ser feito à distância?',
+      answer:
+        'Sim. A triagem inicial e o envio preliminar de documentos podem ser realizados de forma digital.',
+    },
+    {
+      question: 'Quais documentos devo separar para a primeira conversa?',
+      answer:
+        'Documentos pessoais básicos e eventuais contratos, extratos do INSS ou notificações relacionadas à sua dúvida.',
+    },
+  ],
+};
+
+export const contactSection = {
+  enabled: true,
+  title: 'Contato e localização',
+  address: 'Rua Pirituba, 100 - Vila Guedes - São Paulo - SP',
+  hours: 'Segunda a Sexta: 09:00h às 17:00h',
+  phone: '(11) 99999-9999 (Informar)',
+  email: 'contato@advocaciacardoso.adv.br (Informar)',
+  mapEmbedUrl: '',
+};
+
+export const PRIVACY_CONFIG = {
+  legalBasis: 'Execução de procedimentos preliminares relacionados a atendimento jurídico',
+  purpose: 'Contato e triagem inicial pela Advocacia Cardoso e Associados',
+  retention: 'Pelo período necessário ao atendimento ou conforme solicitação de exclusão',
+};
+
+export const footerConfig = {
+  cnpj: '',
+  professionalReg: 'OAB/SP (Informar quando aplicável)',
+  social: {
+    instagram: 'https://instagram.com/x/',
+    facebook: 'https://facebook.com/x/',
+    youtube: '',
+    linkedin: 'https://linkedin.com/in/x/',
+  },
+  privacyText:
+    'Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018) e o sigilo profissional da advocacia, os dados informados neste formulário são utilizados exclusivamente para contato e triagem inicial pela Advocacia Cardoso e Associados.',
+};
+
+export const floatingWhatsApp = {
+  enabled: true,
+  bubbleText: 'Fale com a gente',
+};
+
+export const mobileBarConfig = {
+  enabled: true,
+  text: 'Falar com advogado',
+};
+
+export const tracking = {
+  enableCookieBanner: true,
+  requireConsent: true,
+  enableRemarketing: true,
+  cookieBannerText: 'Usamos cookies para melhorar sua experiência e medir campanhas.',
+  cookiesPolicyUrl: '/privacidade',
+  ga4Id: import.meta.env.VITE_GA4_ID || '',
+  gtmId: import.meta.env.VITE_GTM_ID || '',
+  googleAdsId: '',
+  metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '',
+};
+
+export const SEO = {
+  title: `${BRAND_NAME} — Consultoria Jurídica`,
+  description:
+    'Direito Previdenciário, Direito Civil e Direito de Família na Zona Oeste de São Paulo.',
+  keywords: 'advogado previdenciário, direito civil, direito de família, são paulo',
+  image: HERO_IMAGE,
+  canonicalUrl: '',
+};

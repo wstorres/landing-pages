@@ -186,6 +186,18 @@ export const META_PIXEL_ID = '';
 // Cole aqui o id do Google Tag (GA4/Google Ads), ex.: 'G-XXXXXXX'. '' = desligado
 export const GOOGLE_TAG_ID = '';
 
+export const tracking = {
+  enableCookieBanner: true,
+  requireConsent: true,
+  enableRemarketing: true,
+  cookieBannerText: 'Usamos cookies para melhorar sua experiência e medir campanhas.',
+  cookiesPolicyUrl: '/privacidade',
+  ga4Id: GOOGLE_TAG_ID,
+  gtmId: '',
+  googleAdsId: '',
+  metaPixelId: META_PIXEL_ID,
+};
+
 /* --------------------------- 9. DESTINO DOS LEADS ------------------------ */
 
 // Para onde vai o lead quando alguém envia o formulário.

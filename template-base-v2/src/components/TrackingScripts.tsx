@@ -1,18 +1,30 @@
 import { useEffect, useState } from 'react';
 import { tracking } from '@/config';
 
+const CONSENT_KEY = 'lp_cookie_consent';
+
 export default function TrackingScripts() {
-  const hasAnyId = Boolean(tracking.metaPixelId || tracking.ga4Id || tracking.gtmId);
-  const [consented, setConsented] = useState(!tracking.requireConsent);
+  const hasAnyId = Boolean(
+    tracking.metaPixelId || tracking.ga4Id || tracking.gtmId || tracking.googleAdsId
+  );
+
+  const [choice, setChoice] = useState<'accepted' | 'rejected' | 'pending'>(() => {
+    if (!tracking.requireConsent) return 'accepted';
+    const saved = localStorage.getItem(CONSENT_KEY);
+    if (saved === 'accepted' || saved === 'rejected') return saved;
+    return 'pending';
+  });
 
   useEffect(() => {
-    if (!hasAnyId || !consented) return;
+    if (!hasAnyId || choice !== 'accepted') return;
 
-    if (tracking.ga4Id && !document.getElementById('gtag-script')) {
+    // Google Analytics 4 / Google Ads Remarketing
+    const gtagId = tracking.ga4Id || tracking.googleAdsId;
+    if (gtagId && !document.getElementById('gtag-script')) {
       const s = document.createElement('script');
       s.id = 'gtag-script';
       s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${tracking.ga4Id}`;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${gtagId}`;
       document.head.appendChild(s);
 
       window.dataLayer = window.dataLayer || [];
@@ -20,22 +32,61 @@ export default function TrackingScripts() {
         window.dataLayer?.push(args);
       };
       window.gtag('js', new Date());
-      window.gtag('config', tracking.ga4Id);
+      if (tracking.ga4Id) window.gtag('config', tracking.ga4Id);
+      if (tracking.enableRemarketing && tracking.googleAdsId) {
+        window.gtag('config', tracking.googleAdsId);
+      }
     }
-  }, [hasAnyId, consented]);
 
-  if (!hasAnyId || consented) return null;
+    // Meta Pixel (Remarketing + Conversões)
+    if (tracking.enableRemarketing && tracking.metaPixelId && !document.getElementById('fb-pixel')) {
+      const s = document.createElement('script');
+      s.id = 'fb-pixel';
+      s.innerHTML = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${tracking.metaPixelId}');fbq('track','PageView');`;
+      document.head.appendChild(s);
+    }
+  }, [hasAnyId, choice]);
+
+  const handleChoice = (next: 'accepted' | 'rejected') => {
+    localStorage.setItem(CONSENT_KEY, next);
+    setChoice(next);
+  };
+
+  if (!tracking.enableCookieBanner || !hasAnyId || choice !== 'pending') return null;
 
   return (
-    <div className="fixed bottom-16 left-4 right-4 z-50 mx-auto flex max-w-xl items-center justify-between gap-4 rounded-xl bg-marca-escuro p-4 text-xs text-white shadow-xl sm:bottom-6">
-      <span>Utilizamos cookies de análise para melhorar sua experiência.</span>
-      <button
-        type="button"
-        onClick={() => setConsented(true)}
-        className="shrink-0 rounded-lg bg-botao px-3.5 py-1.5 font-semibold text-white"
-      >
-        Aceitar
-      </button>
+    <div
+      role="dialog"
+      aria-label="Aviso de cookies"
+      className="fixed bottom-16 left-4 right-4 z-50 mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 rounded-full border border-white/20 bg-slate-900/55 px-5 py-2 text-xs text-white shadow-xl backdrop-blur-xl sm:bottom-4 sm:flex-row"
+    >
+      <p className="truncate text-slate-100 drop-shadow-sm">
+        {tracking.cookieBannerText}{' '}
+        {tracking.cookiesPolicyUrl && (
+          <a
+            href={tracking.cookiesPolicyUrl}
+            className="font-semibold text-cyan-300 underline decoration-cyan-300/60 underline-offset-2 transition-colors hover:text-cyan-200"
+          >
+            Política de Cookies
+          </a>
+        )}
+      </p>
+      <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={() => handleChoice('rejected')}
+          className="rounded-full border border-white/25 bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-100 transition-all hover:bg-white/15"
+        >
+          Recusar
+        </button>
+        <button
+          type="button"
+          onClick={() => handleChoice('accepted')}
+          className="rounded-full bg-white px-3.5 py-1 text-[11px] font-bold text-slate-900 shadow-sm transition-all hover:bg-slate-100"
+        >
+          Aceitar
+        </button>
+      </div>
     </div>
   );
 }

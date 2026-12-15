@@ -308,10 +308,15 @@ export const mobileBarConfig = {
 };
 
 export const tracking = {
+  enableCookieBanner: true,     // Liga/desliga o banner discreto de cookies
+  requireConsent: true,         // Só carrega Pixel/Ads/GA4 após o visitante aceitar
+  enableRemarketing: true,      // Ativa tags de remarketing (Meta Pixel e Google Ads)
+  cookieBannerText: 'Usamos cookies para melhorar sua experiência e medir campanhas.',
+  cookiesPolicyUrl: '/privacidade',
   ga4Id: import.meta.env.VITE_GA4_ID || '',
   gtmId: import.meta.env.VITE_GTM_ID || '',
+  googleAdsId: '',              // Ex.: 'AW-123456789'
   metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '',
-  requireConsent: false,
 };
 
 export const SEO = {

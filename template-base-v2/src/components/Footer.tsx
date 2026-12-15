@@ -5,6 +5,7 @@ import SocialIcons from './icons/SocialIcons';
 
 export default function Footer() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [cookiesOpen, setCookiesOpen] = useState(false);
 
   return (
     <footer className="bg-marca-escuro pb-20 pt-10 text-slate-300 sm:pb-10">
@@ -50,13 +51,22 @@ export default function Footer() {
               <span>Ambiente seguro · Conformidade LGPD</span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setPrivacyOpen(true)}
-              className="text-xs text-teal-300 underline-offset-4 hover:underline"
-            >
-              Política de Privacidade (LGPD)
-            </button>
+            <div className="flex flex-col items-start gap-1.5 md:items-end">
+              <button
+                type="button"
+                onClick={() => setPrivacyOpen(true)}
+                className="text-xs text-teal-300 underline-offset-4 hover:underline"
+              >
+                Política de Privacidade (LGPD)
+              </button>
+              <button
+                type="button"
+                onClick={() => setCookiesOpen(true)}
+                className="text-xs text-teal-300 underline-offset-4 hover:underline"
+              >
+                Política de Cookies
+              </button>
+            </div>
           </div>
         </div>
 
@@ -99,6 +109,33 @@ export default function Footer() {
             </button>
             <h3 className="text-lg font-bold text-marca">Política de Privacidade</h3>
             <p className="mt-3 text-sm leading-relaxed">{footerConfig.privacyText}</p>
+          </div>
+        </div>
+      )}
+      {cookiesOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Política de Cookies"
+          onClick={() => setCookiesOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-lg rounded-2xl bg-white p-6 text-slate-700 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setCookiesOpen(false)}
+              aria-label="Fechar"
+              className="absolute right-4 top-4 rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <h3 className="text-lg font-bold text-marca">Política de Cookies</h3>
+            <p className="mt-3 text-sm leading-relaxed">
+              Utilizamos cookies essenciais para o funcionamento da página e, mediante o seu consentimento, cookies de análise e remarketing (Google Analytics, Google Ads e Meta Pixel) para medir o desempenho das campanhas. Você pode aceitar ou recusar esses cookies a qualquer momento.
+            </p>
           </div>
         </div>
       )}
