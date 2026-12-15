@@ -83,6 +83,7 @@ export const HERO_TRUST_BADGES = [
   'Atendimento ético e sigiloso',
   'Análise documental individualizada',
   'Atuação na Zona Oeste de São Paulo',
+  'Análise Preliminar sem custo'
 ];
 
 export const TRUST_BAR_ITEMS = [
