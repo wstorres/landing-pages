@@ -295,7 +295,7 @@ export const tracking = {
   enableCookieBanner: true,
   requireConsent: true,
   enableRemarketing: true,
-  cookieBannerText: 'Usamos cookies para melhorar sua experiência do usuário.',
+  cookieBannerText: 'Usamos cookies para melhorar sua experiência do usuário, respeitando as policas de privacidade.',
   cookiesPolicyUrl: '/privacidade',
   ga4Id: import.meta.env.VITE_GA4_ID || '',
   gtmId: import.meta.env.VITE_GTM_ID || '',
