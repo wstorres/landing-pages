@@ -1,4 +1,4 @@
-import { LEAD_API_URL, LOGO_PATH, WHATSAPP_NUMBER } from '@/config';
+import { leadDestination, LEAD_API_URL, LOGO_PATH, WHATSAPP_NUMBER } from '@/config';
 
 export default function ConfigBanner() {
   if (!import.meta.env.DEV) return null;
@@ -10,7 +10,8 @@ export default function ConfigBanner() {
   if (!LOGO_PATH) {
     warnings.push('LOGO_PATH vazio (usando logotipo provisório)');
   }
-  if (!LEAD_API_URL) {
+  // Só cobra a API quando o envio for por ela
+  if (leadDestination.type === 'centralApi' && !LEAD_API_URL) {
     warnings.push('VITE_LEAD_API_URL pendente (integração central aguardando configuração)');
   }
 
