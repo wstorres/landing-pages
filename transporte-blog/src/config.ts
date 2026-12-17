@@ -5,14 +5,14 @@
 export const LP_ID = import.meta.env.VITE_LP_ID || 'transporte-blog';
 export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
 
-export const BRAND_NAME = 'Transportadora Real';
-export const BRAND_LEGAL_NAME = 'Transporte Real Ltda.';
+export const BRAND_NAME = 'Rotalog Transportes';
+export const BRAND_LEGAL_NAME = 'Real Transporte Ltda';
 export const BRAND_SLOGAN = 'Respeito e Compromisso é o Nosso Maior Patrimônio';
 export const BRAND_CITY = 'São Paulo · Zona Oeste';
-export const LOGO_PATH = '';
+export const LOGO_PATH = '/img/rota-log/logo-png.png';
 export const FAVICON_PATH = '/favicon.png';
 
-export const WHATSAPP_NUMBER = '5511999999999';
+export const WHATSAPP_NUMBER = '5511946615045';
 
 export const whatsapp = {
   messages: {
@@ -55,15 +55,15 @@ export const overlayColor = '#0F172A';
 export const overlayOpacity = 0.65;
 
 export const HERO_TITLE = {
-  line1: 'Coleta e entrega com',
-  line2: 'agilidade e cuidado',
+  line1: 'Precisa de Fretes?',
+  line2: 'Doblo Cargo Disponível',
 };
 
 export const HERO_BADGE = `${BRAND_NAME} · ${BRAND_CITY}`;
 
 export const HERO_ROTATING_STYLE = {
   color: '#FDE68A',
-  fontSize: '1.125rem',
+  fontSize: '1.9rem',
   textShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
 };
 
@@ -83,6 +83,7 @@ export const HERO_TRUST_BADGES = [
   'Veículos de pequeno porte ágeis no trânsito',
   'Atendimento para pessoas físicas e empresas',
   'Coleta e entrega programada',
+  'Responsabilidade e Segurança',
 ];
 
 export const TRUST_BAR_ITEMS = [
@@ -166,9 +167,10 @@ export const formEffects = {
 };
 
 export const leadDestination = {
-  type: 'centralApi' as 'centralApi',
+  type: 'whatsapp' as 'whatsapp' | 'centralApi', // troque só aqui
   apiUrl: LEAD_API_URL,
 };
+
 
 export const aboutSection = {
   enabled: true,
@@ -237,7 +239,7 @@ export const faqSection = {
     {
       question: 'Que tipo de carga vocês transportam?',
       answer:
-        'Volumes, caixas, encomendas e mercadorias compatíveis com veículos de pequeno porte (utilitários).',
+        'Volumes, caixas, encomendas e mercadorias compatíveis com veículos de pequeno porte (utilitários) até 500 kg por frete.',
     },
     {
       question: 'Atendem empresas com entregas recorrentes?',
@@ -255,10 +257,10 @@ export const faqSection = {
 export const contactSection = {
   enabled: true,
   title: 'Contato e atendimento',
-  address: 'Av. Paulista, 100 - Bela Vista - São Paulo - SP',
-  hours: 'Segunda a Sexta: 09:00h às 17:00h',
-  phone: '(11) 99999-9999 (Informar)',
-  email: 'contato@transporteread.com.br (Informar)',
+  address: 'À Consultar',
+  hours: 'Segunda a Sexta: 08:00h às 18:00h',
+  phone: '(11) 99261-1609',
+  email: 'contato-transreal@gmail.com',
   mapEmbedUrl: '',
 };
 
@@ -272,10 +274,11 @@ export const footerConfig = {
   cnpj: '',
   professionalReg: '',
   social: {
-    instagram: 'https://instagram.com/implante-real/',
-    facebook: 'https://facebook.com/implante-real/',
-    youtube: '',
-    linkedin: 'https://linkedin.com/in/implante-real/',
+    instagram: 'https://instagram.com/',
+    facebook: 'https://facebook.com/',
+    youtube: 'http://www.youtube.com',
+    linkedin: 'https://br.linkedin.com/',
+    Linketree: 'https://linktr.ee/',
   },
   privacyText:
     'Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018), os dados informados neste formulário são utilizados exclusivamente para contato comercial e cotação pela Transportadora Real (Transporte Real Ltda.).',

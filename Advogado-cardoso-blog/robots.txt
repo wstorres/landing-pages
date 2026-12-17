@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wstorres.github.io/landing-pages/sitemap.xml
+Sitemap: https://meusite.com.br/sitemap.xml

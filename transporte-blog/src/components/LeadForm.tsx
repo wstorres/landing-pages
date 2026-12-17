@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Lock } from 'lucide-react';
-import { formConfig, formEffects, whatsapp } from '@/config';
+import { formConfig, formEffects, leadDestination, whatsapp, WHATSAPP_NUMBER } from '@/config';
 import { submitLead } from '@/lib/leads';
 import { trackEvent } from '@/lib/tracking';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -12,6 +12,15 @@ function maskPhone(value: string): string {
   if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
   if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+}
+
+// Monta a mensagem com todos os campos preenchidos no formulário
+function buildFormWhatsAppUrl(values: Record<string, string>): string {
+  const lines = formConfig.fields
+    .filter((f) => values[f.name]?.trim())
+    .map((f) => `*${f.label}* ${values[f.name].trim()}`);
+  const text = [`Olá! Preciso de orçamento para: ${values.situacao}`, '', ...lines].join('\n');
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 export default function LeadForm() {
@@ -27,6 +36,11 @@ export default function LeadForm() {
   const [shakeActive, setShakeActive] = useState(false);
   const [glowActive, setGlowActive] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  const sendToWhatsApp = leadDestination.type === 'whatsapp';
+  const successUrl = sendToWhatsApp
+    ? buildFormWhatsAppUrl(values)
+    : buildWhatsAppUrl(whatsapp.messages.formSuccess, values);
 
   useEffect(() => {
     if (!formEffects.enabled || effectsStopped) return;
@@ -94,9 +108,19 @@ export default function LeadForm() {
       return;
     }
 
-    setSubmitting(true);
     setSubmitError('');
     trackEvent('form_submit');
+
+    // Modo WhatsApp: abre a conversa direto, sem passar pela API
+    if (sendToWhatsApp) {
+      window.open(buildFormWhatsAppUrl(values), '_blank', 'noopener,noreferrer');
+      trackEvent('lead_created');
+      trackEvent('conversion');
+      setSubmitted(true);
+      return;
+    }
+
+    setSubmitting(true);
     const result = await submitLead(values);
     setSubmitting(false);
 
@@ -145,12 +169,20 @@ export default function LeadForm() {
       ) : submitted ? (
         <div className="rounded-xl bg-emerald-50 p-5 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-          <h3 className="mt-3 text-lg font-bold text-marca">Recebemos seus dados!</h3>
+
+
+          <h3 className="mt-3 text-lg font-bold text-marca">Obrigado pelo seu contato!</h3>
           <p className="mt-1 text-sm text-slate-600">
-            Clique abaixo para continuar seu atendimento diretamente pelo WhatsApp.
+          {sendToWhatsApp
+            ? 'Envie a mensagem no WhatsApp que retornamos em seguida.'
+            : 'Retornaremos em seguida.'}
           </p>
+
+
+
+
           <a
-            href={buildWhatsAppUrl(whatsapp.messages.formSuccess, values)}
+            href={successUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-botao px-5 py-3.5 text-sm font-bold text-white shadow-md hover:bg-botao-hover"
@@ -256,7 +288,7 @@ export default function LeadForm() {
             <div className="rounded-lg bg-red-50 p-3 text-xs text-red-700">
               {submitError}{' '}
               <a
-                href={buildWhatsAppUrl(whatsapp.messages.formSuccess, values)}
+                href={buildFormWhatsAppUrl(values)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold underline"
