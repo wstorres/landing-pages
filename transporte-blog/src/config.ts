@@ -5,14 +5,14 @@
 export const LP_ID = import.meta.env.VITE_LP_ID || 'transporte-blog';
 export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
 
-export const BRAND_NAME = 'Rotalog Transportes';
-export const BRAND_LEGAL_NAME = 'Real Transporte Ltda';
+export const BRAND_NAME = 'Rota-Log Transportes';
+export const BRAND_LEGAL_NAME = 'Rota-Log Transporte e Serviço Ltda';
 export const BRAND_SLOGAN = 'Respeito e Compromisso é o Nosso Maior Patrimônio';
 export const BRAND_CITY = 'São Paulo · Zona Oeste';
 export const LOGO_PATH = '/img/rota-log/logo-png.png';
 export const FAVICON_PATH = '/favicon.png';
 
-export const WHATSAPP_NUMBER = '5511946615045';
+export const WHATSAPP_NUMBER = '55992611609';
 
 export const whatsapp = {
   messages: {
@@ -177,7 +177,7 @@ export const aboutSection = {
   title: 'Quem somos',
   subtitle: 'Respeito, pontualidade e cuidado com cada volume transportado.',
   description:
-    'A Transportadora Real (Transporte Real Ltda.) atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Oeste de São Paulo, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
+    'A Transportadora (Rota-Log Tranportes) atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Oeste de São Paulo, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
   highlights: [
     {
       title: 'Frota Ágil',
@@ -281,7 +281,7 @@ export const footerConfig = {
     Linketree: 'https://linktr.ee/',
   },
   privacyText:
-    'Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018), os dados informados neste formulário são utilizados exclusivamente para contato comercial e cotação pela Transportadora Real (Transporte Real Ltda.).',
+    'Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018), os dados informados neste formulário são utilizados exclusivamente para contato comercial e cotação pela Transportadora (Rota-Log Transportes).',
 };
 
 export const floatingWhatsApp = {
