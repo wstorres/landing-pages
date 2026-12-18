@@ -8,7 +8,7 @@ export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
 export const BRAND_NAME = 'Rota-Log Transportes';
 export const BRAND_LEGAL_NAME = 'Rota-Log Transporte e Serviço Ltda';
 export const BRAND_SLOGAN = 'Respeito e Compromisso é o Nosso Maior Patrimônio';
-export const BRAND_CITY = 'São Paulo · Zona Oeste';
+export const BRAND_CITY = 'São Paulo · Zona Norte';
 export const LOGO_PATH = '/img/rota-log/logo-png.png';
 export const FAVICON_PATH = '/favicon.png';
 
@@ -56,7 +56,7 @@ export const overlayOpacity = 0.65;
 
 export const HERO_TITLE = {
   line1: 'Precisa de Fretes?',
-  line2: 'de Pequenos Volumes'',
+  line2: 'de Pequenos Volumes',
  
 };
 
@@ -69,7 +69,7 @@ export const HERO_ROTATING_STYLE = {
 };
 
 export const HERO_ROTATING_PHRASES = [
-  'Precisa coletar e entregar volumes hoje na Zona Oeste de SP?',
+  'Precisa coletar e entregar volumes hoje na Zona Norte de SP?',
   'Sua empresa busca transporte ágil em veículos de pequeno porte?',
   'Quer enviar mercadorias com pontualidade e cuidado no manuseio?',
   'Precisa de entregas dedicadas para e-commerce, lojas ou escritórios?',
@@ -78,7 +78,7 @@ export const HERO_ROTATING_PHRASES = [
 ];
 
 export const HERO_SUBTITLE =
-  'Coleta e entrega de volumes e mercadorias em veículos de pequeno porte para pessoas físicas e empresas na Zona Oeste de São Paulo e região.';
+  'Coleta e entrega de volumes e mercadorias em veículos de pequeno porte para pessoas físicas e empresas na Zona Norte de São Paulo e região.';
 
 export const HERO_TRUST_BADGES = [
   'Veículos de pequeno porte ágeis no trânsito',
@@ -146,7 +146,7 @@ export const formConfig = {
       placeholder: 'Selecione uma opção',
       enabled: true,
       options: [
-        'Coleta e entrega avulsa (Zona Oeste / SP)',
+        'Coleta e entrega avulsa (Zona Norte / SP)',
         'Entregas recorrentes para empresa / e-commerce',
         'Transporte de volumes em veículo utilitário',
         'Frete rápido pessoa física',
@@ -178,7 +178,7 @@ export const aboutSection = {
   title: 'Quem somos',
   subtitle: 'Respeito, pontualidade e cuidado com cada volume transportado.',
   description:
-    'A Transportadora **Rota-Log** atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Oeste de São Paulo e região, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
+    'A Transportadora **Rota-Log** atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Norte de São Paulo e região, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
   highlights: [
     {
       title: 'Frota Ágil',
@@ -235,7 +235,7 @@ export const faqSection = {
     {
       question: 'Quais regiões vocês atendem?',
       answer:
-        'Atuamos com foco na Zona Oeste de São Paulo/SP e regiões centrais, com possibilidade de atendimento em outras áreas da capital mediante consulta.',
+        'Atuamos com foco na Zona Norte de São Paulo/SP e regiões centrais, com possibilidade de atendimento em outras áreas da capital mediante consulta.',
     },
     {
       question: 'Que tipo de carga vocês transportam?',
@@ -305,7 +305,7 @@ export const tracking = {
 export const SEO = {
   title: `${BRAND_NAME} — Coleta e Entrega de Volumes em São Paulo`,
   description:
-    'Coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Oeste de São Paulo/SP.',
+    'Coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Norte de São Paulo/SP.',
   image: HERO_IMAGE,
   canonicalUrl: '',
 };
