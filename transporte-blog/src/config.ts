@@ -260,7 +260,7 @@ export const contactSection = {
   address: 'À Consultar',
   hours: 'Segunda a Sexta: 08:00h às 18:00h',
   phone: '(11) 99261-1609',
-  email: 'contato-transreal@gmail.com',
+  email: 'rotalog-transportes@gmail.com',
   mapEmbedUrl: '',
 };
 
