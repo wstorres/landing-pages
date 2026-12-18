@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meusite.com.br/sitemap.xml
+Sitemap: https://rotalog.upndata.workers.dev/sitemap.xml
