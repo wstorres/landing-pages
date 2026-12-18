@@ -178,7 +178,7 @@ export const aboutSection = {
   title: 'Quem somos',
   subtitle: 'Respeito, pontualidade e cuidado com cada volume transportado.',
   description:
-    'A Transportadora **Rota-Log** atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Norte de São Paulo e região, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
+    'A Transportadora Rota-Log atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na zona norte de São Paulo e região, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
   highlights: [
     {
       title: 'Frota Ágil',
