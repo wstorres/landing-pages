@@ -14,7 +14,7 @@ Cada pasta é uma landing page completa e independente.
 - implantedontia-blog: blog de aquisição e leads para Implante Real — implantes dentários (Blog Factory V2)
 - regularizacao-imoveis-blog: blog de aquisição e leads para Regulariza Real — regularização de imóveis (Blog Factory V2)
 - implantedontia-v3-blog: captura de leads para Implante Real — implantes dentários (LP Factory V2)
-- transporte-blog: captura de leads para Transportadora Real — coleta e entrega de volumes (LP Factory V2)
+- transporte-blog: captura de leads para Rota-Log Transportes — coleta e entrega de volumes (LP Factory V2)
 - rag-informatica-blog: captura de leads para RGA Informática — manutenção de computadores e notebooks (LP Factory V2)
 - Advogado-cardoso-blog: captura de leads para Advocacia Cardoso e Associados — consultoria jurídica (LP Factory V2)
 

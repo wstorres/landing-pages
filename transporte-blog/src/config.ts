@@ -1,5 +1,5 @@
 /* ============================================================================
-   ARQUIVO DE CONFIGURAÇÃO — TRANSPORTADORA REAL (LP FACTORY V2)
+   ARQUIVO DE CONFIGURAÇÃO — ROTA-LOG TRANSPORTES (LP FACTORY V2)
    ========================================================================== */
 
 export const LP_ID = import.meta.env.VITE_LP_ID || 'transporte-blog';
@@ -56,7 +56,8 @@ export const overlayOpacity = 0.65;
 
 export const HERO_TITLE = {
   line1: 'Precisa de Fretes?',
-  line2: 'Doblo Cargo Disponível',
+  line2: 'de Pequenos Volumes'',
+ 
 };
 
 export const HERO_BADGE = `${BRAND_NAME} · ${BRAND_CITY}`;
@@ -177,7 +178,7 @@ export const aboutSection = {
   title: 'Quem somos',
   subtitle: 'Respeito, pontualidade e cuidado com cada volume transportado.',
   description:
-    'A Transportadora (Rota-Log Tranportes) atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Oeste de São Paulo e região, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
+    'A Transportadora (Rota-Log Transportes) atua na coleta e entrega de volumes e mercadorias em veículos de pequeno porte na Zona Oeste de São Paulo e região, atendendo pessoas físicas e empresas com foco em agilidade urbana.',
   highlights: [
     {
       title: 'Frota Ágil',
@@ -257,7 +258,7 @@ export const faqSection = {
 export const contactSection = {
   enabled: true,
   title: 'Contato e atendimento',
-  address: 'À Consultar',
+  address: 'Rua João da Nova, 115 - Freg Ó - São Paulo - SP',
   hours: 'Segunda a Sexta: 08:00h às 18:00h',
   phone: '(11) 99261-1609',
   email: 'rotalog-transportes@gmail.com',
@@ -266,7 +267,7 @@ export const contactSection = {
 
 export const PRIVACY_CONFIG = {
   legalBasis: 'Execução de procedimentos preliminares relacionados a contrato de transporte',
-  purpose: 'Contato comercial e elaboração de cotação pela Transportadora Real',
+  purpose: 'Contato comercial e elaboração de cotação pela Rota-Log Transportes',
   retention: 'Pelo período necessário ao atendimento ou conforme solicitação de exclusão',
 };
 
