@@ -55,8 +55,8 @@ export const overlayColor = '#0F172A';
 export const overlayOpacity = 0.65;
 
 export const HERO_TITLE = {
-  line1: 'Precisa de Fretes?',
-  line2: 'de Pequenos Volumes',
+  line1: 'Fretes e Transporte',
+  line2: 'na Zona Norte de SP',
  
 };
 
