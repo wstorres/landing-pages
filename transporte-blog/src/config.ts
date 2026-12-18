@@ -71,7 +71,7 @@ export const HERO_ROTATING_STYLE = {
 export const HERO_ROTATING_PHRASES = [
   'Precisa coletar e entregar volumes hoje na Zona Norte de SP?',
   'Procura por transporte ágil em veículos de pequeno porte?',
-  'Quer enviar mercadorias com pontualidade e cuidado?',
+  'Precisa de pontualidade e cuidado com suas mercadorias?',
   'Precisa de entregas para e-commerce, lojas ou escritórios?',
   'Atendemos pessoas físicas e empresas em São Paulo.',
   'Solicite sua cotação agora pelo formulário ou WhatsApp!',
