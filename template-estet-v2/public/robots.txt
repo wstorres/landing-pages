@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Substitua pelo domínio definitivo antes de publicar
-Sitemap: https://esteticistaestherme.com.br/sitemap.xml
+Sitemap: https://estet2.upndata.workers.dev/sitemap.xml
