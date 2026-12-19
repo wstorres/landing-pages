@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-marca-escuro py-16 text-white sm:py-24 lg:py-28"
+      className="relative flex min-h-[78vh] items-center overflow-hidden bg-marca-escuro py-16 text-white sm:py-24 lg:min-h-[86vh] lg:py-28"
     >
       {/* Imagem de fundo em tela toda */}
       <img
@@ -67,7 +67,7 @@ export default function Hero() {
         />
       )}
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           {HERO_BADGE && (
             <span className="inline-block rounded-full border border-destaque px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/10">
