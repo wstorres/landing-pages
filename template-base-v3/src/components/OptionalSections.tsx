@@ -58,32 +58,32 @@ export function HowItWorksSection() {
   if (!howItWorksSection.enabled) return null;
 
   return (
-    <section id="como-funciona" className="bg-[#0F1115] py-16 text-white sm:py-20">
+    <section id="como-funciona" className="border-t border-slate-200/80 bg-white py-16 text-slate-800 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D4A017]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#9A7008]">
             Atuação
           </span>
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{howItWorksSection.title}</h2>
-          <p className="mt-2 text-sm text-slate-300 sm:text-base">{howItWorksSection.subtitle}</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-[#0F1115] sm:text-4xl">{howItWorksSection.title}</h2>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">{howItWorksSection.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {howItWorksSection.steps.map((step) => (
             <div
               key={step.number}
-              className="rounded-2xl border border-white/10 bg-[#181B22] p-6"
+              className="rounded-2xl border border-slate-200/80 bg-[#F5F1E8]/50 p-6 shadow-sm"
             >
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#D4A017] text-sm font-extrabold text-[#0F1115]">
                 {step.number}
               </span>
-              <h3 className="mt-4 text-base font-bold text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{step.description}</p>
+              <h3 className="mt-4 text-base font-bold text-[#0F1115]">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl bg-[#D4A017] p-6 text-[#0F1115] sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-10 rounded-2xl border border-slate-200/80 bg-[#F5F1E8]/50 p-6 text-[#0F1115] shadow-sm sm:flex sm:items-center sm:justify-between sm:p-8">
           <div>
             <h3 className="text-xl font-extrabold">Precisa de orientação para o seu caso?</h3>
             <p className="mt-1 text-sm font-medium text-[#0F1115]/80">

@@ -7,6 +7,7 @@ import {
   FaqSection,
   HowItWorksSection,
 } from '@/components/OptionalSections';
+import RecommendationsSection from '@/components/RecommendationsSection';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import MobileCtaBar from '@/components/MobileCtaBar';
@@ -23,6 +24,7 @@ export default function App() {
         <Hero />
         <TrustBar />
         <AboutSection />
+        <RecommendationsSection />
         <HowItWorksSection />
         <FaqSection />
         <ContactSection />

@@ -65,3 +65,32 @@ Em `formConfig.mode`, troque `'native'` por `'embed'`.
 ## 7. Problemas comuns
 - **Texto do Hero difícil de ler**: aumente `overlayOpacity` para `0.8`.
 - **WhatsApp abre com número errado**: confira se `WHATSAPP_NUMBER` tem `55` + DDD + número, sem espaços ou traços.
+
+## 8. Seção de Recomendações (Depoimentos)
+A seção fica logo abaixo de "Quem somos" e é controlada pelo bloco `recomendacoes` em `src/config.ts`.
+
+### Como trocar as recomendações manuais
+1. Mantenha `fonte: 'manual'`.
+2. Edite o array `itens` (máximo de 6 itens exibidos, ordenados da data mais recente para a mais antiga).
+3. Campos de cada item:
+   - `nome`: nome do cliente
+   - `texto`: depoimento (exibido em até 5 linhas, com reticências se passar disso)
+   - `nota`: número de 1 a 5 (opcional)
+   - `data`: formato `AAAA-MM` ou `AAAA-MM-DD` (usado para ordenar do mais recente para o mais antigo)
+   - `origem`: ex.: `'Manual'`, `'Google'`, `'Instagram'`
+4. Para ocultar a seção inteira, defina `enabled: false`.
+5. Se houver 3 ou menos itens, as setas do carrossel ficam ocultas automaticamente.
+
+### Como ligar o Google Meu Negócio
+1. Em `src/config.ts`, altere `fonte: 'google'` no bloco `recomendacoes`.
+2. A página buscará as avaliações na função serverless da Cloudflare em `/api/avaliacoes` (`functions/api/avaliacoes.ts`), com **cache de 24 horas**.
+3. **Nunca** coloque a chave da API do Google no código do front-end (`src/`).
+4. Se a API falhar ou retornar vazio, o site usa automaticamente os `itens` manuais do `src/config.ts`, sem quebrar a página.
+5. Os cartões vindos da API exibem a atribuição **Google**.
+
+### Variáveis secretas para criar na Cloudflare Pages
+No painel da Cloudflare: **Workers & Pages > seu projeto > Settings > Variables and Secrets**, adicione como **Secret** (criptografadas):
+- `GOOGLE_PLACE_ID`: o Place ID da ficha do Google Meu Negócio da empresa.
+- `GOOGLE_API_KEY`: a chave de API do Google Cloud com a **Places API** habilitada (recomenda-se restringir a chave apenas à Places API).
+
+Após salvar as variáveis, faça um novo deploy na Cloudflare Pages para ativá-las.

@@ -17,10 +17,13 @@ Cada pasta é uma landing page completa e independente.
 - transporte-blog: captura de leads para Rota-Log Transportes — coleta e entrega de volumes (LP Factory V2)
 - rag-informatica-blog: captura de leads para RGA Informática — manutenção de computadores e notebooks (LP Factory V2)
 - Advogado-cardoso-blog: captura de leads para Advocacia Cardoso e Associados — consultoria jurídica (LP Factory V2)
+- upndata-blog: captura de leads para Upndata Marketing Digital — sites otimizados a vendas (LP Factory V2)
 
 Para rodar uma delas: entre na pasta, rode npm install e depois npm run dev.
 
 # Para rodar no seu computador:
+
+pnpm install
 
 pnpm run dev
 

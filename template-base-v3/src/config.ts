@@ -310,3 +310,64 @@ export const SEO = {
   image: HERO_IMAGE,
   canonicalUrl: '',
 };
+
+export interface RecomendacaoItem {
+  nome: string;
+  texto: string;
+  nota?: number;
+  data?: string;
+  origem?: string;
+}
+
+export const recomendacoes = {
+  enabled: true,
+  titulo: 'Recomendações',
+  rotulo: 'O que dizem nossos clientes',
+  porVista: 3,
+  maxItens: 6,
+  fonte: 'manual' as 'manual' | 'google',
+  itens: [
+    {
+      nome: '[Nome do cliente 1]',
+      texto: '[Cole aqui o depoimento real do cliente 1, com até 5 linhas.]',
+      nota: 5,
+      data: '2026-06',
+      origem: 'Manual',
+    },
+    {
+      nome: '[Nome do cliente 2]',
+      texto: '[Cole aqui o depoimento real do cliente 2, com até 5 linhas.]',
+      nota: 5,
+      data: '2026-05',
+      origem: 'Manual',
+    },
+    {
+      nome: '[Nome do cliente 3]',
+      texto: '[Cole aqui o depoimento real do cliente 3, com até 5 linhas.]',
+      nota: 5,
+      data: '2026-04',
+      origem: 'Manual',
+    },
+    {
+      nome: '[Nome do cliente 4]',
+      texto: '[Cole aqui o depoimento real do cliente 4, com até 5 linhas.]',
+      nota: 5,
+      data: '2026-03',
+      origem: 'Manual',
+    },
+    {
+      nome: '[Nome do cliente 5]',
+      texto: '[Cole aqui o depoimento real do cliente 5, com até 5 linhas.]',
+      nota: 5,
+      data: '2026-02',
+      origem: 'Manual',
+    },
+    {
+      nome: '[Nome do cliente 6]',
+      texto: '[Cole aqui o depoimento real do cliente 6, com até 5 linhas.]',
+      nota: 5,
+      data: '2026-01',
+      origem: 'Manual',
+    },
+  ] as RecomendacaoItem[],
+};
