@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[78vh] items-center overflow-hidden bg-marca-escuro py-16 text-white sm:py-24 lg:min-h-[86vh] lg:py-28"
+      className="relative flex min-h-[68vh] items-center overflow-hidden bg-marca-escuro py-12 text-white sm:py-16 lg:min-h-[72vh] lg:py-20"
     >
       {/* Imagem de fundo em tela toda */}
       <img

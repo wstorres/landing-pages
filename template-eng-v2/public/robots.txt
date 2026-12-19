@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://engenharia-civil-master.upndata.workers.dev/sitemap.xml
