@@ -54,7 +54,7 @@ export const headerConfig = {
 export const HERO_IMAGE =
   'https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=2400&h=1350&fit=crop';
 export const overlayColor = '#0F172A';
-export const overlayOpacity = 0.30;
+export const overlayOpacity = 0.15;
 export const heroGradient = {
   enabled: true,
   direction: 'to right',
