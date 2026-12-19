@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Substitua pelo domínio definitivo antes de publicar
+Sitemap: https://esteticistaestherme.com.br/sitemap.xml
