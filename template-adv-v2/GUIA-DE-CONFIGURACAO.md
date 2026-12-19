@@ -4,7 +4,7 @@ Este projeto é um template configurável em React + Vite + TypeScript + Tailwin
 
 ## 1. O que instalar e como visualizar
 1. Instale o **Node.js LTS** (versão 18 ou superior) e um editor como o **VS Code**.
-2. No terminal, dentro da pasta `advogador-padrao-v2`, rode:
+2. No terminal, dentro da pasta `template-adv-v2`, rode:
    ```bash
    npm install
    npm run dev
@@ -59,7 +59,7 @@ Em `formConfig.mode`, troque `'native'` por `'embed'`.
 
 ## 6. Como publicar (Vercel ou Netlify)
 1. Suba o repositório no GitHub.
-2. Na Vercel ou Netlify, importe o projeto e defina o **Root Directory** como `advogador-padrao-v2`.
+2. Na Vercel ou Netlify, importe o projeto e defina o **Root Directory** como `template-adv-v2`.
 3. Build command: `npm run build` | Output directory: `dist`.
 
 ## 7. Problemas comuns

@@ -277,7 +277,7 @@ importers:
         specifier: ^7.3.7
         version: 7.3.8(jiti@1.21.7)
 
-  advogador-padrao-v2:
+  template-adv-v2:
     dependencies:
       lucide-react:
         specifier: ^0.446.0
