@@ -53,14 +53,14 @@ export const headerConfig = {
 
 export const HERO_IMAGE =
   'https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=2400&h=1350&fit=crop';
-export const overlayColor = '#ffffffff';
-export const overlayOpacity = 0.30;
+export const overlayColor = '#14181F';
+export const overlayOpacity = 0.25;
 export const heroGradient = {
   enabled: true,
   direction: 'to right',
-  from: 'rgba(21, 36, 51, 0.95)',
-  via: 'rgba(20, 24, 31, 0.75)',
-  to: 'rgba(20, 24, 31, 0.25)',
+  from: 'rgba(21, 36, 51, 0.92)',
+  via: 'rgba(20, 24, 31, 0.45)',
+  to: 'rgba(20, 24, 31, 0)',
 };
 
 export const HERO_TITLE = {
@@ -73,7 +73,7 @@ export const HERO_BADGE = `${BRAND_NAME} · ${BRAND_CITY}`;
 export const HERO_ROTATING_STYLE = {
   color: '#ffffffff',
   fontSize: '1.5rem',
-  textShadow: '0 2px 6px rgba(0, 0, 0, 0.55)',
+  textShadow: '0 2px 9px rgba(0, 0, 0, 0.90)',
 };
 
 export const HERO_ROTATING_PHRASES = [
@@ -112,7 +112,7 @@ export interface FormFieldConfig {
 
 export const formConfig = {
   mode: 'native' as 'native' | 'embed',
-  version: '2.0',
+  version: '1.0',
   title: 'Solicite um orçamento de projeto',
   subtitle: 'Preencha em 30 segundos. Retornamos pelo WhatsApp.',
   submitText: 'Solicitar análise do projeto',
