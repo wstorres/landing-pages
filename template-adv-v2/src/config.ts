@@ -52,6 +52,13 @@ export const theme = {
   whatsapp: '#1FA855',      // Botão verde do quiz e do WhatsApp
   whatsappHover: '#178A45', // Hover do verde
 
+  // --- compos config backgroud --- 
+  heroFrom: '#1E2541',
+  heroVia: '#232A49',
+  heroTo: '#1E2541',
+  heroAngle: '135deg',
+  overlay: '#1A2039',
+
 
 
 
