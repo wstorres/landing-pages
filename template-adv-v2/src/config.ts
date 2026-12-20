@@ -25,16 +25,43 @@ export const whatsapp = {
   },
 };
 
+
+
+
+
+
 export const theme = {
-  dark: '#021218',        // Fundo principal escuro (Header, Hero, Footer)
-  primary: '#062028',     // Superfície escura secundária (TrustBar, Contato)
-  accent: '#2CC990',      // Destaque principal (verde-menta/esmeralda)
-  accentText: '#0F7659',  // Destaque em fundo claro (contraste AA)
-  button: '#2CC990',      // Botão primário
-  buttonHover: '#22A877', // Hover do botão primário
-  text: '#1E293B',        // Texto principal
+  // --- seus campos atuais, com as cores da referência ---
+  dark: '#1A2039',        // Header, bloco de urgência, rodapé
+  primary: '#232A49',     // Hero (gradiente de #1E2541 até #232A49), TrustBar, Contato
+  accent: '#FF4D00',      // Laranja de destaque (títulos, bordas, ícones)
+  accentText: '#CC3A00',  // Laranja em fundo claro (escurecido para passar contraste AA)
+  button: '#FF4D00',      // Botão primário
+  buttonHover: '#E04400', // Hover do botão primário
+  text: '#1A2039',        // Texto principal e títulos
   cardBg: '#FFFFFF',      // Fundo dos cards
-  lightBg: '#F0F7F5',     // Fundo claro alternado (Quem somos, FAQ)
+  lightBg: '#F6F7FA',     // Fundo claro alternado
+
+  // --- campos novos sugeridos ---
+  textMuted: '#5A6180',     // Texto secundário nos cards e FAQ
+  textOnDark: '#C9CDE0',    // Subtítulo sobre fundo escuro
+  border: '#E4E6EE',        // Borda dos cards
+  accentSoft: '#FFF1EA',    // Fundo dos ícones dos cards
+  pillBg: '#202744',        // Selos do hero ("Sigilo absoluto"...)
+  pillBorder: '#2F3650',    // Borda dos selos
+  whatsapp: '#1FA855',      // Botão verde do quiz e do WhatsApp
+  whatsappHover: '#178A45', // Hover do verde
+
+
+
+
+
+
+
+
+
+
+
 };
 
 export const headerConfig = {

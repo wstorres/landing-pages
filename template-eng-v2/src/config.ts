@@ -25,6 +25,8 @@ export const whatsapp = {
   },
 };
 
+
+
 export const theme = {
   dark: '#0F172A',        // Fundo principal escuro (Header, Hero, Footer)
   primary: '#1E293B',     // Superfície escura secundária (TrustBar, Contato)
@@ -35,6 +37,13 @@ export const theme = {
   text: '#1E293B',        // Texto principal
   cardBg: '#FFFFFF',      // Fundo dos cards
   lightBg: '#F8FAFC',     // Fundo claro alternado (Quem somos, FAQ)
+
+
+
+  
+
+
+
 };
 
 export const headerConfig = {
