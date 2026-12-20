@@ -3,7 +3,7 @@ import type { Theme } from './theme-types';
 export const theme: Theme = {
   // ===== CORES PRINCIPAIS =====
   dark: '#2A1D1B',        // Marrom escuro: header, rodapé, hero
-  primary: '#3A2D2A',     // Marrom secundário: faixas escuras e seção de contato
+  primary: '#241A18',     // Marrom secundário: faixas escuras e seção de contato
   accent: '#BC2E31',      // Vermelho de destaque (títulos, ícones, bordas, faixas)
   accentText: '#BC2E31',  // Vermelho para texto sobre fundo claro (contraste 5:1 sobre o creme)
   button: '#BC2E31',      // Cor de fundo dos botões principais
@@ -13,9 +13,9 @@ export const theme: Theme = {
   lightBg: '#F6F1E8',     // Creme: fundo claro alternado das seções
 
   // ===== FUNDO DO HERO =====
-  heroFrom: '#2A1D1B',    // Início do degradê (canto superior esquerdo)
-  heroVia: '#3A2D2A',     // Meio do degradê
-  heroTo: '#2A1D1B',      // Fim do degradê (canto inferior direito)
+  heroFrom: '#1B1412',    // Início do degradê (canto superior esquerdo)
+  heroVia: '#241A18',     // Meio do degradê
+  heroTo: '#1B1412',      // Fim do degradê (canto inferior direito)
   heroAngle: '135deg',    // Direção do degradê
 
   // ===== APOIO =====
