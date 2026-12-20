@@ -6,6 +6,7 @@ import {
   HERO_SUBTITLE,
   HERO_TITLE,
   HERO_TRUST_BADGES,
+  theme,
   whatsapp,
 } from '@/config';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -17,11 +18,12 @@ export default function Hero() {
       id="inicio"
       className="relative overflow-hidden bg-marca-escuro py-14 text-white sm:py-20 lg:py-24"
       style={{
+        backgroundColor: theme.heroFrom,
         backgroundImage: [
-          'radial-gradient(ellipse 55% 60% at 15% 88%, rgba(44, 201, 144, 0.20) 0%, rgba(15, 118, 89, 0.12) 38%, transparent 70%)',
-          'radial-gradient(ellipse 50% 55% at 58% 18%, rgba(20, 140, 120, 0.22) 0%, rgba(6, 52, 60, 0.18) 42%, transparent 72%)',
-          'radial-gradient(ellipse 45% 60% at 92% 65%, rgba(44, 201, 144, 0.18) 0%, rgba(10, 72, 78, 0.15) 45%, transparent 75%)',
-          'linear-gradient(135deg, #021218 0%, #05222A 50%, #021218 100%)',
+          `radial-gradient(ellipse 55% 60% at 15% 88%, color-mix(in srgb, ${theme.accent} 18%, transparent) 0%, transparent 70%)`,
+          `radial-gradient(ellipse 50% 55% at 58% 18%, color-mix(in srgb, ${theme.primary} 60%, transparent) 0%, transparent 72%)`,
+          `radial-gradient(ellipse 45% 60% at 92% 65%, color-mix(in srgb, ${theme.accent} 14%, transparent) 0%, transparent 75%)`,
+          `linear-gradient(${theme.heroAngle}, ${theme.heroFrom} 0%, ${theme.heroVia} 50%, ${theme.heroTo} 100%)`,
         ].join(', '),
       }}
     >
