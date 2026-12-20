@@ -1,0 +1,26 @@
+import type { Theme } from './theme-types';
+
+export const theme: Theme = {
+  dark: '#1A2039',
+  primary: '#232A49',
+  accent: '#FF4D00',
+  accentText: '#CC3A00',
+  button: '#FF4D00',
+  buttonHover: '#E04400',
+  text: '#1A2039',
+  cardBg: '#FFFFFF',
+  lightBg: '#F6F7FA',
+  heroFrom: '#1E2541',
+  heroVia: '#232A49',
+  heroTo: '#1E2541',
+  heroAngle: '135deg',
+  textMuted: '#5A6180',
+  textOnDark: '#C9CDE0',
+  border: '#E4E6EE',
+  accentSoft: '#FFF1EA',
+  pillBg: '#202744',
+  pillBorder: '#2F3650',
+  whatsapp: '#1FA855',
+  whatsappHover: '#178A45',
+  logoColor: '#FF4D00',
+};
