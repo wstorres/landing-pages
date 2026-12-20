@@ -21,6 +21,7 @@ export interface Theme {
   whatsapp: string;
   whatsappHover: string;
   logoColor: string;
+  heroLight?: boolean; // true = hero claro (texto escuro sobre fundo claro)
 }
 
 export type ThemeName = 'institucional' | 'moderno' | 'liberty';

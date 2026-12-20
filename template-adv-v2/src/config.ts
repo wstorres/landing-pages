@@ -34,7 +34,7 @@ import { themes, type ThemeName } from '@/theme';
 // ... resto do arquivo ...
 
 // Nome do tema = o que vem depois de "theme-" no nome do arquivo (ex.: theme-liberty.ts = 'liberty')
-export const ACTIVE_THEME: ThemeName = 'tradicional';
+export const ACTIVE_THEME: ThemeName = 'moderno';
 
 if (!themes[ACTIVE_THEME]) {
   console.warn(`Tema "${ACTIVE_THEME}" não encontrado. Usando "institucional".`);

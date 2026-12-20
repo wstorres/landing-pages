@@ -13,9 +13,9 @@ export const theme: Theme = {
   lightBg: '#F6F1E8',     // Creme: fundo claro alternado das seções
 
   // ===== FUNDO DO HERO =====
-  heroFrom: '#1B1412',    // Início do degradê (canto superior esquerdo)
-  heroVia: '#241A18',     // Meio do degradê
-  heroTo: '#1B1412',      // Fim do degradê (canto inferior direito)
+  heroFrom: '#F6F1E8',    // Início do degradê (canto superior esquerdo)
+  heroVia: '#F6F1E8',     // Meio do degradê
+  heroTo: '#F1EADF',      // Fim do degradê (canto inferior direito)
   heroAngle: '135deg',    // Direção do degradê
 
   // ===== APOIO =====
@@ -28,4 +28,5 @@ export const theme: Theme = {
   whatsapp: '#25D366',      // Verde dos botões de WhatsApp
   whatsappHover: '#1EBE5D', // Verde do WhatsApp com mouse em cima
   logoColor: '#BC2E31',     // Cor do ícone da logo no header
+ 
 };
