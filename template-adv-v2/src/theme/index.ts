@@ -1,12 +1,15 @@
-import type { Theme, ThemeName } from './theme-types';
-import { theme as institucional } from './theme-institucional';
-import { theme as moderno } from './theme-moderno';
-import { theme as liberty } from './theme-liberty';
+import type { Theme } from './theme-types';
 
-export type { Theme, ThemeName };
+export type { Theme };
+export type ThemeName = string;
 
-export const themes: Record<ThemeName, Theme> = {
-  institucional,
-  moderno,
-  liberty,
-};
+// Carrega sozinho todo arquivo theme-NOME.ts da pasta
+const modules = import.meta.glob<{ theme?: Theme }>('./theme-*.ts', { eager: true });
+
+export const themes: Record<string, Theme> = {};
+
+for (const path in modules) {
+  const name = path.replace('./theme-', '').replace('.ts', '');
+  const loaded = modules[path].theme;
+  if (name !== 'types' && loaded) themes[name] = loaded;
+}

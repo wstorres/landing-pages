@@ -2,7 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
-import { theme, SEO, CLINIC_SCHEMA } from './mainHelpers';
+import { SEO, CLINIC_SCHEMA } from './mainHelpers';
+import { theme } from './config';
 
 const root = document.documentElement;
 root.style.setProperty('--cor-fundo-escuro', theme.dark);

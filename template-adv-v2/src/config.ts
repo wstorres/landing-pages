@@ -31,9 +31,15 @@ export const whatsapp = {
 
 import { themes, type ThemeName } from '@/theme';
 
-export const ACTIVE_THEME: ThemeName = 'liberty';
+// ... resto do arquivo ...
 
-export const theme = themes[ACTIVE_THEME];
+// Nome do tema = o que vem depois de "theme-" no nome do arquivo (ex.: theme-liberty.ts = 'liberty')
+export const ACTIVE_THEME: ThemeName = 'tradicional';
+
+if (!themes[ACTIVE_THEME]) {
+  console.warn(`Tema "${ACTIVE_THEME}" não encontrado. Usando "institucional".`);
+}
+export const theme = themes[ACTIVE_THEME] ?? themes.institucional;
 
 
 // ---------------------------------------------------------------------------------------------
