@@ -6,11 +6,11 @@
   :root {
     --cor-fundo-escuro: #021218;
     --cor-primaria: #062028;
-    --cor-destaque: #2CC990;
-    --cor-destaque-suave: #2CC99022;
+    --cor-destaque: #FF4D00;
+    --cor-destaque-suave: #FF4D0022;
     --cor-destaque-texto: #0F7659;
-    --cor-botao: #2CC990;
-    --cor-botao-hover: #22A877;
+    --cor-botao: #FF4D00;
+    --cor-botao-hover: #E04400;
     --cor-fundo-claro: #F0F7F5;
   }
 

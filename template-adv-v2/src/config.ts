@@ -25,45 +25,39 @@ export const whatsapp = {
   },
 };
 
+
 export const theme = {
-  // --- seus campos atuais, com as cores da referência ---
-  dark: '#1A2039',        // Header, bloco de urgência, rodapé
-  primary: '#232A49',     // Hero (gradiente de #1E2541 até #232A49), TrustBar, Contato
-  accent: '#FF4D00',      // Laranja de destaque (títulos, bordas, ícones)
-  accentText: '#CC3A00',  // Laranja em fundo claro (escurecido para passar contraste AA)
-  button: '#FF4D00',      // Botão primário
-  buttonHover: '#E04400', // Hover do botão primário
-  text: '#1A2039',        // Texto principal e títulos
+  // ===== CORES PRINCIPAIS (ligadas) =====
+  dark: '#192D4F',        // Azul-marinho: header, rodapé e blocos escuros
+  primary: '#1B3258',     // Azul secundário: TrustBar, contato e seções
+  accent: '#C8963E',      // Dourado: destaques, títulos, ícones e bordas
+  accentText: '#A87525',  // Dourado escuro para textos sobre fundos claros
+  button: '#C8963E',      // Fundo dos botões principais
+  buttonHover: '#B6812E', // Dourado escurecido no hover
+  text: '#192D4F',        // Textos e títulos sobre fundo claro
   cardBg: '#FFFFFF',      // Fundo dos cards
-  lightBg: '#F6F7FA',     // Fundo claro alternado
-  heroFrom: '#1E2541',
-  heroVia: '#232A49',
-  heroTo: '#1E2541',
-  heroAngle: '135deg',
+  lightBg: '#F6F7F8',     // Fundo claro alternado das seções
 
-  // --- campos novos sugeridos ---
-  textMuted: '#5A6180',     // Texto secundário nos cards e FAQ
-  textOnDark: '#C9CDE0',    // Subtítulo sobre fundo escuro
-  border: '#E4E6EE',        // Borda dos cards
-  accentSoft: '#FFF1EA',    // Fundo dos ícones dos cards
-  pillBg: '#202744',        // Selos do hero ("Sigilo absoluto"...)
-  pillBorder: '#2F3650',    // Borda dos selos
-  whatsapp: '#1FA855',      // Botão verde do quiz e do WhatsApp
-  whatsappHover: '#178A45', // Hover do verde
+  // ===== FUNDO DO HERO (ligado, é a faixa do topo da página) =====
+  heroFrom: '#192D4F',    // Azul-marinho predominante
+  heroVia: '#1C3459',     // Azul intermediário
+  heroTo: '#192D4F',      // Azul-marinho de fechamento
+  heroAngle: '135deg',    // Direção do degradê
 
+  // ===== RESERVA (ainda não ligadas a nenhum componente) =====
+  textMuted: '#64748B',   // Texto secundário
+  textOnDark: '#E7ECF3',  // Subtítulos sobre fundos escuros
+  border: '#D9E0E8',      // Bordas dos cards
+  accentSoft: '#F6EBD7',  // Fundo suave dos ícones dourados
+  pillBg: '#243858',      // Fundo dos selos do hero
+  pillBorder: '#3C526F',  // Borda dos selos
+  whatsapp: '#16843F',    // Verde dos botões de WhatsApp
+  whatsappHover: '#116B33', // Verde escurecido no hover
 
-
-
-
-
-
-
-
-
-
-
-
+  // --- Logo color ===
+  logoColor: '#19AFE3',   // Azul turquesa da marca
 };
+
 
 export const headerConfig = {
   showLogoText: true,

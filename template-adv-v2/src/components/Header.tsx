@@ -76,7 +76,7 @@ export default function Header() {
               href={buildWhatsAppUrl(whatsapp.messages.header)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1EBE5D] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-lg bg-[#1FA855] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#178A45] sm:inline-flex"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>{headerConfig.whatsAppButtonText}</span>
@@ -115,7 +115,7 @@ export default function Header() {
                 href={buildWhatsAppUrl(whatsapp.messages.header)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1EBE5D]"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1FA855] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#178A45]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>{headerConfig.whatsAppButtonText}</span>
