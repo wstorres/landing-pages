@@ -1,4 +1,4 @@
-import { ChevronDown, Mail, MapPin, Clock, Phone, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Mail, MapPin, Clock, Phone, ArrowRight } from 'lucide-react';
 import { aboutSection, contactSection, faqSection, howItWorksSection, whatsapp } from '@/config';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import LeadForm from './LeadForm';
@@ -7,49 +7,72 @@ export function AboutSection() {
   if (!aboutSection.enabled) return null;
 
   return (
-    <section id="quem-somos" className="bg-superficie-clara py-16 text-slate-800 sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section id="quem-somos" className="bg-white py-16 text-slate-800 sm:py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="lg:col-span-5">
           {aboutSection.image && (
-            <div className="mb-6 w-64 overflow-hidden rounded-2xl border-2 border-destaque/50 bg-white p-1.5 shadow-md sm:w-72">
+            <div className="relative overflow-hidden rounded-2xl border-b-4 border-destaque shadow-lg">
               <img
                 src={aboutSection.image}
                 alt={aboutSection.imageAlt || aboutSection.title}
                 width={800}
-                height={800}
+                height={600}
                 loading="lazy"
-                className="h-64 w-full rounded-xl object-cover sm:h-72"
+                className="h-72 w-full object-cover sm:h-80"
               />
+              {aboutSection.teamBadge && (
+                <span className="absolute bottom-4 left-4 rounded-full bg-marca-escuro/90 px-4 py-1.5 text-xs font-bold text-white shadow">
+                  {aboutSection.teamBadge}
+                </span>
+              )}
             </div>
           )}
-          <span className="text-xs font-bold uppercase tracking-widest text-destaque-texto">
-            Quando buscar orientação
-          </span>
+        </div>
+
+        <div className="lg:col-span-7">
+          {aboutSection.eyebrow && (
+            <span className="text-xs font-bold uppercase tracking-widest text-destaque-texto">
+              {aboutSection.eyebrow}
+            </span>
+          )}
           <h2 className="mt-2 text-3xl font-extrabold text-marca-escuro sm:text-4xl">
             {aboutSection.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             {aboutSection.description}
           </p>
-        </div>
 
-        <div className="grid gap-4 lg:col-span-7">
-          {aboutSection.highlightsTitle && (
-            <div className="mb-2 border-l-4 border-destaque pl-4">
-              <h3 className="text-2xl font-black tracking-tight text-marca-escuro sm:text-3xl">
-                {aboutSection.highlightsTitle}
-              </h3>
+          {aboutSection.bullets && aboutSection.bullets.length > 0 && (
+            <ul className="mt-5 space-y-2.5">
+              {aboutSection.bullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 text-sm font-medium text-slate-700"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-destaque-texto" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {aboutSection.stats && aboutSection.stats.length > 0 && (
+            <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
+              {aboutSection.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-slate-200/80 bg-superficie-clara/60 p-4 text-center shadow-sm"
+                >
+                  <p className="text-xl font-extrabold text-destaque-texto sm:text-2xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-slate-600">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
           )}
-          {aboutSection.highlights.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border border-slate-200/80 border-l-4 border-l-transparent bg-white p-5 shadow-sm transition-all hover:border-l-destaque hover:shadow-md"
-            >
-              <h4 className="text-base font-bold text-marca-escuro">{item.title}</h4>
-              <p className="mt-1 text-sm text-slate-600">{item.description}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

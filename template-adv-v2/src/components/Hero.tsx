@@ -82,12 +82,8 @@ export default function Hero() {
               width={1600}
               height={1067}
               fetchPriority="high"
-              className="h-[340px] w-full rounded-xl object-cover sm:h-[420px]"
+              className="h-[380px] w-full rounded-xl object-cover sm:h-[470px]"
             />
-            <div className="mt-2.5 flex items-center justify-between px-2 pb-1 text-xs text-slate-300">
-              <span>{BRAND_NAME}</span>
-              <span className="font-semibold text-destaque">Atendimento sigiloso</span>
-            </div>
           </div>
         </div>
       </div>

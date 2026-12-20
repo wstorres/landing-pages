@@ -175,14 +175,27 @@ export const leadDestination = {
 
 export const aboutSection = {
   enabled: true,
+  eyebrow: 'Quem vai cuidar do seu caso',
+  teamBadge: 'Nossa equipe',
   image:
     'https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop',
-  imageAlt: 'Advogado responsável pela consultoria jurídica em São Paulo',
-  title: 'Quem somos',
+  imageAlt: 'Equipe responsável pela consultoria jurídica em São Paulo',
+  title: BRAND_NAME,
   highlightsTitle: 'Nossas Especialidades',
   subtitle: 'Consultoria jurídica pautada pelo respeito, sigilo e clareza.',
   description:
-    'A Advocacia Cardoso e Associados (Advocacia Luiz e Associados Ltda) atua na Zona Oeste de São Paulo oferecendo consultoria e acompanhamento jurídico nas áreas Previdenciária, Civil e de Família para pessoas físicas e empresas.',
+    'Um escritório que atua com atenção individual do primeiro contato até a última etapa, oferecendo orientação jurídica clara nas áreas Previdenciária, Civil e de Família.',
+  bullets: [
+    'Advogados inscritos na OAB/SP',
+    'Atendimento online para todo o Brasil e presencial em São Paulo',
+    'Linguagem simples, sem "juridiquês"',
+    'Você acompanha cada etapa do seu processo',
+  ],
+  stats: [
+    { value: '15+', label: 'anos de atuação' },
+    { value: '+1.500', label: 'casos atendidos' },
+    { value: '4,9★', label: 'no Google' },
+  ],
   highlights: [
     {
       title: 'Direito Previdenciário',
@@ -197,6 +210,34 @@ export const aboutSection = {
       description: 'Condução acolhedora e discreta de divórcios, guarda, pensão e inventários.',
     },
   ],
+};
+
+export const specialtiesSection = {
+  enabled: true,
+  title: 'Nossas Especialidades',
+  items: [
+    {
+      title: 'Direito Previdenciário',
+      description: 'Análise de histórico contributivo, aposentadorias, auxílios e revisões no INSS.',
+    },
+    {
+      title: 'Direito Civil',
+      description: 'Assessoria em contratos, obrigações, responsabilidade civil e demandas empresariais.',
+    },
+    {
+      title: 'Direito de Família',
+      description: 'Condução acolhedora e discreta de divórcios, guarda, pensão e inventários.',
+    },
+  ],
+};
+
+export const finalCtaSection = {
+  enabled: true,
+  title: 'Precisa de orientação jurídica para o seu caso?',
+  subtitle:
+    'Conte o que aconteceu. Um advogado analisa sua situação com sigilo profissional e orienta sobre os próximos passos.',
+  primaryButtonText: 'Quero analisar meu caso',
+  whatsappButtonText: 'Falar no WhatsApp',
 };
 
 export const howItWorksSection = {
