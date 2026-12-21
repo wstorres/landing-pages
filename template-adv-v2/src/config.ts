@@ -34,7 +34,7 @@ import { themes, type ThemeName } from '@/theme';
 // ... resto do arquivo ...
 
 // Nome do tema = o que vem depois de "theme-" no nome do arquivo (ex.: theme-liberty.ts = 'liberty')
-export const ACTIVE_THEME: ThemeName = 'moderno';
+export const ACTIVE_THEME: ThemeName = 'institucional'
 
 if (!themes[ACTIVE_THEME]) {
   console.warn(`Tema "${ACTIVE_THEME}" não encontrado. Usando "institucional".`);
@@ -60,6 +60,7 @@ export const headerConfig = {
 
 export const HERO_IMAGE =
   'https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1067&fit=crop';
+export const HERO_BG_IMAGE = ''; // Caminho ou URL da imagem de fundo do hero (opcional)
 export const overlayColor = '#0B192C';
 export const overlayOpacity = 0.78;
 
@@ -91,7 +92,6 @@ export const HERO_TRUST_BADGES = [
   'Atendimento ético e sigiloso',
   'Análise documental individualizada',
   'Atuação na Zona Oeste de São Paulo',
-  'Não cobramos consulta',
 ];
 
 export const TRUST_BAR_ITEMS = [
@@ -362,7 +362,7 @@ export const SEO = {
     'advogado previdenciário são paulo, direito previdenciário INSS, advogado civil zona oeste, direito de família são paulo, consultoria jurídica',
   image: HERO_IMAGE,
   // Preencha com o domínio definitivo (ex.: https://www.seusite.adv.br/) quando publicar
-  canonicalUrl: '',
+  canonicalUrl: 'https://adv2.upndata.workers.dev/',
 };
 
 export interface RecomendacaoItem {

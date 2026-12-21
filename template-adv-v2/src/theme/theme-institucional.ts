@@ -15,6 +15,9 @@ export const theme = {
   heroVia: '#1C3459',     // Azul intermediário
   heroTo: '#192D4F',      // Azul-marinho de fechamento
   heroAngle: '135deg',    // Direção do degradê
+  heroTitle: '#FFFFFF',   // Cor do título, badge e botão secundário no hero
+  heroSubtitle: '#CBD5E1', // Cor do subtítulo e lista de confiança no hero
+  heroHighlight: '#C8963E', // Cor da segunda linha de destaque do título no hero
 
   // ===== RESERVA (ainda não ligadas a nenhum componente) =====
   textMuted: '#64748B',   // Texto secundário

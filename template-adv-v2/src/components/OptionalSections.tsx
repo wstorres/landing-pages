@@ -164,18 +164,18 @@ export function ContactSection() {
   if (!contactSection.enabled) return null;
 
   return (
-    <section id="contato" className="bg-marca py-16 text-white sm:py-20">
+    <section id="contato" className="bg-white py-16 text-black sm:py-20">
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-4 lg:col-span-5">
           <span className="text-xs font-bold uppercase tracking-widest text-destaque">
             Contato
           </span>
           <h2 className="text-3xl font-extrabold">{contactSection.title}</h2>
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-black">
             Envie sua solicitação pelo formulário ao lado para nossa equipe retornar com sigilo e agilidade.
           </p>
 
-          <div className="space-y-3 pt-2 text-sm text-slate-300">
+          <div className="space-y-3 pt-2 text-sm text-black">
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-destaque" />
               <span>{contactSection.address}</span>

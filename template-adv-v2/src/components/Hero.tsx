@@ -1,8 +1,7 @@
 import { ArrowDown, ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
-  BRAND_NAME,
   HERO_BADGE,
-  HERO_IMAGE,
+  HERO_BG_IMAGE,
   HERO_SUBTITLE,
   HERO_TITLE,
   HERO_TRUST_BADGES,
@@ -10,6 +9,7 @@ import {
   whatsapp,
 } from '@/config';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import LeadForm from './LeadForm';
 import WhatsAppIcon from './WhatsAppIcon';
 
 // Escolhe texto branco ou escuro conforme a cor do fundo do botão
@@ -24,9 +24,9 @@ function readableOn(hex: string) {
 
 export default function Hero() {
   const light = theme.heroLight === true;
-  const titleColor = light ? theme.text : '#FFFFFF';
-  const mutedColor = light ? theme.textMuted : '#CBD5E1';
-  const highlight = light ? theme.accentText : theme.accent;
+  const titleColor = theme.heroTitle ?? (light ? theme.text : '#FFFFFF');
+  const mutedColor = theme.heroSubtitle ?? (light ? theme.textMuted : '#CBD5E1');
+  const highlight = theme.heroHighlight ?? (light ? theme.accentText : theme.accent);
   const outline = `color-mix(in srgb, ${titleColor} 25%, transparent)`;
 
   const gradient = `linear-gradient(${theme.heroAngle}, ${theme.heroFrom} 0%, ${theme.heroVia} 50%, ${theme.heroTo} 100%)`;
@@ -34,6 +34,10 @@ export default function Hero() {
     `radial-gradient(ellipse 55% 60% at 15% 88%, color-mix(in srgb, ${theme.accent} 18%, transparent) 0%, transparent 70%)`,
     `radial-gradient(ellipse 50% 55% at 58% 18%, color-mix(in srgb, ${theme.primary} 60%, transparent) 0%, transparent 72%)`,
     `radial-gradient(ellipse 45% 60% at 92% 65%, color-mix(in srgb, ${theme.accent} 14%, transparent) 0%, transparent 75%)`,
+  ];
+  const bgLayers = [
+    ...(light ? [gradient] : [...glows, gradient]),
+    ...(HERO_BG_IMAGE ? [`url('${HERO_BG_IMAGE}')`] : []),
   ];
 
   return (
@@ -43,7 +47,8 @@ export default function Hero() {
       style={{
         backgroundColor: theme.heroFrom,
         color: titleColor,
-        backgroundImage: (light ? [gradient] : [...glows, gradient]).join(', '),
+        backgroundImage: bgLayers.join(', '),
+        ...(HERO_BG_IMAGE ? { backgroundSize: 'cover', backgroundPosition: 'center' } : {}),
       }}
     >
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -107,19 +112,7 @@ export default function Hero() {
         </div>
 
         <div className="lg:col-span-5">
-          <div
-            className="relative overflow-hidden rounded-2xl border bg-marca p-2 shadow-2xl"
-            style={{ borderColor: outline }}
-          >
-            <img
-              src={HERO_IMAGE}
-              alt={`${BRAND_NAME} — Consultoria em Direito Previdenciário, Civil e Família em São Paulo`}
-              width={1600}
-              height={1067}
-              fetchPriority="high"
-              className="h-[380px] w-full rounded-xl object-cover sm:h-[470px]"
-            />
-          </div>
+          <LeadForm />
         </div>
       </div>
     </section>
