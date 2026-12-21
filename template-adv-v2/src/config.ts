@@ -4,6 +4,7 @@
 
 export const LP_ID = import.meta.env.VITE_LP_ID || 'advogado-cardoso-blog';
 export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
+export const SHOW_DEMO_BANNER = true; // true = exibe a tarja | false = oculta
 
 export const BRAND_NAME = 'Advocacia Cardoso e Associados';
 export const BRAND_LEGAL_NAME = 'Advocacia Luiz e Associados Ltda';
