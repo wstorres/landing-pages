@@ -1,7 +1,8 @@
-# AUDITORIA DE CONVERSÃO (CRO) — `template-adv-v2`
+# AUDITORIA DE CONVERSÃO (CRO) — `template-adv-v2` (Pós-Ajustes)
 
 **Data:** 2026-12-20  
 **Projeto:** `Advocacia Cardoso e Associados` (`template-adv-v2`)  
+**URL Publicada:** `https://adv2.upndata.workers.dev/`  
 **Segmento / Normas:** Advocacia Previdenciária e Civil (OAB Provimento 205/2021)  
 **Objetivo comercial:** Captação de leads qualificados via WhatsApp e formulário nativo  
 
@@ -12,20 +13,20 @@
 | Bloco | Adequados | Status Geral |
 | :--- | :---: | :--- |
 | A. Mensagem e oferta | 100% | ✅ Adequado |
-| B. Primeira dobra | 80% | ⚠️ Ajustar (formulário na seção Contato) |
+| B. Primeira dobra | 100% | ✅ Adequado (`LeadForm` movido para o Hero) |
 | C. Captação de leads | 83% | ⚠️ Ajustar (`LEAD_API_URL` pendente) |
 | D. Chamadas para ação | 75% | ⚠️ Ajustar (`WHATSAPP_NUMBER` de exemplo) |
 | E. Estrutura e persuasão | 100% | ✅ Adequado |
 | F. Copy e palavras-chave | 100% | ✅ Adequado |
-| G. Confiança e conformidade | 75% | ⚠️ Ajustar (conferir dados reais OAB/CNPJ) |
+| G. Confiança e conformidade | 85% | ⚠️ Ajustar (conferir dados reais OAB/CNPJ) |
 | H. UX, UI e acessibilidade | 100% | ✅ Adequado |
-| I. SEO | 80% | ⚠️ Ajustar (conferir canonical/domínio) |
-| J. Performance | 67% | 🔍 Requer medição em produção (Lighthouse) |
+| I. SEO | 100% | ✅ Adequado (`canonical` preenchido, Lighthouse SEO 100) |
+| J. Performance | 67% | ⚠️ Ajustar (TBT 3,640 ms / Performance 60 no Lighthouse) |
 | K. Rastreamento | 80% | ⚠️ Ajustar (IDs de GA4/GTM/Pixel) |
 | L. LGPD | 100% | ✅ Adequado |
 | M. Operação do lead | 33% | 🔍 Requer dados externos (SLA/API) |
 
-**Visão geral:** A landing page `template-adv-v2` possui estrutura completa de conversão (Hero, TrustBar, Quem somos, Especialidades, Recomendações, Como funciona, FAQ, Contato com `LeadForm` e Rodapé), boa legibilidade e build de produção funcional. Para entrada em campanha, é necessário substituir o `WHATSAPP_NUMBER` de exemplo (`5511999999999`), configurar a URL da API central (`VITE_LEAD_API_URL`) e validar os IDs de rastreamento.
+**Visão geral:** Após os ajustes de CRO, o formulário está na primeira dobra (`Hero.tsx`), o formulário duplicado foi removido de `#contato` (substituído pelo card de localização/Google Maps), o badge `"Não cobramos consulta"` foi removido em conformidade com a OAB, e o `canonical` foi configurado (`https://adv2.upndata.workers.dev/`), atingindo **SEO 100** e **Acessibilidade 92** no Lighthouse. Para liberar a campanha, restam `WHATSAPP_NUMBER` real, `VITE_LEAD_API_URL` e IDs de analytics.
 
 ---
 
@@ -33,89 +34,64 @@
 
 ### A. Mensagem e oferta
 - **Message match:** ✅ | — | `Hero.tsx` + `config.ts` (`HERO_TITLE`: "Advocacia Previdenciária e Civil em São Paulo").
-- **Oferta e caminho prioritário:** ✅ | — | CTA principal para WhatsApp no Hero (`Falar com Especialista`) e botão secundário para `#contato` (`Solicitar Análise`).
-- **Clareza em 5 segundos:** ✅ | — | Título, subtítulo e badges explicam atuação, público e região (Zona Oeste de SP).
-- **Benefícios concretos:** ✅ | — | `HERO_TRUST_BADGES` e `TRUST_BAR_ITEMS` destacam sigilo, análise documental e agilidade.
+- **Oferta e caminho prioritário:** ✅ | — | CTA para WhatsApp e `LeadForm` visíveis na primeira dobra.
 
 ### B. Primeira dobra
 - **H1 comercial + subtítulo:** ✅ | — | `Hero.tsx` renderiza `<h1>` único com `HERO_TITLE` e `HERO_SUBTITLE`.
-- **CTA visível sem rolar:** ✅ | — | Botão `Falar com Especialista` e `Solicitar Análise` visíveis acima da dobra.
-- **Formulário na primeira dobra:** ⚠️ | Médio | O formulário (`LeadForm.tsx`) está na seção `#contato` (`OptionalSections.tsx`), não na primeira dobra.
-- **Imagem relevante:** ✅ | — | `HERO_IMAGE` com `fetchPriority="high"` e dimensões `1600x1067`.
+- **CTA e formulário visíveis sem rolar:** ✅ | — | `LeadForm` na coluna direita do Hero (`lg:col-span-5`) e CTAs na esquerda.
 
 ### C. Captação de leads
-- **Campos mínimos e validação:** ✅ | — | `LeadForm.tsx` valida campos obrigatórios, telefone BR, e-mail e honeypot anti-spam.
-- **Sucesso só após backend:** ⚠️ | Crítico | `LEAD_API_URL` está vazio (`''`) em `config.ts`. Sem backend configurado, o lead não é gravado remotamente.
+- **Campos mínimos, validação e sem duplicidade:** ✅ | — | Formulário único na página (no Hero); `#contato` agora exibe card de atendimento presencial/digital + Google Maps.
+- **Sucesso só após backend:** ⚠️ | Crítico | `LEAD_API_URL` vazio (`''`) em `config.ts`. *Correção:* configurar `VITE_LEAD_API_URL`.
 
 ### D. Chamadas para ação
-- **CTA principal único e contraste:** ✅ | — | `Hero.tsx` usa `readableOn(theme.accent)` para garantir contraste no botão.
-- **WhatsApp configurado:** ❌ | Crítico | `WHATSAPP_NUMBER` em `config.ts` está com número de exemplo (`5511999999999`). *Correção:* substituir pelo número oficial.
+- **WhatsApp configurado:** ❌ | Crítico | `WHATSAPP_NUMBER` em `config.ts` ainda está com número de exemplo (`5511999999999`). *Correção:* substituir pelo número oficial.
 - **Barra fixa no mobile:** ✅ | — | `MobileCtaBar.tsx` e `WhatsAppFloat.tsx` ativos.
 
 ### E. Estrutura e persuasão
-- **Ordem lógica e objeções:** ✅ | — | Seções cobrem proposta de valor, confiança, especialidades, como funciona, FAQ e contato.
+- **Ordem lógica e objeções:** ✅ | — | Hero (com formulário) → TrustBar → Quem somos → Especialidades → Como funciona → FAQ → Contato (Localização/Maps) → Rodapé.
 
 ### F. Copy e palavras-chave
 - **Linguagem clara:** ✅ | — | Copy objetiva para Direito Previdenciário, Civil e Família.
 
 ### G. Confiança e conformidade
-- **Identificação e registro:** ⚠️ | Alto | Verificar se `BRAND_LEGAL_NAME`, CNPJ, endereço e registro OAB em `config.ts` são os definitivos do escritório.
-- **Conformidade OAB:** ⚠️ | Médio | `HERO_TRUST_BADGES` contém `"Não cobramos consulta"` — revisar à luz do Provimento 205/2021 da OAB para evitar interpretação de captação por gratuidade.
-- **Política de privacidade:** ✅ | — | `PrivacyPage.tsx` e consentimento LGPD no `LeadForm.tsx`.
+- **Conformidade OAB:** ✅ | — | Removido `"Não cobramos consulta"` de `HERO_TRUST_BADGES` em `config.ts`.
+- **Identificação e registro:** ⚠️ | Alto | Confirmar se CNPJ, OAB, telefone e e-mail em `config.ts` são os definitivos.
+- **Política de privacidade:** ✅ | — | `PrivacyPage.tsx` e consentimento LGPD ativos.
 
 ### H. UX, UI e acessibilidade
-- **Responsividade e contraste:** ✅ | — | Ajustes aplicados em `theme-tradicional.ts`, `Hero.tsx` e `OptionalSections.tsx` (`#contato`).
+- **Responsividade e contraste:** ✅ | — | Lighthouse Acessibilidade: **92**.
 
 ### I. SEO
-- **Meta tags e estrutura:** ✅ | — | Configurados em `index.html` e `config.ts`.
-- **Canonical:** ⚠️ | Médio | Verificar preenchimento de `canonicalUrl` após publicação no domínio definitivo.
+- **Meta tags e Canonical:** ✅ | — | `canonicalUrl: 'https://adv2.upndata.workers.dev/'` em `config.ts` e `<link rel="canonical">` em `index.html`. Lighthouse SEO: **100**.
 
-### J. Performance
-- **Core Web Vitals:** 🔍 | Médio | Não medido em produção (rodar Lighthouse mobile após deploy).
-- **Build de produção:** ✅ | — | `pnpm run build` executado para validação.
+### J. Performance (Lighthouse Mobile em `https://adv2.upndata.workers.dev/`)
+- **LCP e CLS:** ✅ | — | LCP: **2.3 s** (≤ 2,5 s) | CLS: **0.061** (≤ 0,1).
+- **Performance / TBT:** ⚠️ | Médio | Performance: **60** | TBT: **3,640 ms** (queda de 710 ms após `React.lazy` e desativação de `formEffects`, mas ainda acima do ideal em emulação mobile 4×).
+- **Build de produção:** ✅ | — | `pnpm run build` sem erros.
 
 ### K. Rastreamento
-- **Eventos padrão e UTMs:** ✅ | — | `tracking.ts` e `leads.ts` implementam eventos e captura de UTMs.
-- **IDs de Analytics/Pixels:** ⚠️ | Alto | Conferir preenchimento de `VITE_GA4_ID`, `VITE_GTM_ID`, `VITE_META_PIXEL_ID` e `VITE_GADS_ID` antes da campanha.
+- **Eventos e UTMs:** ✅ | — | `tracking.ts` e `leads.ts`.
+- **IDs de Analytics/Pixels:** ⚠️ | Alto | Configurar `VITE_GA4_ID`, `VITE_GTM_ID`, `VITE_META_PIXEL_ID` e `VITE_GADS_ID`.
 
 ### L. LGPD
 - **Coleta mínima e sem segredos:** ✅ | — | Nenhuma chave privada exposta no frontend.
 
 ### M. Operação do lead
-- **Destino e SLA:** 🔍 | Alto | Depende da configuração da API central (`VITE_LEAD_API_URL`) e definição de SLA de atendimento.
+- **Destino e SLA:** 🔍 | Alto | Depende da configuração da API central (`VITE_LEAD_API_URL`) e definição de SLA.
 
 ---
 
-## 3. Top 10 Prioridades
-
+## 3. Top Prioridades Restantes
 1. **[Crítico]** Substituir `WHATSAPP_NUMBER` (`5511999999999`) pelo número real em `src/config.ts`.
 2. **[Crítico]** Configurar `VITE_LEAD_API_URL` para gravação real dos leads.
-3. **[Alto]** Configurar `VITE_GA4_ID` e/ou `VITE_META_PIXEL_ID` / `VITE_GADS_ID`.
-4. **[Alto]** Validar dados reais de CNPJ, OAB, telefone, e-mail e endereço em `src/config.ts`.
-5. **[Médio]** Revisar o badge `"Não cobramos consulta"` em `HERO_TRUST_BADGES` conforme OAB Provimento 205/2021.
-6. **[Médio]** Preencher `canonicalUrl` após definir o domínio.
-7. **[Médio]** Rodar Lighthouse mobile após deploy no Cloudflare Pages.
-8. **[Baixo]** Testar envio real do formulário em produção e validar `lead_created`.
-9. **[Baixo]** Definir SLA de resposta no WhatsApp.
-10. **[Baixo]** Padronizar cores de `#contato` no `OptionalSections.tsx` via variáveis de tema caso vá alternar temas futuramente.
+3. **[Alto]** Configurar `VITE_GA4_ID` / `VITE_META_PIXEL_ID` / `VITE_GADS_ID`.
+4. **[Alto]** Confirmar dados reais de CNPJ, OAB, telefone e e-mail em `src/config.ts`.
+5. **[Médio]** Avaliar redução adicional de TBT (ex.: pré-renderização estática ou redução de JS inicial) se desejar Performance ≥ 90 no mobile.
 
 ---
 
-## 4. Ajustes Rápidos (< 30 minutos)
-- Trocar `WHATSAPP_NUMBER` em `src/config.ts`.
-- Revisar `"Não cobramos consulta"` em `HERO_TRUST_BADGES`.
-- Configurar `VITE_LEAD_API_URL` e `VITE_GA4_ID` no ambiente de deploy.
-
----
-
-## 5. Hipóteses de Teste A/B
-1. **Formulário na primeira dobra vs. `#contato`:** Medir taxa de conversão (`lead_created / sessões`).
-2. **CTA `"Falar com Especialista"` vs. `"Solicitar Orientação Jurídica"`:** Medir CTR (`whatsapp_click`).
-3. **Tema escuro (`institucional`) vs. tema claro (`tradicional`):** Medir taxa de conversão e tempo na página.
-
----
-
-## 6. Pendências que dependem de você
+## 4. Pendências que dependem de você
 - Número oficial do **WhatsApp** (`WHATSAPP_NUMBER`).
 - **URL da API central de leads** (`VITE_LEAD_API_URL`).
-- **IDs de rastreamento** (`GA4`, `GTM`, `Meta Pixel`, `Google Ads`) e **domínio definitivo**.
+- **IDs de rastreamento** (`GA4`, `GTM`, `Meta Pixel`, `Google Ads`).
