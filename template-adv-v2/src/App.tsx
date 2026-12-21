@@ -1,19 +1,27 @@
+import { lazy, Suspense } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import TrustBar from '@/components/TrustBar';
-import {
-  AboutSection,
-  ContactSection,
-  FaqSection,
-  HowItWorksSection,
-} from '@/components/OptionalSections';
-import SpecialtiesSection from '@/components/SpecialtiesSection';
-import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import MobileCtaBar from '@/components/MobileCtaBar';
 import ConfigBanner from '@/components/ConfigBanner';
 import TrackingScripts from '@/components/TrackingScripts';
-import PrivacyPage from '@/components/PrivacyPage';
+
+const SpecialtiesSection = lazy(() => import('@/components/SpecialtiesSection'));
+const AboutSection = lazy(() =>
+  import('@/components/OptionalSections').then((m) => ({ default: m.AboutSection }))
+);
+const HowItWorksSection = lazy(() =>
+  import('@/components/OptionalSections').then((m) => ({ default: m.HowItWorksSection }))
+);
+const FaqSection = lazy(() =>
+  import('@/components/OptionalSections').then((m) => ({ default: m.FaqSection }))
+);
+const ContactSection = lazy(() =>
+  import('@/components/OptionalSections').then((m) => ({ default: m.ContactSection }))
+);
+const Footer = lazy(() => import('@/components/Footer'));
+const PrivacyPage = lazy(() => import('@/components/PrivacyPage'));
 
 export default function App() {
   const isPrivacyPage =
@@ -24,7 +32,9 @@ export default function App() {
     return (
       <>
         <TrackingScripts />
-        <PrivacyPage />
+        <Suspense fallback={null}>
+          <PrivacyPage />
+        </Suspense>
       </>
     );
   }
@@ -37,13 +47,17 @@ export default function App() {
       <main className="flex-1">
         <Hero />
         <TrustBar />
-        <AboutSection />
-        <SpecialtiesSection />
-        <HowItWorksSection />
-        <FaqSection />
-        <ContactSection />
+        <Suspense fallback={null}>
+          <AboutSection />
+          <SpecialtiesSection />
+          <HowItWorksSection />
+          <FaqSection />
+          <ContactSection />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <WhatsAppFloat />
       <MobileCtaBar />
     </div>

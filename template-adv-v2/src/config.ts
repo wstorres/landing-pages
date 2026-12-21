@@ -170,7 +170,7 @@ export const formConfig = {
 };
 
 export const formEffects = {
-  enabled: true,
+  enabled: false,
   shakeOnLoad: true,
   glowEveryMs: 8000,
 };

@@ -195,8 +195,46 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="text-slate-800 lg:col-span-7">
-          <LeadForm />
+        <div className="lg:col-span-7">
+          {contactSection.mapEmbedUrl ? (
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+              <iframe
+                src={contactSection.mapEmbedUrl}
+                title="Localização do escritório"
+                loading="lazy"
+                className="h-[340px] w-full border-0"
+              />
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+              <span className="text-xs font-bold uppercase tracking-widest text-destaque">
+                Atendimento Presencial e Digital
+              </span>
+              <h3 className="mt-2 text-xl font-extrabold text-black">
+                Agende sua orientação jurídica
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Atendemos presencialmente na Zona Oeste de São Paulo e de forma digital para todo o estado. Se preferir, preencha o formulário no topo da página ou fale diretamente pelo WhatsApp.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactSection.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-slate-100"
+                >
+                  <MapPin className="h-4 w-4 text-destaque" />
+                  <span>Ver no Google Maps</span>
+                </a>
+                <a
+                  href="#inicio"
+                  className="inline-flex items-center gap-2 rounded-xl bg-destaque px-5 py-3 text-sm font-bold text-white shadow-sm transition-opacity hover:opacity-90"
+                >
+                  <span>Ir para o formulário</span>
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
