@@ -1,7 +1,7 @@
 import { CheckCircle2, ChevronDown, Mail, MapPin, Clock, Phone, ArrowRight } from 'lucide-react';
 import { aboutSection, contactSection, faqSection, howItWorksSection, whatsapp } from '@/config';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
-import LeadForm from './LeadForm';
+
 
 export function AboutSection() {
   if (!aboutSection.enabled) return null;
