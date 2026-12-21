@@ -12,7 +12,7 @@ export const BRAND_CITY = 'São Paulo · Zona Norte';
 export const LOGO_PATH = '/img/rota-log/logo-png.png';
 export const FAVICON_PATH = '/favicon.png';
 
-export const WHATSAPP_NUMBER = '55992611609';
+export const WHATSAPP_NUMBER = '5511992611609';
 
 export const whatsapp = {
   messages: {

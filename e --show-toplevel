@@ -1,0 +1,92 @@
+[1mdiff --git a/transporte-blog/src/App.tsx b/transporte-blog/src/App.tsx[m
+[1mindex 6604a81..43705af 100644[m
+[1m--- a/transporte-blog/src/App.tsx[m
+[1m+++ b/transporte-blog/src/App.tsx[m
+[36m@@ -10,13 +10,13 @@[m [mimport {[m
+ import Footer from '@/components/Footer';[m
+ import WhatsAppFloat from '@/components/WhatsAppFloat';[m
+ import MobileCtaBar from '@/components/MobileCtaBar';[m
+[31m-import ConfigBanner from '@/components/ConfigBanner';[m
+[32m+[m[32mimport DemoBanner from '@/components/DemoBanner';[m
+ import TrackingScripts from '@/components/TrackingScripts';[m
+ [m
+ export default function App() {[m
+   return ([m
+     <div className="flex min-h-screen flex-col">[m
+[31m-      <ConfigBanner />[m
+[32m+[m[32m      <DemoBanner />[m
+       <TrackingScripts />[m
+       <Header />[m
+       <main className="flex-1">[m
+[1mdiff --git a/transporte-blog/src/components/DemoBanner.tsx b/transporte-blog/src/components/DemoBanner.tsx[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e37afa3[m
+[1m--- /dev/null[m
+[1m+++ b/transporte-blog/src/components/DemoBanner.tsx[m
+[36m@@ -0,0 +1,66 @@[m
+[32m+[m
+[32m+[m[32mimport { useState } from 'react';[m
+[32m+[m[32mimport { BRAND_NAME } from '@/config';[m
+[32m+[m[32mimport { DEMO_BANNER } from '@/demoBanner';[m
+[32m+[m
+[32m+[m[32mexport default function DemoBanner() {[m
+[32m+[m[32m  const [open, setOpen] = useState(() => {[m
+[32m+[m[32m    try {[m
+[32m+[m[32m      return sessionStorage.getItem('demoBannerClosed') !== '1';[m
+[32m+[m[32m    } catch {[m
+[32m+[m[32m      return true;[m
+[32m+[m[32m    }[m
+[32m+[m[32m  });[m
+[32m+[m
+[32m+[m[32m  if (!DEMO_BANNER.enabled || !open) return null;[m
+[32m+[m
+[32m+[m[32m  const msg =[m
+[32m+[m[32m    DEMO_BANNER.message.replace('{marca}', BRAND_NAME);[m
+[32m+[m
+[32m+[m[32m  const href = `https://wa.me/${DEMO_BANNER.whatsappNumber}?text=${encodeURIComponent(msg)}`;[m
+[32m+[m
+[32m+[m[32m  const close = () => {[m
+[32m+[m[32m    setOpen(false);[m
+[32m+[m[32m    try {[m
+[32m+[m[32m      sessionStorage.setItem('demoBannerClosed', '1');[m
+[32m+[m[32m    } catch {[m
+[32m+[m[32m      // Ignora indisponibilidade do sessionStorage[m
+[32m+[m[32m    }[m
+[32m+[m[32m  };[m
+[32m+[m
+[32m+[m[32m  return ([m
+[32m+[m[32m    <div[m
+[32m+[m[32m      className="flex flex-wrap items-center justify-center gap-3 px-4 py-2 text-center text-sm"[m
+[32m+[m[32m      style={{[m
+[32m+[m[32m        backgroundColor: DEMO_BANNER.bgColor,[m
+[32m+[m[32m        color: DEMO_BANNER.textColor,[m
+[32m+[m[32m      }}[m
+[32m+[m[32m    >[m
+[32m+[m[32m      <span>[m
+[32m+[m[32m        {DEMO_BANNER.text} <strong>{DEMO_BANNER.phoneLabel}</strong>[m
+[32m+[m[32m      </span>[m
+[32m+[m
+[32m+[m[32m      <a[m
+[32m+[m[32m        href={href}[m
+[32m+[m[32m        target="_blank"[m
+[32m+[m[32m        rel="noopener noreferrer"[m
+[32m+[m[32m        className="rounded-full px-4 py-1 font-semibold"[m
+[32m+[m[32m        style={{[m
+[32m+[m[32m          backgroundColor: DEMO_BANNER.buttonColor,[m
+[32m+[m[32m          color: '#111827',[m
+[32m+[m[32m        }}[m
+[32m+[m[32m      >[m
+[32m+[m[32m        {DEMO_BANNER.ctaLabel}[m
+[32m+[m[32m      </a>[m
+[32m+[m
+[32m+[m[32m      <button[m
+[32m+[m[32m        type="button"[m
+[32m+[m[32m        onClick={close}[m
+[32m+[m[32m        aria-label="Fechar aviso"[m
+[32m+[m[32m        className="ml-1 opacity-70 hover:opacity-100"[m
+[32m+[m[32m      >[m
+[32m+[m[32m        ✕[m
+[32m+[m[32m      </button>[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m  );[m
+[32m+[m[32m}[m

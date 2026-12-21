@@ -10,13 +10,13 @@ import {
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import MobileCtaBar from '@/components/MobileCtaBar';
-import DemoBanner from '@/components/DemoBanner';
+import ConfigBanner from '@/components/ConfigBanner';
 import TrackingScripts from '@/components/TrackingScripts';
 
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
-      <DemoBanner />
+      <ConfigBanner />
       <TrackingScripts />
       <Header />
       <main className="flex-1">
