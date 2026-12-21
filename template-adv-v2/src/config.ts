@@ -423,5 +423,9 @@ export const recomendacoes = {
       data: '2026-01',
       origem: 'Manual',
     },
+
+    
   ] as RecomendacaoItem[],
+
+  
 };
