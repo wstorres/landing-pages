@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Lock } from 'lucide-react';
-import { formConfig, formEffects, whatsapp } from '@/config';
-import { submitLead } from '@/lib/leads';
+import { LEAD_SHEET_URL, formConfig, formEffects, whatsapp } from '@/config';
+import { sendLeadToSheet, submitLead } from '@/lib/leads';
 import { trackEvent } from '@/lib/tracking';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -65,9 +65,16 @@ export default function LeadForm() {
   const validateField = (name: string, val: string): string => {
     const field = formConfig.fields.find((f) => f.name === name);
     if (!field) return '';
-    if (field.required && !val.trim()) return 'Campo obrigatório.';
-    if (field.type === 'tel' && val.trim() && val.replace(/\D/g, '').length < 10) {
-      return 'Informe um WhatsApp válido com DDD.';
+    const isRequired = field.required || name === 'nome' || name === 'whatsapp';
+    if (isRequired && !val.trim()) return 'Campo obrigatório.';
+    if (name === 'nome' && val.replace(/[^a-zA-ZÀ-ÿ]/g, '').length < 2) {
+      return 'Informe seu nome (mínimo 2 letras).';
+    }
+    if (field.type === 'tel' || name === 'whatsapp') {
+      const digits = val.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 11) {
+        return 'Informe um WhatsApp válido com DDD (10 ou 11 dígitos).';
+      }
     }
     if (field.type === 'email' && val.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
       return 'Informe um e-mail válido.';
@@ -97,6 +104,17 @@ export default function LeadForm() {
     setSubmitting(true);
     setSubmitError('');
     trackEvent('form_submit');
+
+    if (LEAD_SHEET_URL) {
+      sendLeadToSheet(values, honeypot);
+      trackEvent('lead_created');
+      trackEvent('conversion');
+      window.open(buildWhatsAppUrl(whatsapp.messages.formSuccess, values), '_blank', 'noopener,noreferrer');
+      setSubmitted(true);
+      setSubmitting(false);
+      return;
+    }
+
     const result = await submitLead(values);
     setSubmitting(false);
 
@@ -276,9 +294,14 @@ export default function LeadForm() {
             <ArrowRight className="h-4 w-4" />
           </button>
 
-          <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-            <Lock className="h-3 w-3" />
-            <span>{formConfig.securityNote}</span>
+          <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-slate-500">
+            <Lock className="h-3 w-3 shrink-0" />
+            <span>
+              Seus dados são salvos para contato.{' '}
+              <a href="/privacidade" className="underline hover:text-slate-700">
+                Política de Privacidade
+              </a>
+            </span>
           </p>
         </form>
       )}

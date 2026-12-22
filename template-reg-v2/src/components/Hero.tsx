@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2 } from 'lucide-react';
 import {
   HERO_BADGE,
   HERO_BG_IMAGE,
@@ -6,11 +6,8 @@ import {
   HERO_TITLE,
   HERO_TRUST_BADGES,
   theme,
-  whatsapp,
 } from '@/config';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import LeadForm from './LeadForm';
-import WhatsAppIcon from './WhatsAppIcon';
 
 // Escolhe texto branco ou escuro conforme a cor do fundo do botão
 function readableOn(hex: string) {
@@ -29,7 +26,16 @@ export default function Hero() {
   const highlight = theme.heroHighlight ?? (light ? theme.accentText : theme.accent);
   const outline = `color-mix(in srgb, ${titleColor} 25%, transparent)`;
 
-  const gradient = `linear-gradient(${theme.heroAngle}, ${theme.heroFrom} 0%, ${theme.heroVia} 50%, ${theme.heroTo} 100%)`;
+  const gradientFrom = HERO_BG_IMAGE
+    ? `color-mix(in srgb, ${theme.heroFrom} ${light ? '88%' : '82%'}, transparent)`
+    : theme.heroFrom;
+  const gradientVia = HERO_BG_IMAGE
+    ? `color-mix(in srgb, ${theme.heroVia} ${light ? '84%' : '76%'}, transparent)`
+    : theme.heroVia;
+  const gradientTo = HERO_BG_IMAGE
+    ? `color-mix(in srgb, ${theme.heroTo} ${light ? '88%' : '82%'}, transparent)`
+    : theme.heroTo;
+  const gradient = `linear-gradient(${theme.heroAngle}, ${gradientFrom} 0%, ${gradientVia} 50%, ${gradientTo} 100%)`;
   const glows = [
     `radial-gradient(ellipse 55% 60% at 15% 88%, color-mix(in srgb, ${theme.accent} 18%, transparent) 0%, transparent 70%)`,
     `radial-gradient(ellipse 50% 55% at 58% 18%, color-mix(in srgb, ${theme.primary} 60%, transparent) 0%, transparent 72%)`,
@@ -77,24 +83,45 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href={buildWhatsAppUrl(whatsapp.messages.header)}
+              href="https://qualifica-leads.upndata.workers.dev/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-destaque px-6 py-3.5 text-sm font-bold shadow-lg transition-colors hover:bg-botao-hover"
+              className="inline-flex items-center gap-2 rounded-full bg-destaque px-6 py-3.5 text-sm font-bold shadow-lg transition-all hover:brightness-90"
               style={{ color: readableOn(theme.accent) }}
             >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Falar com Especialista</span>
+              <Calendar className="h-4 w-4" />
+              <span>Agende com Especialista</span>
               <ArrowRight className="h-4 w-4" />
             </a>
 
             <a
-              href="#contato"
+              href="#formulario-lead"
+              onClick={(e) => {
+                e.preventDefault();
+                const formEl = document.getElementById('formulario-lead');
+                if (formEl) {
+                  formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  formEl.classList.remove('animate-form-shake');
+                  void formEl.offsetWidth;
+                  formEl.classList.add('animate-form-shake');
+                  const nomeInput =
+                    (document.getElementById('field-nome') as HTMLInputElement | null) ||
+                    formEl.querySelector<HTMLInputElement>('input[type="text"], input:not([type="hidden"])');
+                  if (nomeInput) {
+                    nomeInput.focus({ preventScroll: true });
+                    nomeInput.select();
+                    setTimeout(() => {
+                      nomeInput.focus({ preventScroll: true });
+                      nomeInput.select();
+                    }, 300);
+                  }
+                }
+              }}
               className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10"
               style={{ color: titleColor, borderColor: outline }}
             >
               <span>Solicitar Análise</span>
-              <ArrowDown className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 

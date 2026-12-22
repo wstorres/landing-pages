@@ -4,6 +4,8 @@
 
 export const LP_ID = import.meta.env.VITE_LP_ID || 'template-reg-v2';
 export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
+export const LEAD_SHEET_URL =
+  'https://script.google.com/macros/s/AKfycbxAKhdzh5qlznr88ku0fi_i1GgxzGJaKntb6RR2yMOQjc6C6q5J6vjhvrfuDI4au52mjA/exec';
 export const SHOW_DEMO_BANNER = true;
 
 export const BRAND_NAME = 'A1 Regularização de Imóveis';
@@ -48,9 +50,9 @@ export const theme = {
   heroVia: '#0A224E',
   heroTo: '#0F2D6B',
   heroAngle: '115deg',
-  overlay: '#071739',
-  overlayOpacity: 0.78,
-  heroLight: false,
+  overlay: '#071739ff',
+  overlayOpacity: 0.50,
+  heroLight: true,
   heroTitle: '#FFFFFF',
   heroSubtitle: '#E2E8F0',
   heroHighlight: '#38BDF8',
@@ -72,6 +74,47 @@ export const headerConfig = {
 
 export const announcementStrip = {
   enabled: true,
+  intervalMs: 10000,
+  items: [
+    {
+      highlightText: 'Anistia de Imóveis em São Paulo até 31/Dez/26:',
+      text: 'Veja se seu imóvel se enquadra',
+      href: 'https://qualifica-leads.upndata.workers.dev/',
+      openInNewTab: true,
+    },
+    {
+      highlightText: 'Regularização e Averbação:',
+      text: 'Evite multas e valorize seu patrimônio',
+      href: 'https://qualifica-leads.upndata.workers.dev/',
+      openInNewTab: true,
+    },
+    {
+      highlightText: 'Habite-se e Aprovação na Prefeitura:',
+      text: 'Análise técnica completa para seu imóvel',
+      href: 'https://qualifica-leads.upndata.workers.dev/',
+      openInNewTab: true,
+    },
+
+    {
+      highlightText: 'Como Funciona Lei da Anistia em São Paulo:',
+      text: 'Consule nossos especialistas',
+      href: 'https://qualifica-leads.upndata.workers.dev/',
+      openInNewTab: true,
+    },
+
+    {
+      highlightText: 'Habite-se e Aprovação na Prefeitura:',
+      text: 'Calculamos a taxa e o que mais entra na conta',
+      href: 'https://qualifica-leads.upndata.workers.dev/',
+      openInNewTab: true,
+    },
+
+
+
+
+
+
+  ],
   highlightText: 'Anistia de Imóveis em São Paulo:',
   text: 'Veja se seu imóvel se enquadra',
   // Substitua pela URL publicada do projeto qualifica-leads na Cloudflare Pages
@@ -82,7 +125,7 @@ export const announcementStrip = {
 
 export const HERO_IMAGE =
   'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1067&fit=crop';
-export const HERO_BG_IMAGE = '';
+export const HERO_BG_IMAGE = '/img/hero-bg-regularizacao.jpg';
 export const overlayColor = theme.overlay;
 export const overlayOpacity = theme.overlayOpacity;
 
@@ -114,6 +157,7 @@ export const HERO_TRUST_BADGES = [
   'Segurança jurídica na compra e venda',
   'Liberação para financiamento bancário',
   'Análise técnica e documental completa',
+  'Saiba o caminho antes de gastar',
 ];
 
 export const TRUST_BAR_ITEMS = [
@@ -356,7 +400,7 @@ export const footerConfig = {
 };
 
 export const floatingWhatsApp = {
-  enabled: false,
+  enabled: true,
   bubbleText: 'Fale com um especialista',
 };
 

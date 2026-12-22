@@ -27,4 +27,4 @@ export interface Theme {
   heroHighlight?: string; // Cor da segunda linha de destaque do título no hero
 }
 
-export type ThemeName = 'institucional' | 'moderno' | 'liberty';
+export type ThemeName = 'institucional' | 'moderno' | 'liberty' | `petroleo`;

@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans, 'Montserrat', system-ui, sans-serif);
+    color: var(--color-text);
+    background-color: var(--color-light-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    var(--hero-angle, 135deg),
+    var(--hero-from) 0%,
+    var(--hero-via) 50%,
+    var(--hero-to) 100%
+  );
+}

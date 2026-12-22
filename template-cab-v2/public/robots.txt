@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap: substitua pelo domínio definitivo antes de publicar
+# Sitemap: https://seudominio.com.br/sitemap.xml

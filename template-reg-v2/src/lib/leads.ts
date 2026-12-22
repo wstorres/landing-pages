@@ -1,4 +1,4 @@
-import { LEAD_API_URL, LP_ID, formConfig } from '@/config';
+import { LEAD_API_URL, LEAD_SHEET_URL, LP_ID, formConfig } from '@/config';
 import { readConsent } from '@/lib/tracking';
 
 export interface LeadPayload {
@@ -72,6 +72,65 @@ export function captureUtmParams(): UtmOriginData {
   }
 
   return data;
+}
+
+function normalizeWhatsApp(value: string): string {
+  const digits = value.replace(/\D/g, '');
+  if ((digits.length === 12 || digits.length === 13) && digits.startsWith('55')) {
+    return digits.slice(2);
+  }
+  return digits;
+}
+
+function getUrlUtms(): Record<string, string> {
+  const utms: Record<string, string> = {};
+  const params = new URLSearchParams(window.location.search);
+  params.forEach((val, key) => {
+    if (key.startsWith('utm_')) {
+      utms[key] = val;
+    }
+  });
+  return utms;
+}
+
+export function sendLeadToSheet(data: LeadPayload, honeypot = ''): void {
+  if (!LEAD_SHEET_URL) return;
+
+  const respostas: Record<string, { label: string }> = {
+    origem: { label: 'template-reg-v2' },
+  };
+  if (data.situacao) respostas.situacao = { label: data.situacao };
+  if (data.email) respostas.email = { label: data.email };
+
+  const payload = {
+    action: 'save_lead',
+    leadId: `lp_${Date.now()}`,
+    nome: (data.nome || '').trim(),
+    whatsapp: normalizeWhatsApp(data.whatsapp || data.telefone || ''),
+    pontuacao: '',
+    classificacao: 'Formulário da landing',
+    respostas,
+    utms: getUrlUtms(),
+    honeypot,
+  };
+
+  try {
+    fetch(LEAD_SHEET_URL, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    })
+      .then(async (res) => {
+        const json = await res.json().catch(() => null);
+        console.log('[lead-sheet]', { ok: json?.ok ?? res.ok, error: json?.error });
+      })
+      .catch(() => {
+        console.log('[lead-sheet]', { ok: false, error: 'network_error' });
+      });
+  } catch {
+    console.log('[lead-sheet]', { ok: false, error: 'request_error' });
+  }
 }
 
 export async function submitLead(data: LeadPayload): Promise<LeadSubmitResult> {
