@@ -11,6 +11,7 @@ export const BRAND_SLOGAN = 'Responsabilidade e Respeito São Nosso Maior Patrim
 export const BRAND_CITY = 'São Paulo · Capital';
 export const LOGO_PATH = '/img/logo-contabilit.svg';
 export const FAVICON_PATH = '/favicon.png';
+export const DEMO_BANNER_ENABLED = true;
 
 export const WHATSAPP_NUMBER = '5511999999999';
 
@@ -65,7 +66,7 @@ export const overlayColor = '#0B192C';
 export const overlayOpacity = 0.78;
 
 export const HERO_TITLE = {
-  line1: 'Contabilidade Estratégica e Segura',
+  line1: 'Escritório de Contabilidade',
   line2: 'em São Paulo',
 };
 

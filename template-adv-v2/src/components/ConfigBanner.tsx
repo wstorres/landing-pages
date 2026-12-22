@@ -1,25 +1,31 @@
-import { LEAD_API_URL, LOGO_PATH, WHATSAPP_NUMBER } from '@/config';
 
-export default function ConfigBanner() {
-  if (!import.meta.env.DEV) return null;
+import { BRAND_NAME, SHOW_DEMO_BANNER } from '@/config';
 
-  const warnings: string[] = [];
-  if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER === '5511999999999') {
-    warnings.push('WHATSAPP_NUMBER ainda está com o número de exemplo');
-  }
-  if (!LOGO_PATH) {
-    warnings.push('LOGO_PATH vazio (usando logotipo provisório)');
-  }
-  if (!LEAD_API_URL) {
-    warnings.push('VITE_LEAD_API_URL pendente (integração central aguardando configuração)');
-  }
+export default function DemoBanner() {
+  if (!SHOW_DEMO_BANNER) return null;
 
-  if (warnings.length === 0) return null;
+  const UPNDATA_WHATSAPP = '5511985653852';
+
+  const message = `Olá! Vi o modelo ${BRAND_NAME} e quero saber como ter uma landing page igual para o meu negócio.`;
+
+  const whatsappUrl = `https://wa.me/${UPNDATA_WHATSAPP}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="bg-amber-100 px-4 py-2 text-center text-xs font-medium text-amber-900">
-      <strong>Modo desenvolvimento:</strong> {warnings.join(' · ')}. Edite em{' '}
-      <code>src/config.ts</code> ou <code>.env</code>.
+    <div className="w-full bg-black px-4 py-2 text-center text-sm text-white">
+      <span>
+        Este modelo de landing page está disponível para o seu negócio.
+        Adaptamos tudo à sua necessidade.
+      </span>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ml-3 inline-flex items-center rounded px-3 py-1 font-semibold text-black"
+        style={{ backgroundColor: '#45ff4eff' }}
+      >
+        Quero a minha
+      </a>
     </div>
   );
 }

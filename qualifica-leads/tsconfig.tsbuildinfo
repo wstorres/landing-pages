@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/config.exemplo.ts","./src/config.ts","./src/main.tsx","./src/types.ts","./src/services/api.ts","./src/utils/formatters.ts","./src/utils/validateconfig.ts"],"version":"5.9.3"}
