@@ -75,7 +75,7 @@ export const announcementStrip = {
   highlightText: 'Anistia de Imóveis em São Paulo:',
   text: 'Veja se seu imóvel se enquadra',
   // Substitua pela URL publicada do projeto qualifica-leads na Cloudflare Pages
-  href: 'https://qualifica-leads.pages.dev',
+  href: 'https://qualifica-leads.upndata.workers.dev/',
   openInNewTab: true,
   ariaLabel: 'Anistia de Imóveis em São Paulo',
 };
