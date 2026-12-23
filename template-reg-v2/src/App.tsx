@@ -9,6 +9,7 @@ import DemoBanner from '@/components/DemoBanner';
 import TrackingScripts from '@/components/TrackingScripts';
 
 const SpecialtiesSection = lazy(() => import('@/components/SpecialtiesSection'));
+const AuthoritySection = lazy(() => import('@/components/AuthoritySection'));
 const AboutSection = lazy(() =>
   import('@/components/OptionalSections').then((m) => ({ default: m.AboutSection }))
 );
@@ -50,6 +51,7 @@ export default function App() {
         <Hero />
         <TrustBar />
         <Suspense fallback={null}>
+          <AuthoritySection />
           <AboutSection />
           <SpecialtiesSection />
           <HowItWorksSection />

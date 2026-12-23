@@ -278,6 +278,10 @@ export const aboutSection = {
       title: 'Desdobro, IPTU e Embargos',
       description: 'Desdobro e remembramento de lotes, defesa contra cobrança retroativa de IPTU e interdições de obra',
     },
+    {
+      title: 'Inventários, CND de Obra e Averbações',
+      description: 'Regularização documental para imóveis em inventário, emissão de CND de obra e averbação definitiva na matrícula',
+    },
   ],
 };
 
@@ -296,6 +300,10 @@ export const specialtiesSection = {
     {
       title: 'Desdobro, IPTU e Embargos',
       description: 'Desdobro e remembramento de lotes, defesa contra cobrança retroativa de IPTU e interdições de obra',
+    },
+    {
+      title: 'Inventários, CND de Obra e Averbações',
+      description: 'Regularização documental para imóveis em inventário, emissão de CND de obra e averbação definitiva na matrícula',
     },
   ],
 };
@@ -365,6 +373,26 @@ export const faqSection = {
       question: 'Como funciona a Lei da Anistia em São Paulo?',
       answer:
         'Ela permite regularizar edificações que estejam em desacordo com regras urbanísticas ou sem alvará, desde que atendam aos critérios técnicos da legislação municipal',
+    },
+    {
+      question: 'Quanto tempo leva o processo de regularização?',
+      answer:
+        'O prazo varia conforme a complexidade do caso e o órgão envolvido (Prefeitura, Cartório ou Receita Federal). Após a auditoria inicial, apresentamos um cronograma estimado com cada etapa',
+    },
+    {
+      question: 'Quais documentos são necessários para iniciar a auditoria?',
+      answer:
+        'Para a análise preliminar, normalmente solicitamos a matrícula atualizada do imóvel (ou contrato de compra e venda), o carnê de IPTU e, se houver, a planta ou projeto aprovado',
+    },
+    {
+      question: 'Vocês atendem imóveis comerciais e galpões além de residenciais?',
+      answer:
+        'Sim. Regularizamos imóveis residenciais, comerciais, galpões, terrenos e áreas rurais, adequando a documentação às exigências da Prefeitura e do Cartório de Registro de Imóveis',
+    },
+    {
+      question: 'Como funciona o acompanhamento do processo na Prefeitura e no Cartório?',
+      answer:
+        'Nossa equipe técnica e jurídica cuida de todo o protocolo, acompanhamento de prazos e atendimento a eventuais exigências, mantendo você informado em cada fase até a entrega da documentação final',
     },
   ],
 };
@@ -447,4 +475,64 @@ export const SEO = {
     'Auditoria e regularização de imóveis urbanos e rurais em São Paulo - Capital. Habite-se, Lei da Anistia, Usucapião, averbação e escritura',
   image: HERO_IMAGE,
   canonicalUrl: '',
+};
+
+export interface AuthorityNumberItem {
+  value: string;
+  label: string;
+  detail?: string;
+  icon?: 'shield' | 'users' | 'star';
+}
+
+export interface AuthorityTeamMember {
+  name: string;
+  role: string;
+  summary: string;
+  registration?: string;
+  photo?: string;
+  partner?: boolean;
+}
+
+export interface AuthorityTestimonial {
+  name: string;
+  text: string;
+  link?: string;
+}
+
+export const authorityConfig = {
+  badge: 'Autoridade & Resultados Comprovados',
+  title: 'Experiência e segurança jurídica para o seu patrimônio',
+  subtitle:
+    'Atuação técnica especializada em regularização imobiliária urbana e rural em São Paulo, com foco em agilidade e conformidade legal.',
+  numbers: [
+    {
+      value: '+5',
+      label: 'Anos de experiência',
+      detail: 'Atuação dedicada em São Paulo - Capital',
+      icon: 'shield',
+    },
+    {
+      value: '+500',
+      label: 'Clientes atendidos',
+      detail: 'Imóveis urbanos e rurais regularizados',
+      icon: 'users',
+    },
+    {
+      value: '4.9',
+      label: 'Nota de satisfação',
+      detail: 'Avaliação média dos clientes atendidos',
+      icon: 'star',
+    },
+  ] as AuthorityNumberItem[],
+  team: [] as AuthorityTeamMember[],
+  testimonials: [] as AuthorityTestimonial[],
+  resolvedCases: [] as string[],
+  clientLogos: [] as string[],
+  transparency: {
+    incluso: '',
+    naoIncluso: '',
+    acompanhamento: '',
+    contrato: '',
+    protecaoDeDados: '',
+  },
 };

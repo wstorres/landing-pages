@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, X } from 'lucide-react';
+import { Building2, Lock, ShieldCheck, X } from 'lucide-react';
 import { BRAND_LEGAL_NAME, BRAND_NAME, contactSection, footerConfig, headerConfig } from '@/config';
 import { openCookiePreferences } from '@/lib/tracking';
 import SocialIcons from './icons/SocialIcons';
@@ -75,6 +75,44 @@ export default function Footer() {
                 Gerenciar cookies
               </button>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-6 border-b border-white/10 pb-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
+            <a
+              href="https://www.prefeitura.sp.gov.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs text-slate-300 transition-colors hover:text-white"
+            >
+              <img
+                src="/logos/prefeitura-sp.svg"
+                alt="Brasão da Prefeitura Municipal de São Paulo"
+                className="h-5 w-5 shrink-0 object-contain"
+              />
+              <span>Prefeitura Municipal de São Paulo</span>
+            </a>
+
+            <a
+              href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-300 transition-colors hover:text-white"
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0 text-destaque" />
+              <span>LGPD — Lei Geral de Proteção de Dados</span>
+            </a>
+
+            <a
+              href="https://transparencyreport.google.com/safe-browsing/search"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-300 transition-colors hover:text-white"
+            >
+              <Lock className="h-3.5 w-3.5 shrink-0 text-destaque" />
+              <span>Site Seguro</span>
+            </a>
           </div>
         </div>
 
