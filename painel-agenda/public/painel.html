@@ -130,7 +130,7 @@ async function carregar(){
     const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({senha,agenda:$('agenda').value,de:de.toISOString(),ate:ateBusca.toISOString()})});
     const j=await r.json();
-    if(!j.ok)throw new Error(j.erro);
+    if(!j.ok)throw new Error(j.erro||j.error||'Erro desconhecido');
     if(!$('agenda').options.length)$('agenda').innerHTML=j.agendas.map(n=>`<option>${esc(n)}</option>`).join('');
     eventos=j.eventos.map(e=>({nome:e.nome,ini:new Date(e.ini),fim:new Date(e.fim)}));
     $('aviso').textContent='';

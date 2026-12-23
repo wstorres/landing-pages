@@ -1,5 +1,15 @@
 {
+<<<<<<< HEAD
   "name": "painel-agenda",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" }
 }
+=======
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "painel-agenda",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "."
+  }
+}
+>>>>>>> a22e4f0 (criado arquiovo wrangler para painel-agenda, tudo ok)

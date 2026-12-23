@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de atendimentos</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--f1:#132554;--f2:#0d1a38;--branco:#fff;--claro:#b8c6e8;--azul:#5aa9ff;--linha:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,var(--f1),var(--f2));color:var(--branco);font:400 clamp(14px,1.05vw,30px)/1.35 Figtree,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;padding:2vh 2vw;gap:2vh}
+header,nav,.resumo{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font-size:2em;font-weight:800;line-height:1.1}
+#periodo{color:var(--claro);font-size:1.2em}
+#relogio{font-size:3em;font-weight:800;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;background:transparent;border:1px solid var(--linha);border-radius:.5em;padding:.45em .9em;cursor:pointer}
+button[aria-pressed=true]{background:var(--branco);color:var(--f1);font-weight:600}
+select option{color:#000}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--azul)}
+.resumo{gap:3em;border-block:1px solid var(--linha);padding:1.2vh 0}
+.resumo b{font-size:1.8em;font-weight:800;margin-right:.3em}
+.resumo span{color:var(--claro)}
+main{flex:1;min-height:0;overflow:auto}
+.dia{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,1fr);grid-auto-columns:1fr;gap:1vh 1vw;height:100%}
+.vaga{border:2px dashed var(--linha);border-radius:.6em;padding:.4em 1em;display:flex;align-items:center;gap:1em;color:var(--claro)}
+.vaga time{font-size:1.6em;font-weight:800;font-variant-numeric:tabular-nums}
+.vaga:not(.ocupada) span{color:#4ade80;font-weight:600}
+.vaga.ocupada{background:var(--branco);color:var(--f1);border:0;border-left:.5em solid var(--azul);opacity:.4}
+.vaga.ocupada strong{font-size:1.3em}
+.vaga.passada{opacity:.4}
+.vaga.ocupada.proxima{opacity:1;outline:4px solid var(--azul);outline-offset:2px}
+.semana,.mes{display:grid;gap:.8vh .6vw;height:100%}
+.semana{grid-template-columns:repeat(5,1fr)}
+.coluna{display:flex;flex-direction:column;gap:.6vh;min-height:0;overflow:auto}
+.coluna h2,.cab{font-size:1.1em;font-weight:600;border-bottom:2px solid var(--linha);padding-bottom:.3em}
+.hoje h2{border-color:var(--azul)}
+.item{background:var(--branco);color:var(--f1);border-radius:.4em;padding:.3em .7em;font-weight:600}
+.livres{color:var(--claro)}
+.mes{grid-template-columns:repeat(7,1fr);grid-template-rows:auto;grid-auto-rows:1fr}
+.celula{border:1px solid var(--linha);border-radius:.5em;padding:.4em .7em;overflow:hidden}
+.celula.fora{opacity:.3}
+.celula.hoje{border:3px solid var(--azul)}
+.celula em{display:block;font-style:normal;font-size:1.3em;font-weight:800;margin-top:.2em}
+#aviso{color:#ffd9a0}
+dialog{margin:auto;background:#fff;color:var(--f1);border:0;border-radius:1em;padding:2em;width:min(34em,92vw)}
+dialog::backdrop{background:rgba(5,10,25,.7)}
+dialog input{display:block;width:100%;margin:.3em 0 1em;border-color:#c8d2ea;cursor:text}
+dialog button{border-color:#c8d2ea;margin-right:.5em}
+.nav-data{display:inline-flex;align-items:center;gap:.4em}
+@media(max-width:800px){body{height:auto;padding:1.2em 4vw;gap:1.2em}.dia,.semana{grid-auto-flow:row;grid-template:none}nav{gap:.5em}button,select{padding:.4em .75em}.resumo{gap:.6em 1.5em}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="titulo">Atendimentos</h1><div id="periodo"></div></div>
+  <div id="relogio"></div>
+  <nav>
+    <select id="agenda" aria-label="Agenda"></select>
+    <button data-v="dia">Dia</button><button data-v="semana">Semana</button><button data-v="mes">Mês</button>
+    <span class="nav-data"><button id="ant" aria-label="Anterior">‹</button><button id="atual">Hoje</button><button id="prox" aria-label="Próximo">›</button></span>
+    <button id="tela">Tela cheia</button><button id="config">Configurar</button>
+  </nav>
+</header>
+<div class="resumo" id="resumo"></div>
+<div id="aviso" role="status"></div>
+<main id="quadro"></main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <label>Endereço do script do painel (termina em /exec)<input id="url" type="url"></label>
+    <label>Senha do painel<input id="senha" type="password"></label>
+    <button value="ok">Salvar</button><button value="x">Fechar</button>
+  </form>
+</dialog>
+
+<script>
+// Regras de horário: iguais às da página de agendamento
+const REGRAS={inicio:'09:00',fim:'18:00',duracao:30,intervalo:15,dias:[1,2,3,4,5],feriados:['2026-12-25','2027-01-01']};
+const $=id=>document.getElementById(id);
+const ler=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEFAULT_URL='https://script.google.com/macros/s/AKfycbxAKhdzh5qlznr88ku0fi_i1GgxzGJaKntb6RR2yMOQjc6C6q5J6vjhvrfuDI4au52mjA/exec';
+const DEFAULT_SENHA='123';
+let url=ler('url')||DEFAULT_URL,senha=ler('senha')||DEFAULT_SENHA,visao=ler('visao')||'dia',ref=new Date(),eventos=[],seguir=true;
+
+const soDia=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const soma=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const hora=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const fmt=(d,o)=>d.toLocaleDateString('pt-BR',o);
+
+function intervaloVisivel(){
+  if(visao==='dia')return[soDia(ref),soma(ref,1)];
+  if(visao==='semana'){const s=soma(ref,-((ref.getDay()+6)%7));return[s,soma(s,7)]}
+  const p=new Date(ref.getFullYear(),ref.getMonth(),1),s=soma(p,-((p.getDay()+6)%7));return[s,soma(s,42)];
+}
+function vagas(d){
+  const doDia=eventos.filter(e=>e.ini<soma(d,1)&&e.fim>d);
+  const util=REGRAS.dias.includes(d.getDay())&&!REGRAS.feriados.includes(iso(d));
+  const lista=doDia.map(e=>({ini:e.ini,fim:e.fim,ev:e}));
+  if(util){
+    const em=t=>{const[h,m]=t.split(':');return new Date(d.getFullYear(),d.getMonth(),d.getDate(),+h,+m)};
+    for(let t=+em(REGRAS.inicio);t+REGRAS.duracao*6e4<=+em(REGRAS.fim);t+=(REGRAS.duracao+REGRAS.intervalo)*6e4){
+      const ini=new Date(t),fim=new Date(t+REGRAS.duracao*6e4);
+      if(!doDia.some(e=>e.ini<fim&&e.fim>ini))lista.push({ini,fim});
+    }
+  }
+  return lista.sort((a,b)=>a.ini-b.ini);
+}
+function demonstracao(){
+  const nomes=['Carlos C.','Juliana G.','Marcos P.','Ana L.','Roberto S.'],lista=[];
+  const[a,b]=intervaloVisivel();
+  for(let d=a;d<b;d=soma(d,1)){
+    if(!REGRAS.dias.includes(d.getDay()))continue;
+    [[9,0],[11,15],[15,0]].slice(0,1+d.getDate()%3).forEach(([h,m],i)=>{
+      const ini=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);
+      lista.push({ini,fim:new Date(+ini+18e5),nome:nomes[(d.getDate()+i)%5]});
+    });
+  }
+  return lista;
+}
+async function carregar(){
+  if(seguir)ref=new Date();
+  if(!url){eventos=demonstracao();$('aviso').textContent='Demonstração com dados fictícios. Toque em Configurar para ligar à sua agenda.';return desenhar()}
+  const[de,ate]=intervaloVisivel();
+  const ateBusca=visao==='dia'?soma(ate,7):ate;
+  try{
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({senha,agenda:$('agenda').value,de:de.toISOString(),ate:ateBusca.toISOString()})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.erro||j.error||'Erro desconhecido');
+    if(!$('agenda').options.length)$('agenda').innerHTML=j.agendas.map(n=>`<option>${esc(n)}</option>`).join('');
+    eventos=j.eventos.map(e=>({nome:e.nome,ini:new Date(e.ini),fim:new Date(e.fim)}));
+    $('aviso').textContent='';
+  }catch(e){$('aviso').textContent=`Sem atualização desde a última leitura. Confira a internet, o endereço e a senha. (${e.message})`}
+  desenhar();
+}
+function resumo(){
+  const agora=new Date();
+  if(visao==='dia'){
+    const d=soDia(ref),diaVagas=vagas(d),ehHoje=iso(d)===iso(agora);
+    const marc=diaVagas.filter(v=>v.ev).length;
+    const livres=diaVagas.filter(v=>!v.ev).length;
+    const prox=diaVagas.find(v=>v.ev&&v.fim>agora)?.ev;
+    const sufixo=ehHoje?'hoje':'no dia';
+    $('resumo').innerHTML=`<div><b>${marc}</b><span>marcados ${sufixo}</span></div><div><b>${livres}</b><span>horários livres ${sufixo}</span></div>`+
+      (prox?`<div><b>${hora(prox.ini)}</b><span>próximo: ${esc(prox.nome)}</span></div>`:'');
+    return;
+  }
+  const hoje=vagas(soDia(agora));
+  const marc=eventos.filter(e=>iso(e.ini)===iso(agora)).length;
+  const livres=hoje.filter(v=>!v.ev).length;
+  const prox=eventos.filter(e=>e.fim>agora).sort((a,b)=>a.ini-b.ini)[0];
+  const [de,ate]=intervaloVisivel();
+  if(agora<de||agora>=ate){
+    const doPeriodo=eventos.filter(e=>e.ini>=de&&e.ini<ate).sort((a,b)=>a.ini-b.ini);
+    const proxPeriodo=doPeriodo.find(e=>e.fim>agora)||doPeriodo[0];
+    $('resumo').innerHTML=`<div><b>${doPeriodo.length}</b><span>agendamentos no período</span></div>`+
+      (proxPeriodo?`<div><b>${hora(proxPeriodo.ini)}</b><span>próximo: ${esc(proxPeriodo.nome)}, ${fmt(proxPeriodo.ini,{weekday:'short',day:'2-digit',month:'2-digit'})}</span></div>`:'');
+    return;
+  }
+  $('resumo').innerHTML=`<div><b>${marc}</b><span>marcados hoje</span></div><div><b>${livres}</b><span>horários livres hoje</span></div>`+
+   (prox?`<div><b>${hora(prox.ini)}</b><span>próximo: ${esc(prox.nome)}, ${fmt(prox.ini,{weekday:'short',day:'2-digit',month:'2-digit'})}</span></div>`:'');
+}
+function desenhar(){
+  const agora=new Date(),[de,ate]=intervaloVisivel(),q=$('quadro');
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===visao));
+  $('titulo').textContent=$('agenda').value||'Atendimentos';
+  $('periodo').textContent=visao==='dia'?fmt(ref,{weekday:'long',day:'numeric',month:'long'}):visao==='semana'?`Semana de ${fmt(de,{day:'2-digit',month:'2-digit'})} a ${fmt(soma(de,4),{day:'2-digit',month:'2-digit'})}`:fmt(ref,{month:'long',year:'numeric'});
+  if(visao==='dia'){
+    const l=vagas(soDia(ref)),px=l.find(v=>v.ev&&v.fim>agora);
+    q.innerHTML=l.length?`<div class="dia" style="grid-template-rows:repeat(${Math.max(4,Math.ceil(l.length/2))},1fr)">${l.map(v=>`<div class="vaga ${v.ev?'ocupada':''} ${v.fim<agora?'passada':''} ${v===px?'proxima':''}"><time>${hora(v.ini)}</time>${v.ev?`<strong>${esc(v.ev.nome)}</strong>`:'<span>Livre</span>'}</div>`).join('')}</div>`:'<p>Sem atendimento neste dia. Use as setas para ver outra data.</p>';
+  }else if(visao==='semana'){
+    const extra=eventos.some(e=>[0,6].includes(e.ini.getDay()));
+    q.innerHTML=`<div class="semana" style="grid-template-columns:repeat(${extra?7:5},1fr)">${Array.from({length:extra?7:5},(_,i)=>{const d=soma(de,i),l=vagas(d),livres=l.filter(v=>!v.ev&&v.ini>agora);
+      return`<section class="coluna ${iso(d)===iso(agora)?'hoje':''}"><h2>${fmt(d,{weekday:'short',day:'2-digit'})}</h2>${l.filter(v=>v.ev).map(v=>`<div class="item">${hora(v.ini)} ${esc(v.ev.nome)}</div>`).join('')}<p class="livres">${livres.length?`${livres.length} livres: ${livres.map(v=>hora(v.ini)).join(', ')}`:'Sem horários livres'}</p></section>`}).join('')}</div>`;
+  }else{
+    q.innerHTML=`<div class="mes">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(n=>`<div class="cab">${n}</div>`).join('')}${Array.from({length:42},(_,i)=>{const d=soma(de,i),l=vagas(d),m=l.filter(v=>v.ev).length,v=l.filter(x=>!x.ev&&x.ini>agora).length;
+      return`<div class="celula ${d.getMonth()!==ref.getMonth()?'fora':''} ${iso(d)===iso(agora)?'hoje':''}">${d.getDate()}${m?`<em>${m} marcado${m>1?'s':''}</em>`:''}${v?`<span class="livres">${v} livres</span>`:''}</div>`}).join('')}</div>`;
+  }
+  resumo();
+}
+function mover(n){
+  seguir=false;
+  ref=visao==='mes'?new Date(ref.getFullYear(),ref.getMonth()+n,1):soma(ref,n*(visao==='semana'?7:1));
+  carregar();
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{visao=b.dataset.v;gravar('visao',visao);carregar()});
+$('ant').onclick=()=>mover(-1);$('prox').onclick=()=>mover(1);
+$('atual').onclick=()=>{seguir=true;carregar()};
+$('agenda').onchange=carregar;
+$('tela').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('config').onclick=()=>{$('url').value=url;$('senha').value=senha;$('dlg').returnValue='';$('dlg').showModal()};
+$('dlg').onclose=()=>{if($('dlg').returnValue!=='ok')return;url=$('url').value.trim();senha=$('senha').value;gravar('url',url);gravar('senha',senha);$('agenda').innerHTML='';carregar()};
+setInterval(()=>$('relogio').textContent=hora(new Date()),1000);
+$('relogio').textContent=hora(new Date());
+setInterval(carregar,60000);
+carregar();
+</script>
+</body>
+</html>
