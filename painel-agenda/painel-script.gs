@@ -1,6 +1,6 @@
 // Script do PAINEL (somente leitura). Use um projeto NOVO, separado do script dos leads.
 var SENHA = '123';
-var AGENDAS = ['A1-Regularização']; // adicione outras agendas suas (ou compartilhadas de outra conta Google), pelo nome
+var AGENDAS = ['A1-Regularização', 'Nome da Agenda 2', 'Nome da Agenda 3']; // adicione outras agendas suas (ou compartilhadas de outra conta Google), pelo nome
 
 function doPost(e) {
   try {

@@ -6,7 +6,7 @@ export const LP_ID = import.meta.env.VITE_LP_ID || 'template-reg-v2';
 export const LEAD_API_URL = import.meta.env.VITE_LEAD_API_URL || '';
 export const LEAD_SHEET_URL =
   'https://script.google.com/macros/s/AKfycbxAKhdzh5qlznr88ku0fi_i1GgxzGJaKntb6RR2yMOQjc6C6q5J6vjhvrfuDI4au52mjA/exec';
-export const SHOW_DEMO_BANNER = true;
+export const SHOW_DEMO_BANNER = false;
 
 export const BRAND_NAME = 'A1 Regularização de Imóveis';
 export const BRAND_LEGAL_NAME = 'A1 Regularização de Imóveis Ltda';

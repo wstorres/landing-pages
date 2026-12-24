@@ -227,10 +227,12 @@ export function ContactSection() {
                   <span>Ver no Google Maps</span>
                 </a>
                 <a
-                  href="#inicio"
+                  href="https://qualifica-leads.upndata.workers.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-destaque px-5 py-3 text-sm font-bold text-white shadow-sm transition-opacity hover:opacity-90"
                 >
-                  <span>Ir para o formulário</span>
+                  <span>Agendar seu Atendimento</span>
                 </a>
               </div>
             </div>
