@@ -402,8 +402,8 @@ export const contactSection = {
   title: 'Contato e atendimento',
   address: 'São Paulo - Capital (Atendimento presencial e digital)',
   hours: 'Segunda a Sexta: 09:00h às 18:00h',
-  phone: '',
-  email: '',
+  phone: '(11) 98565-3852',
+  email: 'atendimento@a1-regulariza.com.br',
   mapEmbedUrl: '',
 };
 
@@ -414,13 +414,13 @@ export const PRIVACY_CONFIG = {
 };
 
 export const footerConfig = {
-  cnpj: '',
+  cnpj: '64.789.520-0001/54',
   professionalReg: '',
   social: {
-    instagram: '',
-    facebook: '',
+    instagram: 'https://instagram.com/a1regulariza/',
+    facebook: 'https://facebock.com/a1regulariza/',
     youtube: '',
-    linkedin: '',
+    linkedin: 'https://linkedin/in/a1regulariza/',
     Linketree: '',
   },
   privacyText:
@@ -442,7 +442,7 @@ export const tracking = {
   gtmId: import.meta.env.VITE_GTM_ID || '',
   googleAdsId: import.meta.env.VITE_GADS_ID || '',
   googleAdsConversionLabel: import.meta.env.VITE_GADS_CONVERSION_LABEL || '',
-  metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '',
+  metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '0000000000000000',
   requireConsent: false,
   enableRemarketing: true,
   enableCookieBanner: true,

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Building2, Lock, ShieldCheck, X } from 'lucide-react';
-import { BRAND_LEGAL_NAME, BRAND_NAME, contactSection, footerConfig, headerConfig } from '@/config';
+import { BRAND_LEGAL_NAME, BRAND_NAME, LOGO_PATH, contactSection, footerConfig, headerConfig } from '@/config';
 import { openCookiePreferences } from '@/lib/tracking';
 import SocialIcons from './icons/SocialIcons';
 
@@ -13,7 +13,16 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row">
           <div>
-            <h2 className="text-lg font-extrabold text-white">{BRAND_NAME}</h2>
+            <div className="flex items-center gap-2.5">
+              {LOGO_PATH && (
+                <img
+                  src={LOGO_PATH}
+                  alt={BRAND_NAME}
+                  className="h-8 w-auto shrink-0 object-contain"
+                />
+              )}
+              <h2 className="text-sm font-bold text-white">{BRAND_NAME}</h2>
+            </div>
             {BRAND_LEGAL_NAME && (
               <p className="mt-0.5 text-xs font-medium text-slate-300">{BRAND_LEGAL_NAME}</p>
             )}
