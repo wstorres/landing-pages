@@ -1,173 +1,163 @@
-import React from 'react';
+import React from "react";
 import {
   AbsoluteFill,
   Audio,
-  interpolate,
   Sequence,
-  spring,
+  interpolate,
   staticFile,
   useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
-import scenesData from './scenes-data.json';
-import scenesUsucapiao from './scenes-usucapiao.json';
-import { SceneArtwork } from './SceneArtwork';
+} from "remotion";
+import { SCENES_CONTRATO, SceneConfig } from "./scenes-contrato";
+import { SceneBackground } from "./components/SceneBackgrounds";
+import { Character2D } from "./components/Character2D";
+import { RedCross, StampBadge } from "./components/SceneProps";
 
-interface CaptionWord {
-  text: string;
-  startMs: number;
-  endMs: number;
-}
-
-interface SceneItem {
-  id: string;
-  text: string;
-  keywords: string[];
-  audioFile: string;
-  durationSec: number;
-  captions: CaptionWord[];
-}
-
-const SceneView: React.FC<{ scene: SceneItem }> = ({ scene }) => {
+const SceneView: React.FC<{ scene: SceneConfig }> = ({ scene }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-
-  // Zoom lento de aproximação em toda cena
-  const zoom = interpolate(frame, [0, durationInFrames], [1, 1.06], {
-    extrapolateRight: 'clamp',
+  const zoom = interpolate(frame, [0, scene.durationInFrames], [1, 1.08], {
+    extrapolateRight: "clamp",
   });
 
-  const currentMs = (frame / fps) * 1000;
-
-  // Agrupa palavras em blocos de até 5 palavras para legenda limpa e grande
-  const words = scene.captions;
-  let activePhrase = '';
-  for (let i = 0; i < words.length; i += 5) {
-    const chunk = words.slice(i, i + 5);
-    const start = chunk[0]?.startMs ?? 0;
-    const end = chunk[chunk.length - 1]?.endMs ?? 0;
-    if (currentMs >= start && currentMs <= end + 350) {
-      activePhrase = chunk.map((w) => w.text).join(' ');
-      break;
-    }
-  }
-  if (!activePhrase && words.length > 0 && currentMs < words[0].startMs) {
-    activePhrase = words.slice(0, 5).map((w) => w.text).join(' ');
-  }
-
   return (
-    <AbsoluteFill
-      style={{
-        background: 'linear-gradient(180deg, #0B2D4D 0%, #133E68 55%, #0F172A 100%)',
-        fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
-      }}
-    >
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0F172A" }}>
       <Audio src={staticFile(scene.audioFile)} />
-
-      {/* Fundo com silhueta urbana sutil */}
       <svg
-        width="1080"
-        height="1920"
         viewBox="0 0 1080 1920"
-        style={{ position: 'absolute', inset: 0, opacity: 0.14 }}
-      >
-        <rect x="40" y="1380" width="160" height="540" fill="#FFFFFF" />
-        <rect x="230" y="1260" width="190" height="660" fill="#FFFFFF" />
-        <rect x="450" y="1420" width="170" height="500" fill="#FFFFFF" />
-        <rect x="650" y="1300" width="200" height="620" fill="#FFFFFF" />
-        <rect x="880" y="1400" width="160" height="520" fill="#FFFFFF" />
-      </svg>
-
-      {/* Conteúdo animado com zoom lento */}
-      <AbsoluteFill
         style={{
+          width: "100%",
+          height: "100%",
           transform: `scale(${zoom})`,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          paddingLeft: 60,
-          paddingRight: 60,
+          transformOrigin: "center center",
         }}
       >
-        {/* Palavras-chave no topo */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: 18,
-            marginBottom: 60,
-          }}
-        >
-          {scene.keywords.map((kw, idx) => {
-            const s = spring({
-              frame: Math.max(0, frame - idx * 10),
-              fps,
-              config: { damping: 12, stiffness: 130 },
-            });
-            return (
-              <div
-                key={kw}
-                style={{
-                  transform: `scale(${s})`,
-                  backgroundColor: '#2E9E6B',
-                  color: '#FFFFFF',
-                  fontSize: 44,
-                  fontWeight: 900,
-                  padding: '18px 34px',
-                  borderRadius: 18,
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.3)',
-                  textAlign: 'center',
-                }}
-              >
-                {kw}
-              </div>
-            );
-          })}
-        </div>
+        <SceneBackground sceneId={scene.id} />
 
-        {/* Ilustração SVG 2D */}
-        <div>
-          <SceneArtwork sceneId={scene.id} />
-        </div>
-      </AbsoluteFill>
+        {scene.id === "cena1" && (
+          <>
+            <Character2D mood="doubt" frame={frame} x={540} y={1320} scale={1.15} holdingDoc />
+            <StampBadge text={scene.stampText} frame={frame} x={540} y={420} bgColor="#D97706" />
+          </>
+        )}
+
+        {scene.id === "cena2" && (
+          <>
+            <Character2D
+              mood="happy"
+              frame={frame}
+              x={540}
+              y={1340}
+              scale={1.15}
+              shirtColor="#16A34A"
+              holdingDoc
+              holdingKey
+            />
+            <StampBadge text={scene.stampText} frame={frame} x={540} y={360} bgColor="#DC2626" />
+          </>
+        )}
+
+        {scene.id === "cena3" && (
+          <>
+            <Character2D
+              mood="pointing"
+              frame={frame}
+              x={380}
+              y={1340}
+              scale={1.12}
+              shirtColor="#1D4ED8"
+            />
+            <StampBadge text={scene.stampText} frame={frame} x={680} y={420} bgColor="#1E3A8A" rotate={4} />
+          </>
+        )}
+
+        {scene.id === "cena4" && (
+          <>
+            <Character2D
+              mood="shocked"
+              frame={frame}
+              x={540}
+              y={1340}
+              scale={1.15}
+              shirtColor="#B91C1C"
+            />
+            <StampBadge text={scene.stampText} frame={frame} x={540} y={430} bgColor="#DC2626" />
+            <RedCross frame={frame} x={540} y={760} delay={30} />
+          </>
+        )}
+
+        {scene.id === "cena5" && (
+          <>
+            <Character2D
+              mood="calm"
+              frame={frame}
+              x={340}
+              y={1220}
+              scale={1.05}
+              shirtColor="#0F766E"
+              holdingDoc
+            />
+            <Character2D
+              mood="pointing"
+              frame={frame}
+              x={740}
+              y={1220}
+              scale={1.05}
+              shirtColor="#1E40AF"
+              hairColor="#451A03"
+            />
+            <StampBadge text={scene.stampText} frame={frame} x={540} y={360} bgColor="#0F766E" rotate={-3} />
+          </>
+        )}
+
+        {scene.id === "cena6" && (
+          <>
+            <Character2D
+              mood="happy"
+              frame={frame}
+              x={540}
+              y={1340}
+              scale={1.15}
+              shirtColor="#0284C7"
+              holdingDoc
+            />
+            <StampBadge text={scene.stampText} frame={frame} x={540} y={360} bgColor="#16A34A" rotate={3} />
+          </>
+        )}
+
+        {scene.id === "cena7" && (
+          <>
+            <Character2D
+              mood="waving"
+              frame={frame}
+              x={540}
+              y={1350}
+              scale={1.18}
+              shirtColor="#2563EB"
+            />
+            <StampBadge
+              text={scene.stampText}
+              frame={frame}
+              x={540}
+              y={380}
+              bgColor="#1E40AF"
+              rotate={0}
+              delay={8}
+            />
+          </>
+        )}
+      </svg>
     </AbsoluteFill>
   );
 };
 
-export const VideoExplicativo: React.FC = () => {
-  const { fps } = useVideoConfig();
+export const Video: React.FC = () => {
   let offset = 0;
-
   return (
     <AbsoluteFill>
-      {(scenesData as SceneItem[]).map((scene) => {
-        const durFrames = Math.round(scene.durationSec * fps);
+      {SCENES_CONTRATO.map((scene) => {
         const from = offset;
-        offset += durFrames;
+        offset += scene.durationInFrames;
         return (
-          <Sequence key={scene.id} from={from} durationInFrames={durFrames}>
-            <SceneView scene={scene} />
-          </Sequence>
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
-
-export const VideoUsucapiao: React.FC = () => {
-  const { fps } = useVideoConfig();
-  let offset = 0;
-
-  return (
-    <AbsoluteFill>
-      {(scenesUsucapiao as SceneItem[]).map((scene) => {
-        const durFrames = Math.round(scene.durationSec * fps);
-        const from = offset;
-        offset += durFrames;
-        return (
-          <Sequence key={scene.id} from={from} durationInFrames={durFrames}>
+          <Sequence key={scene.id} from={from} durationInFrames={scene.durationInFrames}>
             <SceneView scene={scene} />
           </Sequence>
         );

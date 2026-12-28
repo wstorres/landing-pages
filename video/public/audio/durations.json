@@ -1,0 +1,30 @@
+{
+  "cena1": {
+    "durationSec": 9.096,
+    "frames": 283
+  },
+  "cena2": {
+    "durationSec": 10.32,
+    "frames": 320
+  },
+  "cena3": {
+    "durationSec": 8.952,
+    "frames": 279
+  },
+  "cena4": {
+    "durationSec": 10.104,
+    "frames": 314
+  },
+  "cena5": {
+    "durationSec": 11.088,
+    "frames": 343
+  },
+  "cena6": {
+    "durationSec": 7.128,
+    "frames": 224
+  },
+  "cena7": {
+    "durationSec": 7.296,
+    "frames": 229
+  }
+}
