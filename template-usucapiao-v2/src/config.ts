@@ -12,7 +12,7 @@ export const BRAND_LEGAL_NAME = 'Mérito Regularização e Auditoria de Imóveis
 export const BRAND_SLOGAN = 'Responsabilidade e Compromisso São Nosso Maior Patrimônio';
 export const BRAND_CITY = 'São Paulo - SP';
 export const LOGO_PATH = '/img/merito-logo.jpg';
-export const FAVICON_PATH = '/img/logo-merito-regularizacao.svg';
+export const FAVICON_PATH = '/img/merito-logo.jpg';
 
 export const WHATSAPP_NUMBER = '5511985653852';
 
@@ -20,7 +20,7 @@ export const whatsapp = {
   messages: {
     header: 'Olá! Gostaria de solicitar uma orientação sobre usucapião com a {marca}',
     schedule: 'Olá! Gostaria de agendar uma análise documental de usucapião com a {marca}',
-    floating: 'Olá! Precisa de orientação para pedido de usucapião em São Paulo?',
+    floating: 'Olá! Preciso de orientação sobre usucapião em São Paulo',
     mobileBar: 'Olá! Gostaria de falar com a {marca}',
     formSuccess:
       'Olá! Me chamo {nome} e enviei uma solicitação no site da {marca} sobre: {situacao}',
@@ -110,7 +110,7 @@ export const HERO_ROTATING_PHRASES = [
 ];
 
 export const HERO_SUBTITLE =
-  'Auxiliamos na condução do seu processo de usucapião com total segurança jurídica. Cuidamos de todo o levantamento estratégico de provas e organizamos a documentação completa do imóvel, entregando um dossiê técnico e jurídico irrefutável para o seu caso.';
+  'Auxiliamos na condução do seu processo de usucapião; Cuidamos de todo o levantamento estratégico de provas; Organizamos a documentação completa do imóvel; Construímos um dossiê técnico e jurídico irrefutável para o seu caso.';
 
 export const HERO_TRUST_BADGES = [
   'Construção de Dossiê',
