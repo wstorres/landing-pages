@@ -80,14 +80,119 @@ function pronto(d){
  botao('Baixar análise em PDF',()=>{
   const a=document.createElement('a');a.href='data:application/pdf;base64,'+d.pdf;a.download='analise-usucapiao.pdf';a.click();
   envia({acao:'baixou',id:d.id}).catch(()=>{});
-  final();
+  perguntarAgendamento();
  },'cta');
 }
+const AGENDA_CFG={
+ url:'https://script.google.com/macros/s/AKfycbxAKhdzh5qlznr88ku0fi_i1GgxzGJaKntb6RR2yMOQjc6C6q5J6vjhvrfuDI4au52mjA/exec',
+ calendarId:'1ef7d11f231af13c3c9852cd93e2718e9f781d96ed46965926a6adb8a804ee96@group.calendar.google.com',
+ duracaoMinutos:30,intervaloMinutos:15,diasAtendimento:[1,2,3,4,5],
+ horarioInicio:'09:00',horarioFim:'18:00',antecedenciaMinimaHoras:2,diasAFrente:14,
+ feriados:['2026-12-25','2027-01-01'],fusoHorario:'America/Sao_Paulo',
+ tituloEvento:'Atendimento Regulariza SP - {nome}'
+};
+function perguntarAgendamento(){
+ titulo('Análise baixada!');
+ el.insertAdjacentHTML('beforeend','<p>Gostaria de agendar com o especialista?</p>');
+ botao('Sim, quero agendar',()=>abrirAgenda(),'cta');
+ botao('Não, obrigado',()=>final());
+}
+async function abrirAgenda(erroMsg){
+ titulo('Escolha o melhor dia e horário');
+ if(erroMsg) el.insertAdjacentHTML('beforeend','<p style="color:#c62828;font-weight:600">'+erroMsg+'</p>');
+ el.insertAdjacentHTML('beforeend','<p id="ag-status">Consultando horários disponíveis...</p><div id="ag-dias" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div><div id="ag-horas" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div><div id="ag-confirmar"></div>');
+ botao('Voltar',()=>perguntarAgendamento(),'voltar');
+ try{
+  const p=new URLSearchParams({
+   action:'get_slots',calendarId:AGENDA_CFG.calendarId,
+   duracao:String(AGENDA_CFG.duracaoMinutos),intervalo:String(AGENDA_CFG.intervaloMinutos),
+   diasAtendimento:AGENDA_CFG.diasAtendimento.join(','),inicio:AGENDA_CFG.horarioInicio,fim:AGENDA_CFG.horarioFim,
+   antecedencia:String(AGENDA_CFG.antecedenciaMinimaHoras),diasAFrente:String(AGENDA_CFG.diasAFrente),
+   feriados:AGENDA_CFG.feriados.join(','),fuso:AGENDA_CFG.fusoHorario
+  });
+  const res=await fetch(AGENDA_CFG.url+'?'+p.toString());
+  const data=await res.json();
+  if(!data.ok) throw new Error(data.error||'Erro ao carregar agenda.');
+  const dias=(data.dias||[]).filter(d=>d.horarios&&d.horarios.length);
+  const st=document.getElementById('ag-status'),dBox=document.getElementById('ag-dias'),hBox=document.getElementById('ag-horas'),cBox=document.getElementById('ag-confirmar');
+  if(!dias.length){st.textContent='Nenhum horário disponível nos próximos dias.';return;}
+  st.textContent='Selecione um dia:';
+  dias.forEach(dia=>{
+   const b=document.createElement('button');b.type='button';b.textContent=dia.label;
+   b.style.cssText='width:auto;padding:10px 14px;margin:0';
+   b.onclick=()=>{
+    Array.from(dBox.children).forEach(x=>x.style.borderColor='');
+    b.style.borderColor='#0F7659';
+    hBox.innerHTML='';cBox.innerHTML='';
+    st.textContent='Selecione um horário para '+dia.label+':';
+    dia.horarios.forEach(slot=>{
+     const horaTxt=slot.horaFormatada||slot.hora||'';
+     const hb=document.createElement('button');hb.type='button';hb.textContent=horaTxt;
+     hb.style.cssText='width:auto;padding:10px 14px;margin:0';
+     hb.onclick=()=>{
+      Array.from(hBox.children).forEach(x=>x.style.borderColor='');
+      hb.style.borderColor='#0F7659';
+      cBox.innerHTML='';
+      const cb=document.createElement('button');cb.type='button';cb.className='cta';
+      cb.textContent='Confirmar agendamento ('+dia.label+' às '+horaTxt+')';
+      cb.onclick=()=>confirmarAgendamento(dia,slot,cb,horaTxt);
+      cBox.appendChild(cb);
+     };
+     hBox.appendChild(hb);
+    });
+   };
+   dBox.appendChild(b);
+  });
+ }catch(err){
+  const st=document.getElementById('ag-status');
+  if(st) st.textContent='Não foi possível consultar a agenda. Tente novamente ou siga para o atendimento.';
+ }
+}
+async function confirmarAgendamento(dia,slot,btn,horaTxt){
+ btn.disabled=true;btn.textContent='Agendando...';
+ try{
+  const payload={
+   action:'book_slot',
+   leadId:'usu-'+Date.now(),
+   nome:r.nome||'Visitante',
+   whatsapp:r.whats||'',
+   honeypot:'',
+   respostas:r,
+   pontuacao:0,
+   classificacao:'usucapiao',
+   utms:{},
+   agenda:{
+    calendarId:AGENDA_CFG.calendarId,
+    inicioIso:slot.inicio||slot.inicioIso,
+    fimIso:slot.fim||slot.fimIso,
+    tituloEvento:AGENDA_CFG.tituloEvento.replace('{nome}',r.nome||'Visitante'),
+    fusoHorario:AGENDA_CFG.fusoHorario
+   }
+  };
+  const res=await fetch(AGENDA_CFG.url,{
+   method:'POST',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify(payload)
+  });
+  const data=await res.json();
+  if(data.conflict){abrirAgenda('Este horário acabou de ser reservado. Escolha outro.');return;}
+  if(!data.ok) throw new Error(data.error||'Erro ao agendar.');
+  titulo('Agendamento confirmado!');
+  el.insertAdjacentHTML('beforeend','<p>Seu atendimento com o especialista foi agendado para <strong>'+dia.label+' às '+horaTxt+'</strong>.</p>');
+  botao('Continuar',()=>final(),'cta');
+ }catch(err){
+  btn.disabled=false;btn.textContent=horaTxt;
+  alert('Não foi possível confirmar o agendamento. Tente novamente.');
+ }
+}
+const LANDING_PAGE_URL=document.referrer||'http://reg2.upndata.workers.dev/';
 function final(){
  titulo('Análise baixada!');
  el.insertAdjacentHTML('beforeend','<p>Obrigado pelo seu contato! Precisa de atendimento pelo WhatsApp?</p>');
  botao('Falar pelo WhatsApp',()=>window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent('Olá! Baixei a análise de usucapião e quero atendimento.')),'cta whats');
- botao('✕ Encerrar atendimento',()=>{titulo('Atendimento encerrado');el.insertAdjacentHTML('beforeend','<p>Obrigado! Você já pode fechar esta página.</p>')},'cta fim');
+ botao('✕ Encerrar atendimento',()=>{
+  window.location.href=LANDING_PAGE_URL;
+ },'cta fim');
 }
 mostra();
 </script></body></html>

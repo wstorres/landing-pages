@@ -180,7 +180,7 @@ export interface FormFieldConfig {
 export const formConfig = {
   mode: 'native' as 'native' | 'embed',
   version: '2.0',
-  title: 'Solicite sua análise gratuita',
+  title: 'Fale com Especialista Agora',
   subtitle: 'Preencha em 30 segundos. Retornamos pelo WhatsApp',
   submitText: 'Solicitar análise do meu imóvel',
   securityNote: 'Seus dados são protegidos conforme a LGPD',
@@ -500,7 +500,7 @@ export interface AuthorityTestimonial {
 }
 
 export const authorityConfig = {
-  badge: 'Autoridade & Resultados Comprovados',
+  badge: 'Resultados Comprovados',
   title: 'Experiência e segurança jurídica para o seu patrimônio',
   subtitle:
     'Atuação técnica especializada em regularização imobiliária urbana e rural em São Paulo, com foco em agilidade e conformidade legal.',

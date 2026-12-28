@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, Calendar, CheckCircle2 } from 'lucide-react';
 import {
   HERO_BADGE,
@@ -19,7 +20,17 @@ function readableOn(hex: string) {
   return luminance > 0.5 ? theme.dark : '#FFFFFF';
 }
 
+const CTA_PHRASES = ['Análise Gratuita', 'Baixe Agora', 'Resultado em Segundos'];
+
 export default function Hero() {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setPhraseIdx((prev) => (prev + 1) % CTA_PHRASES.length);
+    }, 2000);
+    return () => clearInterval(id);
+  }, []);
   const light = theme.heroLight === true;
   const titleColor = theme.heroTitle ?? (light ? theme.text : '#FFFFFF');
   const mutedColor = theme.heroSubtitle ?? (light ? theme.textMuted : '#CBD5E1');
@@ -83,45 +94,22 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="https://qualifica-leads.upndata.workers.dev/"
+              href="http://localhost:4174/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-destaque px-6 py-3.5 text-sm font-bold shadow-lg transition-all hover:brightness-90"
-              style={{ color: readableOn(theme.accent) }}
+              className="relative inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/50 transition-transform duration-200 hover:scale-105 hover:bg-emerald-400"
             >
-              <Calendar className="h-4 w-4" />
-              <span>Agende com Especialista</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <a
-              href="#formulario-lead"
-              onClick={(e) => {
-                e.preventDefault();
-                const formEl = document.getElementById('formulario-lead');
-                if (formEl) {
-                  formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  formEl.classList.remove('animate-form-shake');
-                  void formEl.offsetWidth;
-                  formEl.classList.add('animate-form-shake');
-                  const nomeInput =
-                    (document.getElementById('field-nome') as HTMLInputElement | null) ||
-                    formEl.querySelector<HTMLInputElement>('input[type="text"], input:not([type="hidden"])');
-                  if (nomeInput) {
-                    nomeInput.focus({ preventScroll: true });
-                    nomeInput.select();
-                    setTimeout(() => {
-                      nomeInput.focus({ preventScroll: true });
-                      nomeInput.select();
-                    }, 300);
-                  }
-                }
-              }}
-              className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10"
-              style={{ color: titleColor, borderColor: outline }}
-            >
-              <span>Solicitar Análise</span>
-              <ArrowRight className="h-4 w-4" />
+              <span
+                aria-hidden="true"
+                className="animate-btn-flash pointer-events-none absolute inset-0 -z-10 rounded-full bg-emerald-400 blur-md"
+              />
+              <Calendar className="h-4 w-4 shrink-0" />
+              <span className="inline-flex min-w-[175px] justify-center overflow-hidden">
+                <span key={phraseIdx} className="animate-btn-slide-ltr inline-block whitespace-nowrap">
+                  {CTA_PHRASES[phraseIdx]}
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </a>
           </div>
 

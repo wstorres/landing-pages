@@ -167,7 +167,7 @@ export function ContactSection() {
     <section id="contato" className="bg-white py-16 text-black sm:py-20">
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-4 lg:col-span-5">
-          <span className="text-xs font-bold uppercase tracking-widest text-destaque">
+          <span className="text-xs font-bold uppercase tracking-widest text-destaque-texto">
             Contato
           </span>
           <h2 className="text-3xl font-extrabold">{contactSection.title}</h2>
@@ -207,7 +207,7 @@ export function ContactSection() {
             </div>
           ) : (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
-              <span className="text-xs font-bold uppercase tracking-widest text-destaque">
+              <span className="text-xs font-bold uppercase tracking-widest text-destaque-texto">
                 Atendimento Presencial e Digital
               </span>
               <h3 className="mt-2 text-xl font-extrabold text-black">

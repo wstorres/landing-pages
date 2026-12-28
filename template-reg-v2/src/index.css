@@ -75,11 +75,51 @@
   animation: strip-roll-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes btn-flash-out {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(1.35, 1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35, 1.75);
+    opacity: 0;
+  }
+}
+
+.animate-btn-flash {
+  animation: btn-flash-out 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes btn-slide-ltr {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  15%, 85% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+.animate-btn-slide-ltr {
+  animation: btn-slide-ltr 2s ease-in-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-form-shake,
   .animate-form-glow,
   .animate-wa-wobble,
-  .animate-strip-roll-up {
+  .animate-strip-roll-up,
+  .animate-btn-flash,
+  .animate-btn-slide-ltr {
     animation: none !important;
   }
 }

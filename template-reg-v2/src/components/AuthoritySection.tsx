@@ -45,7 +45,7 @@ export default function AuthoritySection() {
     <section
       id="autoridade"
       aria-labelledby="autoridade-heading"
-      className="relative overflow-hidden bg-marca-escuro py-16 text-white sm:py-20"
+      className="relative overflow-hidden bg-[#EEF2F6] py-16 text-slate-900 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -59,19 +59,19 @@ export default function AuthoritySection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           {badge && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-destaque/30 bg-destaque/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-destaque">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-destaque-texto/30 bg-destaque-texto/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-destaque-texto">
               <Award className="h-3.5 w-3.5" />
               {badge}
             </span>
           )}
           <h2
             id="autoridade-heading"
-            className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+            className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
           >
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               {subtitle}
             </p>
           )}
@@ -82,7 +82,7 @@ export default function AuthoritySection() {
             {numbers.map((item) => (
               <div
                 key={item.label}
-                className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm transition-all duration-200 hover:border-destaque/40 hover:bg-white/10"
+                className="group relative rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition-all duration-200 hover:border-destaque/40 hover:shadow-md"
               >
                 <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-destaque/15 text-destaque">
                   {item.icon === 'star' ? (
@@ -96,9 +96,9 @@ export default function AuthoritySection() {
                 <p className="text-3xl font-extrabold tracking-tight text-destaque sm:text-4xl">
                   {item.value}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-white">{item.label}</p>
+                <p className="mt-1.5 text-sm font-semibold text-slate-900">{item.label}</p>
                 {item.detail && (
-                  <p className="mt-1 text-xs text-slate-300">{item.detail}</p>
+                  <p className="mt-1 text-xs text-slate-600">{item.detail}</p>
                 )}
               </div>
             ))}
