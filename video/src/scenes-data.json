@@ -1,0 +1,147 @@
+[
+  {
+    "id": "cena1",
+    "text": "Você comprou seu terreno, mas só tem o contrato de compra e venda sem escritura?",
+    "keywords": [
+      "SÓ TEM O CONTRATO?",
+      "SEM ESCRITURA?"
+    ],
+    "audioFile": "audio/cena1.mp3",
+    "durationSec": 6.12,
+    "captions": [
+      {
+        "text": "Você comprou seu terreno, mas só tem o contrato de compra e venda sem escritura?",
+        "startMs": 100,
+        "endMs": 5525
+      }
+    ]
+  },
+  {
+    "id": "cena2",
+    "text": "Muita gente acha que esse papel já garante a propriedade. Mas sem o registro na matrícula, o imóvel ainda continua no nome do antigo dono.",
+    "keywords": [
+      "CONTRATO DE GAVETA",
+      "NÃO É ESCRITURA"
+    ],
+    "audioFile": "audio/cena2.mp3",
+    "durationSec": 10.17,
+    "captions": [
+      {
+        "text": "Muita gente acha que esse papel já garante a propriedade.",
+        "startMs": 100,
+        "endMs": 3925
+      },
+      {
+        "text": "Mas sem o registro na matrícula, o imóvel ainda continua no nome do antigo dono.",
+        "startMs": 3875,
+        "endMs": 9575
+      }
+    ]
+  },
+  {
+    "id": "cena3",
+    "text": "Isso traz riscos sérios. Você não consegue financiar o imóvel pelo banco e encontra dificuldade na hora de vender com segurança.",
+    "keywords": [
+      "SEM FINANCIAMENTO",
+      "VENDA TRAVADA"
+    ],
+    "audioFile": "audio/cena3.mp3",
+    "durationSec": 9.49,
+    "captions": [
+      {
+        "text": "Isso traz riscos sérios.",
+        "startMs": 100,
+        "endMs": 2512
+      },
+      {
+        "text": "Você não consegue financiar o imóvel pelo banco e encontra dificuldade na hora de vender com segurança.",
+        "startMs": 2462,
+        "endMs": 8888
+      }
+    ]
+  },
+  {
+    "id": "cena4",
+    "text": "Além disso, se o antigo proprietário tiver dívidas, o terreno pode até sofrer bloqueios. E na família, o imóvel fica travado no inventário.",
+    "keywords": [
+      "RISCO DE BLOQUEIO",
+      "INVENTÁRIO TRAVADO"
+    ],
+    "audioFile": "audio/cena4.mp3",
+    "durationSec": 10.64,
+    "captions": [
+      {
+        "text": "Além disso, se o antigo proprietário tiver dívidas, o terreno pode até sofrer bloqueios.",
+        "startMs": 100,
+        "endMs": 6275
+      },
+      {
+        "text": "E na família, o imóvel fica travado no inventário.",
+        "startMs": 6225,
+        "endMs": 10038
+      }
+    ]
+  },
+  {
+    "id": "cena5",
+    "text": "A boa notícia é que existe solução legal. Dependendo do seu caso, é possível regularizar pela escritura definitiva, adjudicação compulsória ou usucapião.",
+    "keywords": [
+      "ESCRITURA",
+      "ADJUDICAÇÃO",
+      "USUCAPIÃO"
+    ],
+    "audioFile": "audio/cena5.mp3",
+    "durationSec": 11.64,
+    "captions": [
+      {
+        "text": "A boa notícia é que existe solução legal.",
+        "startMs": 100,
+        "endMs": 3400
+      },
+      {
+        "text": "Dependendo do seu caso, é possível regularizar pela escritura definitiva, adjudicação compulsória ou usucapião.",
+        "startMs": 3350,
+        "endMs": 11038
+      }
+    ]
+  },
+  {
+    "id": "cena6",
+    "text": "O primeiro passo é analisar os documentos que você já tem e montar a estratégia certa para colocar o terreno no seu nome.",
+    "keywords": [
+      "ANÁLISE DOCUMENTAL",
+      "SEGURANÇA JURÍDICA"
+    ],
+    "audioFile": "audio/cena6.mp3",
+    "durationSec": 7.72,
+    "captions": [
+      {
+        "text": "O primeiro passo é analisar os documentos que você já tem e montar a estratégia certa para colocar o terreno no seu nome.",
+        "startMs": 100,
+        "endMs": 7125
+      }
+    ]
+  },
+  {
+    "id": "cena7",
+    "text": "Quer saber qual é o melhor caminho para o seu terreno? Chame a gente no WhatsApp e vamos avaliar o seu caso.",
+    "keywords": [
+      "CHAME NO WHATSAPP",
+      "AVALIE SEU CASO"
+    ],
+    "audioFile": "audio/cena7.mp3",
+    "durationSec": 7.82,
+    "captions": [
+      {
+        "text": "Quer saber qual é o melhor caminho para o seu terreno?",
+        "startMs": 100,
+        "endMs": 3438
+      },
+      {
+        "text": "Chame a gente no WhatsApp e vamos avaliar o seu caso.",
+        "startMs": 3388,
+        "endMs": 7225
+      }
+    ]
+  }
+]

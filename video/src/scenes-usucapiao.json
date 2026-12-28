@@ -1,0 +1,137 @@
+[
+  {
+    "id": "u1",
+    "text": "Você mora no imóvel há anos, cuida dele como dono, mas ainda não tem escritura no seu nome?",
+    "keywords": [
+      "MORA HÁ ANOS?",
+      "SEM ESCRITURA?"
+    ],
+    "audioFile": "audio-usucapiao/u1.mp3",
+    "durationSec": 7.14,
+    "captions": [
+      {
+        "text": "Você mora no imóvel há anos, cuida dele como dono, mas ainda não tem escritura no seu nome?",
+        "startMs": 100,
+        "endMs": 6538
+      }
+    ]
+  },
+  {
+    "id": "u2",
+    "text": "Conheça seus direitos. A lei brasileira prevê a usucapião justamente para transformar a posse contínua e pacífica em propriedade registrada.",
+    "keywords": [
+      "CONHEÇA SEUS DIREITOS",
+      "USUCAPIÃO"
+    ],
+    "audioFile": "audio-usucapiao/u2.mp3",
+    "durationSec": 10.17,
+    "captions": [
+      {
+        "text": "Conheça seus direitos.",
+        "startMs": 100,
+        "endMs": 2400
+      },
+      {
+        "text": "A lei brasileira prevê a usucapião justamente para transformar a posse contínua e pacífica em propriedade registrada.",
+        "startMs": 2350,
+        "endMs": 9575
+      }
+    ]
+  },
+  {
+    "id": "u3",
+    "text": "Para ter direito, é preciso comprovar o tempo de posse exigido por lei, sem oposição do antigo proprietário e agindo como dono.",
+    "keywords": [
+      "POSSE CONTÍNUA",
+      "SEM OPOSIÇÃO"
+    ],
+    "audioFile": "audio-usucapiao/u3.mp3",
+    "durationSec": 8.95,
+    "captions": [
+      {
+        "text": "Para ter direito, é preciso comprovar o tempo de posse exigido por lei, sem oposição do antigo proprietário e agindo como dono.",
+        "startMs": 100,
+        "endMs": 8350
+      }
+    ]
+  },
+  {
+    "id": "u4",
+    "text": "Existem modalidades diferentes, como a usucapião urbana, extraordinária, ordinária e familiar. Cada caso tem um prazo específico na lei.",
+    "keywords": [
+      "URBANA",
+      "ORDINÁRIA",
+      "EXTRAORDINÁRIA"
+    ],
+    "audioFile": "audio-usucapiao/u4.mp3",
+    "durationSec": 10.75,
+    "captions": [
+      {
+        "text": "Existem modalidades diferentes, como a usucapião urbana, extraordinária, ordinária e familiar.",
+        "startMs": 100,
+        "endMs": 6950
+      },
+      {
+        "text": "Cada caso tem um prazo específico na lei.",
+        "startMs": 6900,
+        "endMs": 10150
+      }
+    ]
+  },
+  {
+    "id": "u5",
+    "text": "Você pode comprovar sua posse com contas de água e luz, carnês de IPTU, contratos, fotos antigas, planta e declarações de vizinhos.",
+    "keywords": [
+      "CONTAS E IPTU",
+      "PLANTA E PROVAS"
+    ],
+    "audioFile": "audio-usucapiao/u5.mp3",
+    "durationSec": 10.19,
+    "captions": [
+      {
+        "text": "Você pode comprovar sua posse com contas de água e luz, carnês de IPTU, contratos, fotos antigas, planta e declarações de vizinhos.",
+        "startMs": 100,
+        "endMs": 9588
+      }
+    ]
+  },
+  {
+    "id": "u6",
+    "text": "Com o dossiê técnico bem montado, é possível dar entrada no cartório ou na Justiça para colocar a matrícula no seu nome.",
+    "keywords": [
+      "DOSSIÊ DE POSSE",
+      "MATRÍCULA NO SEU NOME"
+    ],
+    "audioFile": "audio-usucapiao/u6.mp3",
+    "durationSec": 8.16,
+    "captions": [
+      {
+        "text": "Com o dossiê técnico bem montado, é possível dar entrada no cartório ou na Justiça para colocar a matrícula no seu nome.",
+        "startMs": 100,
+        "endMs": 7562
+      }
+    ]
+  },
+  {
+    "id": "u7",
+    "text": "Quer saber se você já tem direito à usucapião? Chame a gente no WhatsApp e vamos avaliar o seu caso.",
+    "keywords": [
+      "CHAME NO WHATSAPP",
+      "AVALIE SEU CASO"
+    ],
+    "audioFile": "audio-usucapiao/u7.mp3",
+    "durationSec": 7.81,
+    "captions": [
+      {
+        "text": "Quer saber se você já tem direito à usucapião?",
+        "startMs": 100,
+        "endMs": 3425
+      },
+      {
+        "text": "Chame a gente no WhatsApp e vamos avaliar o seu caso.",
+        "startMs": 3375,
+        "endMs": 7212
+      }
+    ]
+  }
+]
