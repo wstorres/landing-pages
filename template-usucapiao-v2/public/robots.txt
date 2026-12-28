@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adv2.upndata.workers.dev/sitemap.xml
