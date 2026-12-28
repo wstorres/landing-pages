@@ -15,7 +15,7 @@ export const BRAND_CITY = 'São Paulo - Capital';
 export const LOGO_PATH = '/img/logo-a1-regularizacao.svg';
 export const FAVICON_PATH = '/img/logo-a1-regularizacao.svg';
 
-export const WHATSAPP_NUMBER = '';
+export const WHATSAPP_NUMBER = '5511985653852';
 
 export const whatsapp = {
   messages: {

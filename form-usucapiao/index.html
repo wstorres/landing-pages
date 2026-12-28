@@ -1,0 +1,93 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análise inicial de usucapião | Regulariza SP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#0d2154,#101c3d 50%,#121828) fixed;display:flex;align-items:center;justify-content:center;padding:116px 16px 40px}
+main{width:100%;max-width:520px}
+.brand{position:fixed;top:16px;left:20px;display:flex;align-items:center;gap:12px;z-index:10}
+.logo{height:82px;width:82px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;box-shadow:0 0 22px rgba(255,255,255,.55)}
+.brand-name{font-size:1rem;font-weight:700;line-height:1.2;color:#fff}
+.brand-sub{display:block;font-size:.75rem;font-weight:400;color:#cbd5e1;border-bottom:2px solid #9C7A3C;padding-bottom:4px}
+progress{position:fixed;top:0;left:0;width:100%;height:3px;border:0;appearance:none;background:#22345c}
+progress::-webkit-progress-bar{background:#22345c}
+progress::-webkit-progress-value{background:#2563eb}
+progress::-moz-progress-bar{background:#2563eb}
+#t{display:flex;flex-direction:column}
+h1{font-size:2rem;margin:0 0 20px}
+button,#t>label,input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:.95rem;font-weight:600;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:18px 20px;margin:0 0 12px}
+button,#t>label{text-align:left;cursor:pointer}
+button:hover,#t>label:hover,button:focus-visible,input:focus-visible{border-color:#2563eb;outline:none;background:rgba(37,99,235,.15)}
+input::placeholder{color:#aab6d3}
+form label{display:block;font-size:.9rem;margin:0 0 14px}
+.cta,.cta:hover{background:#2563eb;border-color:#2563eb;text-align:center}
+.voltar,.voltar:hover{order:-1;width:auto;align-self:flex-start;background:none;border:0;padding:0;margin:0 0 24px;color:#c5cde0}
+.voltar::before{content:"← "}
+.whats,.whats:hover{background:#16a34a;border-color:#16a34a}
+.fim,.fim:hover{background:none;border-color:rgba(255,255,255,.14)}
+@media (max-width:600px){body{padding:92px 16px 32px}.brand{top:12px;left:16px;gap:10px}.logo{height:52px;width:52px}.brand-name{font-size:.92rem}.brand-sub{font-size:.7rem}h1{font-size:1.6rem}}
+</style></head><body><main><div class="brand"><img class="logo" src="./logo-merito-branco.svg" alt="Mérito — Regularização e Auditoria de Imóveis"><div class="brand-name">Mérito<span class="brand-sub">Regularização e Auditoria de Imóveis</span></div></div><progress id="p" value="0" max="1"></progress><div id="t" aria-live="polite"></div></main>
+<script>
+const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwlA7Ldj6eL275nvo7y7K2PqHXsu-NwzdbE4_tu9DPegpXeD0qwsjdip-A-O6Tg5Yo/exec';
+const WHATS = '55DDDNUMERO'; // troque pelo seu número: 55 + DDD + número, só dígitos
+const P = [
+ ['tempo','Há quanto tempo você está no imóvel?',['Menos de 2 anos','2 a 4 anos','5 a 9 anos','10 a 14 anos','15 anos ou mais']],
+ ['terreno','De quem é o terreno?',['Particular','Público','Não sei']],
+ ['zona','Onde fica o imóvel?',['Área urbana','Área rural']],
+ ['area','Qual o tamanho do terreno?',['Até 250 m²','Acima de 250 m² até 50 hectares','Mais de 50 hectares']],
+ ['uso','Como você usa o imóvel?',['Moro','Produzo ou trabalho','Moro e produzo','Outro']],
+ ['origem','Como você entrou no imóvel?',['Compra com contrato ou recibo','Herança','Doação','Ocupação','Aluguel ou empréstimo','Separação']],
+ ['abandono','O imóvel era do casal e o ex abandonou o lar há 2 anos ou mais?',['Sim','Não'],r=>r.origem==='Separação'],
+ ['contestou','Alguém já contestou a sua posse?',['Não','Sim','Não sei']],
+ ['fora','Você ficou algum período fora do imóvel?',['Não','Sim']],
+ ['outro','Você tem outro imóvel?',['Não','Sim']],
+ ['vizinhos','Vizinhos podem confirmar a sua posse?',['Sim, e assinariam uma declaração','Talvez','Não']],
+ ['provas','Quais provas você tem?',['IPTU pago','Contas de água ou luz','Contrato ou recibo','Fotos datadas','Notas de material','Planta do imóvel','Nenhuma']]
+];
+const r={}, el=document.getElementById('t'), bar=document.getElementById('p'); let i=0, hist=[];
+const lista=()=>P.filter(q=>!q[3]||q[3](r));
+function botao(txt,fn,cls){const b=document.createElement('button');b.type='button';b.textContent=txt;b.className=cls||'';b.onclick=fn;el.append(b);return b}
+function titulo(t){el.innerHTML='';const h=document.createElement('h1');h.textContent=t;el.append(h)}
+function mostra(){
+ const L=lista(); bar.value=i/(L.length+1);
+ if(i>=L.length) return contato();
+ const [k,t,ops]=L[i]; titulo(t);
+ if(k==='provas'){
+  const s=new Set();
+  ops.forEach(o=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=o;c.onchange=()=>{
+    if(c.checked) el.querySelectorAll('input[type=checkbox]').forEach(x=>{if(x!==c&&(o==='Nenhuma'||x.value==='Nenhuma')){x.checked=false;s.delete(x.value)}});
+    c.checked?s.add(o):s.delete(o)};l.append(c,' '+o);el.append(l)});
+  botao('Continuar',()=>{r[k]=[...s].join(', ')||'Nenhuma';segue()},'cta');
+ } else ops.forEach(o=>botao(o,()=>{r[k]=o;segue()}));
+ if(i) botao('Voltar',()=>{i=hist.pop();mostra()},'voltar');
+}
+function segue(){hist.push(i);i++;mostra()}
+function contato(){
+ titulo('Para onde vai a sua análise?');
+ el.insertAdjacentHTML('beforeend','<form><input type="text" name="nome" placeholder="Nome" required><input type="tel" name="whats" placeholder="WhatsApp com DDD" required><input type="email" name="email" placeholder="E-mail" required><label><input type="checkbox" required> Autorizo o uso dos meus dados e o contato da Regulariza SP.</label><button class="cta">Gerar minha análise</button></form>');
+ el.querySelector('form').onsubmit=async e=>{e.preventDefault();Object.assign(r,Object.fromEntries(new FormData(e.target)));
+  if(r.origem!=='Separação') delete r.abandono;
+  const b=e.target.querySelector('button');b.disabled=true;b.textContent='Analisando...';
+  try{const d=await envia({acao:'analisar',r});pronto(d)}catch(x){b.disabled=false;b.textContent='Não foi possível enviar. Tentar de novo'}
+ };
+ botao('Voltar',()=>{i=hist.pop();mostra()},'voltar');
+}
+async function envia(dados){
+ const d=await (await fetch(URL_SCRIPT,{method:'POST',body:JSON.stringify(dados)})).json();
+ if(!d.ok) throw new Error(d.erro); return d;
+}
+function pronto(d){
+ bar.value=1; titulo('Sua análise está pronta');
+ botao('Baixar análise em PDF',()=>{
+  const a=document.createElement('a');a.href='data:application/pdf;base64,'+d.pdf;a.download='analise-usucapiao.pdf';a.click();
+  envia({acao:'baixou',id:d.id}).catch(()=>{});
+  final();
+ },'cta');
+}
+function final(){
+ titulo('Análise baixada!');
+ el.insertAdjacentHTML('beforeend','<p>Obrigado pelo seu contato! Precisa de atendimento pelo WhatsApp?</p>');
+ botao('Falar pelo WhatsApp',()=>window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent('Olá! Baixei a análise de usucapião e quero atendimento.')),'cta whats');
+ botao('✕ Encerrar atendimento',()=>{titulo('Atendimento encerrado');el.insertAdjacentHTML('beforeend','<p>Obrigado! Você já pode fechar esta página.</p>')},'cta fim');
+}
+mostra();
+</script></body></html>
