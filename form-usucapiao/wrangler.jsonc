@@ -2,7 +2,7 @@
   "name": "form-usucapiao",
   "compatibility_date": "2026-12-28",
   "assets": {
-    "directory": "./dist",
+    "directory": ".",
     "not_found_handling": "single-page-application"
   }
 }
