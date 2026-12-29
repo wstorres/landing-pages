@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Análise inicial de usucapião | Regulariza SP</title>
+<title>Análise inicial de usucapião | Merito Regularização e Auditoria de Imóveis</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#0d2154,#101c3d 50%,#121828) fixed;display:flex;align-items:center;justify-content:center;padding:116px 16px 40px}
@@ -28,7 +28,7 @@ form label{display:block;font-size:.9rem;margin:0 0 14px}
 </style></head><body><main><div class="brand"><img class="logo" src="./logo-merito-branco.svg" alt="Mérito — Regularização e Auditoria de Imóveis"><div class="brand-name">Mérito<span class="brand-sub">Regularização e Auditoria de Imóveis</span></div></div><progress id="p" value="0" max="1"></progress><div id="t" aria-live="polite"></div></main>
 <script>
 const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwlA7Ldj6eL275nvo7y7K2PqHXsu-NwzdbE4_tu9DPegpXeD0qwsjdip-A-O6Tg5Yo/exec';
-const WHATS = '55DDDNUMERO'; // troque pelo seu número: 55 + DDD + número, só dígitos
+const WHATS = '5511985653852'; // troque pelo seu número: 55 + DDD + número, só dígitos
 const P = [
  ['tempo','Há quanto tempo você está no imóvel?',['Menos de 2 anos','2 a 4 anos','5 a 9 anos','10 a 14 anos','15 anos ou mais']],
  ['terreno','De quem é o terreno?',['Particular','Público','Não sei']],
@@ -93,7 +93,7 @@ const AGENDA_CFG={
 };
 function perguntarAgendamento(){
  titulo('Análise baixada!');
- el.insertAdjacentHTML('beforeend','<p>Gostaria de agendar com o especialista?</p>');
+ el.insertAdjacentHTML('beforeend','<p>Gostaria de agendar uma análise com o especialista?</p>');
  botao('Sim, quero agendar',()=>abrirAgenda(),'cta');
  botao('Não, obrigado',()=>final());
 }
@@ -185,7 +185,7 @@ async function confirmarAgendamento(dia,slot,btn,horaTxt){
   alert('Não foi possível confirmar o agendamento. Tente novamente.');
  }
 }
-const LANDING_PAGE_URL=document.referrer||'http://reg2.upndata.workers.dev/';
+const LANDING_PAGE_URL=document.referrer||'https://usuv2.upndata.workers.dev/';
 function final(){
  titulo('Análise baixada!');
  el.insertAdjacentHTML('beforeend','<p>Obrigado pelo seu contato! Precisa de atendimento pelo WhatsApp?</p>');
