@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diligência de Imóvel (São Paulo/SP) | Mérito Regularização e Auditoria de Imóveis</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#0d2154,#101c3d 50%,#121828) fixed;display:flex;align-items:center;justify-content:center;padding:116px 16px 40px}
+main{width:100%;max-width:560px}
+.brand{position:fixed;top:16px;left:20px;display:flex;align-items:center;gap:12px;z-index:10}
+.logo{height:82px;width:82px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;box-shadow:0 0 22px rgba(255,255,255,.55)}
+.brand-name{font-size:1rem;font-weight:700;line-height:1.2;color:#fff}
+.brand-sub{display:block;font-size:.75rem;font-weight:400;color:#cbd5e1;border-bottom:2px solid #9C7A3C;padding-bottom:4px}
+progress{position:fixed;top:0;left:0;width:100%;height:3px;border:0;appearance:none;background:#22345c;z-index:20}
+progress::-webkit-progress-bar{background:#22345c}
+progress::-webkit-progress-value{background:#2563eb}
+progress::-moz-progress-bar{background:#2563eb}
+#t{display:flex;flex-direction:column}
+h1{font-size:1.85rem;margin:0 0 18px;line-height:1.2}
+h2{font-size:1.15rem;margin:16px 0 8px;color:#e2e8f0}
+p.sub{margin:0 0 16px;color:#cbd5e1;font-size:.95rem;line-height:1.45}
+button,.opt-label,input[type=text],input[type=tel],input[type=email],input[type=date],select{width:100%;font:inherit;font-size:.95rem;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:15px 18px;margin:0 0 12px}
+select option{background:#101c3d;color:#fff}
+button,.opt-label{text-align:left;cursor:pointer}
+button:hover,.opt-label:hover,button:focus-visible,input:focus-visible,select:focus-visible{border-color:#2563eb;outline:none;background:rgba(37,99,235,.15)}
+input::placeholder{color:#aab6d3;font-weight:400}
+label.chk{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;margin:0 0 14px;line-height:1.4;cursor:pointer}
+label.chk input{margin-top:3px;flex-shrink:0}
+.cta,.cta:hover{background:#2563eb;border-color:#2563eb;text-align:center}
+.cta:disabled{opacity:.42;cursor:not-allowed}
+.sec,.sec:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);text-align:center}
+.voltar,.voltar:hover{order:-1;width:auto;align-self:flex-start;background:none;border:0;padding:0;margin:0 0 20px;color:#c5cde0}
+.voltar::before{content:"← "}
+.alerta{background:rgba(234,179,8,.14);border:1px solid #eab308;color:#fef08a;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:.9rem;line-height:1.45}
+.erro-box{background:rgba(220,38,38,.18);border:1px solid #ef4444;color:#fecaca;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:.9rem;line-height:1.45}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;margin:0 0 14px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.card-title{font-weight:700;font-size:1rem}
+.badge{font-size:.75rem;padding:3px 8px;border-radius:999px;background:rgba(37,99,235,.25);border:1px solid #3b82f6;color:#bfdbfe}
+.rm-btn{width:auto;padding:6px 12px;margin:0;font-size:.8rem;background:rgba(220,38,38,.2);border-color:rgba(239,68,68,.4);color:#fecaca}
+.rm-btn:hover{background:rgba(220,38,38,.35);border-color:#ef4444}
+.link-oficial{display:inline-block;color:#93c5fd;font-size:.88rem;margin:0 0 8px;text-decoration:underline}
+.passo{font-size:.84rem;color:#cbd5e1;margin:0 0 10px;line-height:1.4}
+.file-row{display:flex;flex-direction:column;gap:8px}
+input[type=file]{width:100%;font-size:.85rem;color:#cbd5e1;padding:8px;background:rgba(0,0,0,.2);border:1px dashed rgba(255,255,255,.25);border-radius:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loading-box{display:flex;align-items:center;gap:12px;background:rgba(37,99,235,.15);border:1px solid #3b82f6;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:.92rem}
+.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.25);border-top-color:#60a5fa;border-radius:50%;animation:spin 0.9s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){
+  body{padding:92px 16px 32px}
+  .brand{top:12px;left:16px;gap:10px}
+  .logo{height:52px;width:52px}
+  .brand-name{font-size:.92rem}
+  .brand-sub{font-size:.7rem}
+  h1{font-size:1.5rem}
+  .row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <img class="logo" src="./logo-merito-branco.svg" alt="Mérito — Regularização e Auditoria de Imóveis">
+    <div class="brand-name">Mérito<span class="brand-sub">Regularização e Auditoria de Imóveis</span></div>
+  </div>
+  <progress id="p" value="0" max="8"></progress>
+  <div id="t" aria-live="polite"></div>
+</main>
+
+<script>
+// URL do Google Apps Script (substituir após publicar o Code.gs)
+const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwWBdlUFvkrGTS--yq7PeE2hXvrEgZFcloQdcPaPAN6Ao98b8xf9A6Q_qUdLxMu5z8v/exec';
+const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB por PDF
+
+const CERTIDOES = [
+  {
+    id: 'iptu',
+    nome: 'Certidão Negativa de IPTU (Tributos Imobiliários)',
+    url: 'https://www.prefeitura.sp.gov.br/cidade/secretarias/fazenda/servicos/certidoes/',
+    passo: 'Acesse o portal da Secretaria da Fazenda SP, escolha "Certidão Negativa de Tributos Imobiliários" e informe o número do SQL (contribuinte).'
+  },
+  {
+    id: 'divida_ativa_sp',
+    nome: 'Dívida Ativa do Município / Estado (SP)',
+    url: 'https://www.prefeitura.sp.gov.br/cidade/secretarias/fazenda/servicos/certidoes/',
+    passo: 'No mesmo portal da Fazenda SP (ou DUC), consulte débitos inscritos em Dívida Ativa ligados ao SQL ou CPF/CNPJ do vendedor.'
+  },
+  {
+    id: 'receita_pgfn',
+    nome: 'Receita Federal e PGFN (CND Federal)',
+    url: 'https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal',
+    passo: 'Acesse o Gov.br, informe o CPF ou CNPJ do vendedor e baixe a Certidão de Regularidade Fiscal em PDF.'
+  },
+  {
+    id: 'cndt',
+    nome: 'CNDT — Débitos Trabalhistas (TST)',
+    url: 'https://www.tst.jus.br/certidao1',
+    passo: 'Clique em "Emitir Certidão", digite o CPF ou CNPJ do vendedor, resolva o código de segurança e baixe o PDF.'
+  },
+  {
+    id: 'tjsp_civel',
+    nome: 'TJSP — Distribuição Cível',
+    url: 'https://certidoes.tjsp.jus.br/',
+    passo: 'Entre com sua conta gov.br, escolha "Certidão de Distribuição Cível em Geral" (SAJ e eproc) e informe os dados do vendedor.'
+  },
+  {
+    id: 'tjsp_criminal',
+    nome: 'TJSP — Distribuição Criminal',
+    url: 'https://certidoes.tjsp.jus.br/',
+    passo: 'No mesmo portal do TJSP, solicite a "Certidão de Ações Criminais" (SAJ, eproc e SEEU) para o vendedor.'
+  },
+  {
+    id: 'justica_federal',
+    nome: 'Justiça Federal (TRF3 — SP/MS)',
+    url: 'https://www.trf3.jus.br/',
+    passo: 'Acesse Serviços > Certidões no portal do TRF3, selecione Cível/Criminal, informe CPF/CNPJ e baixe o PDF.'
+  },
+  {
+    id: 'trt2',
+    nome: 'TRT-2 — Ações Trabalhistas (Grande SP)',
+    url: 'https://www.trt2.jus.br/',
+    passo: 'Acesse Serviços > Certidões > Certidão de Ação Trabalhista (CAT), informe o CPF/CNPJ do vendedor e gere o PDF.'
+  },
+  {
+    id: 'protesto',
+    nome: 'Protesto de Títulos (CENPROT-SP)',
+    url: 'https://protestosp.com.br/',
+    passo: 'Acesse "Consulta Gratuita", digite o CPF/CNPJ do vendedor e salve o comprovante ou certidão em PDF.'
+  },
+  {
+    id: 'condominio',
+    nome: 'Declaração de Quitação de Condomínio',
+    url: '',
+    passo: 'Solicite à administradora ou síndico uma declaração recente de que não há débitos condominiais.'
+  }
+];
+
+const state = {
+  objetivo: '',
+  solicitante: { nome: '', email: '', whats: '', imobiliaria: '', creci: '' },
+  imovel: { tipo: '', cep: '', endereco: '', numero: '', complemento: '', bairro: '', cidade: '', uf: '', sql: '' },
+  vendedores: [{ tipo: 'PF', nome: '', doc: '', nascimento: '', estadoCivil: 'Solteiro(a)', regimeBens: 'Não se aplica' }],
+  situacao: { moraAlguem: '', haCondominio: '', houveReforma: '', financiamento: '', inventario: '', divorcio: '', conservacao: '', areaRisco: '' },
+  matricula: { possui: '', dataEmissao: '', desatualizada: false, arquivo: null },
+  iptuCarne: null,
+  contratoCompraVenda: null,
+  certidoes: {},
+  consentimento: { lgpd: false, autorizacaoProprietario: false, aceiteLimitacoes: false }
+};
+
+const el = document.getElementById('t');
+const bar = document.getElementById('p');
+let step = 0;
+
+function btn(txt, fn, cls) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = txt;
+  if (cls) b.className = cls;
+  b.onclick = fn;
+  el.append(b);
+  return b;
+}
+
+function title(t, sub) {
+  el.innerHTML = '';
+  const h = document.createElement('h1');
+  h.textContent = t;
+  el.append(h);
+  if (sub) {
+    const p = document.createElement('p');
+    p.className = 'sub';
+    p.textContent = sub;
+    el.append(p);
+  }
+}
+
+function backBtn(targetStep) {
+  btn('Voltar', () => { step = targetStep; render(); }, 'voltar');
+}
+
+function readPdfFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve(null);
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      return reject(new Error('Envie apenas arquivos em formato PDF.'));
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      return reject(new Error('O arquivo excede o limite de 5 MB.'));
+    }
+    const reader = new FileReader();
+    reader.onload = () => resolve({
+      name: file.name,
+      size: file.size,
+      base64: reader.result.split(',')[1]
+    });
+    reader.onerror = () => reject(new Error('Não foi possível ler o arquivo.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function render() {
+  bar.value = step;
+  if (step === 0) return renderStep1(); // Objetivo
+  if (step === 1) return renderStep3(); // Imóvel
+  if (step === 2) return renderStep4(); // Vendedores
+  if (step === 3) return renderStep5(); // Situação
+  if (step === 4) return renderStep6(); // Matrícula
+  if (step === 5) return renderStep7(); // Certidões
+  if (step === 6) return renderStep2(); // Solicitante
+  if (step === 7) return renderStep8(); // Termos
+}
+
+// 1. Objetivo
+function renderStep1() {
+  title('Qual é o seu objetivo com esta diligência?', 'Atendimento exclusivo para imóveis na cidade de São Paulo/SP.');
+  ['Comprar', 'Vender', 'Intermediar'].forEach(op => {
+    btn(op, () => { state.objetivo = op; step = 1; render(); });
+  });
+}
+
+// 2. Solicitante
+function renderStep2() {
+  title('Dados de quem vai receber o relatório');
+  const isInter = state.objetivo === 'Intermediar';
+  el.insertAdjacentHTML('beforeend', `
+    <form id="f2">
+      <input type="text" name="nome" placeholder="Nome completo" value="${state.solicitante.nome}" required>
+      <input type="email" name="email" placeholder="E-mail" value="${state.solicitante.email}" required>
+      <input type="tel" name="whats" placeholder="WhatsApp com DDD" value="${state.solicitante.whats}" required>
+      ${isInter ? `
+        <input type="text" name="imobiliaria" placeholder="Nome da Imobiliária" value="${state.solicitante.imobiliaria}" required>
+        <input type="text" name="creci" placeholder="CRECI" value="${state.solicitante.creci}" required>
+      ` : ''}
+      <button type="submit" class="cta">Continuar</button>
+    </form>
+  `);
+  document.getElementById('f2').onsubmit = e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    Object.assign(state.solicitante, fd);
+    step = 7;
+    render();
+  };
+  backBtn(5);
+}
+
+// 3. Imóvel (apenas São Paulo/SP)
+function renderStep3() {
+  title('Dados do imóvel', 'Informe o CEP para preencher o endereço automaticamente. Atendemos apenas a capital (São Paulo/SP).');
+  el.insertAdjacentHTML('beforeend', `
+    <form id="f3">
+      <select name="tipo" required>
+        <option value="">Tipo de imóvel...</option>
+        ${['Casa', 'Apartamento', 'Terreno', 'Comercial'].map(t => `<option value="${t}" ${state.imovel.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}
+      </select>
+      <input type="text" id="cep" name="cep" placeholder="CEP (opcional)" maxlength="9" value="${state.imovel.cep}">
+      <div id="cep-msg"></div>
+      <input type="text" id="endereco" name="endereco" placeholder="Endereço (logradouro)" value="${state.imovel.endereco}" required>
+      <div class="row2">
+        <input type="text" name="numero" placeholder="Número" value="${state.imovel.numero}" required>
+        <input type="text" name="complemento" placeholder="Complemento (opcional)" value="${state.imovel.complemento}">
+      </div>
+      <input type="text" id="bairro" name="bairro" placeholder="Bairro (opcional)" value="${state.imovel.bairro}">
+      <div class="row2">
+        <input type="text" id="sql-inp" name="sql" placeholder="Número do IPTU (SQL — opcional)">
+        <button type="button" id="btn-busca-iptu" class="sec" style="margin:0 0 12px">Buscar no IPTU 2026</button>
+      </div>
+      <div id="iptu-res"></div>
+      <button type="submit" id="btn3" class="cta">Continuar</button>
+    </form>
+  `);
+  document.getElementById('sql-inp').value = state.imovel.sql || '';
+
+  const cepInput = document.getElementById('cep');
+  const cepMsg = document.getElementById('cep-msg');
+  const btn3 = document.getElementById('btn3');
+  const iptuRes = document.getElementById('iptu-res');
+  const sqlInp = document.getElementById('sql-inp');
+  btn3.disabled = !state.imovel.sql;
+
+  ['endereco', 'cep'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      sqlInp.value = '';
+      iptuRes.innerHTML = '';
+      btn3.disabled = true;
+    });
+  });
+  document.querySelector('#f3 [name=numero]').addEventListener('input', () => {
+    sqlInp.value = '';
+    iptuRes.innerHTML = '';
+    btn3.disabled = true;
+  });
+
+  async function buscarPorEndereco() {
+    if (!URL_SCRIPT) return;
+    const endVal = document.getElementById('endereco').value.trim();
+    const numVal = document.querySelector('#f3 [name=numero]').value.trim();
+    if (!endVal || !numVal) return;
+    iptuRes.innerHTML = '<p class="sub">Buscando SQL pelo endereço...</p>';
+    try {
+      const res = await fetch(URL_SCRIPT, {
+        method: 'POST',
+        body: JSON.stringify({ acao: 'consultar_endereco', endereco: endVal, numero: numVal, cep: cepInput.value })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.erro || 'Falha na consulta');
+      const lista = (data.resultado && data.resultado.encontrados) || [];
+      if (!lista.length) {
+        iptuRes.innerHTML = '<div class="alerta">SQL não localizado automaticamente para este endereço/número. Se souber, informe o SQL manualmente e clique em "Buscar no IPTU 2026".</div>';
+        btn3.disabled = true;
+      } else if (lista.length === 1) {
+        sqlInp.value = lista[0].NUMERO_DO_CONTRIBUINTE || '';
+        iptuRes.innerHTML = `<div class="card"><div class="card-title">SQL localizado: ${sqlInp.value}</div><p class="passo">${lista[0].NOME_DO_LOGRADOURO}, ${lista[0].NUMERO_DO_IMOVEL} ${lista[0].COMPLEMENTO_DO_IMOVEL || ''}</p></div>`;
+        btn3.disabled = false;
+      } else {
+        iptuRes.innerHTML = '<div class="card"><div class="card-title">Mais de uma unidade encontrada. Escolha:</div>' +
+          lista.map(u => `<button type="button" class="sec" data-pick-sql="${u.NUMERO_DO_CONTRIBUINTE}">${u.NUMERO_DO_CONTRIBUINTE} — ${u.COMPLEMENTO_DO_IMOVEL || 'Sem complemento'}</button>`).join('') +
+          '</div>';
+        iptuRes.querySelectorAll('[data-pick-sql]').forEach(b => {
+          b.onclick = () => { sqlInp.value = b.dataset.pickSql; btn3.disabled = false; };
+        });
+      }
+    } catch (err) {
+      iptuRes.innerHTML = `<div class="erro-box">Erro ao buscar SQL: ${err.message}</div>`;
+      btn3.disabled = true;
+    }
+  }
+
+  document.querySelector('#f3 [name=numero]').addEventListener('blur', buscarPorEndereco);
+
+  document.getElementById('btn-busca-iptu').onclick = async () => {
+    if (!URL_SCRIPT) {
+      iptuRes.innerHTML = '<div class="alerta">Configure a <code>URL_SCRIPT</code> no <code>index.html</code> para consultar o IPTU 2026.</div>';
+      return;
+    }
+    const sqlVal = sqlInp.value.trim();
+    if (!sqlVal) return buscarPorEndereco();
+    iptuRes.innerHTML = '<p class="sub">Consultando SQL...</p>';
+    try {
+      const res = await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify({ acao: 'consultar_sql', sql: sqlVal }) });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.erro || 'Falha na consulta');
+      const r = data.resultado;
+      if (!r.encontrado) {
+        iptuRes.innerHTML = `<div class="alerta">SQL não encontrado (${r.erro || 'verifique o número'}).</div>`;
+        btn3.disabled = true;
+      } else {
+        iptuRes.innerHTML = `<div class="card"><div class="card-title">IPTU encontrado (SQL ${r.sql})</div><p class="passo">Uso: ${r.dados.TIPO_USO || 'Não informado'}<br>Área terreno: ${r.dados.AREA_DO_TERRENO || 'Não informado'} m² | Área construída: ${r.dados.AREA_CONSTRUIDA || 'Não informado'} m²</p></div>`;
+        btn3.disabled = false;
+      }
+    } catch (err) {
+      iptuRes.innerHTML = `<div class="erro-box">Erro ao consultar IPTU: ${err.message}</div>`;
+    }
+  };
+
+  async function checkCep() {
+    const clean = cepInput.value.replace(/\D/g, '');
+    if (clean.length !== 8) return;
+    cepMsg.innerHTML = '<p class="sub">Consultando CEP...</p>';
+    try {
+      const res = await fetch(`https://viacep.com.br/ws/${clean}/json/`);
+      const data = await res.json();
+      if (data.erro) {
+        cepMsg.innerHTML = '<div class="erro-box">CEP não encontrado. Verifique e tente novamente.</div>';
+        return;
+      }
+      state.imovel.cidade = data.localidade || '';
+      state.imovel.uf = data.uf || '';
+      if (data.localidade !== 'São Paulo' || data.uf !== 'SP') {
+        cepMsg.innerHTML = `<div class="erro-box">Este CEP pertence a <b>${data.localidade}/${data.uf}</b>. No momento, realizamos diligência apenas para imóveis na cidade de <b>São Paulo/SP</b>.</div>`;
+        btn3.disabled = true;
+        return;
+      }
+      btn3.disabled = false;
+      cepMsg.innerHTML = '';
+      if (data.logradouro) document.getElementById('endereco').value = data.logradouro;
+      if (data.bairro) document.getElementById('bairro').value = data.bairro;
+    } catch {
+      cepMsg.innerHTML = '<div class="alerta">Não foi possível consultar o CEP automaticamente. Preencha o endereço manualmente (somente São Paulo/SP).</div>';
+      btn3.disabled = false;
+    }
+  }
+
+  cepInput.addEventListener('blur', checkCep);
+
+  document.getElementById('f3').onsubmit = e => {
+    e.preventDefault();
+    if (state.imovel.cidade && (state.imovel.cidade !== 'São Paulo' || state.imovel.uf !== 'SP')) return;
+    const fd = Object.fromEntries(new FormData(e.target));
+    Object.assign(state.imovel, fd);
+    step = 2;
+    render();
+  };
+  backBtn(0);
+}
+
+// 4. Vendedor(es)
+function renderStep4() {
+  title('Quem está vendendo o imóvel?', 'Você pode adicionar mais de um vendedor, se houver coproprietários ou cônjuge.');
+  const list = document.createElement('div');
+  el.append(list);
+
+  function drawVendedores() {
+    list.innerHTML = '';
+    state.vendedores.forEach((v, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-head">
+          <span class="card-title">Vendedor ${idx + 1}</span>
+          ${state.vendedores.length > 1 ? `<button type="button" class="rm-btn" data-rm="${idx}">Remover</button>` : ''}
+        </div>
+        <select data-i="${idx}" data-k="tipo">
+          <option value="PF" ${v.tipo === 'PF' ? 'selected' : ''}>Pessoa Física</option>
+          <option value="PJ" ${v.tipo === 'PJ' ? 'selected' : ''}>Pessoa Jurídica</option>
+          <option value="NAO_SEI" ${v.tipo === 'NAO_SEI' ? 'selected' : ''}>Não sei</option>
+        </select>
+        ${v.tipo === 'NAO_SEI' ? `
+          <input type="text" placeholder="Nome completo" value="" disabled>
+          <input type="text" placeholder="CPF / CNPJ" value="" disabled>
+        ` : `
+          <input type="text" placeholder="${v.tipo === 'PJ' ? 'Razão Social' : 'Nome completo'}" value="${v.nome}" data-i="${idx}" data-k="nome">
+          <input type="text" placeholder="${v.tipo === 'PJ' ? 'CNPJ' : 'CPF'}" value="${v.doc}" data-i="${idx}" data-k="doc">
+          ${v.tipo === 'PF' ? `
+            <label style="font-size:.82rem;color:#cbd5e1;display:block;margin-bottom:4px">Data de nascimento</label>
+            <input type="date" value="${v.nascimento}" data-i="${idx}" data-k="nascimento">
+            <select data-i="${idx}" data-k="estadoCivil">
+              ${['Solteiro(a)', 'Casado(a)', 'Divorciado(a)', 'Viúvo(a)', 'União Estável'].map(ec => `<option value="${ec}" ${v.estadoCivil === ec ? 'selected' : ''}>${ec}</option>`).join('')}
+            </select>
+            <select data-i="${idx}" data-k="regimeBens">
+              ${['Não se aplica', 'Comunhão Parcial de Bens', 'Comunhão Universal de Bens', 'Separação Total de Bens', 'Participação Final nos Aquestos'].map(rb => `<option value="${rb}" ${v.regimeBens === rb ? 'selected' : ''}>${rb}</option>`).join('')}
+            </select>
+          ` : ''}
+        `}
+      `;
+      list.append(card);
+    });
+
+    list.querySelectorAll('input, select').forEach(inp => {
+      inp.onchange = e => {
+        const i = Number(e.target.dataset.i);
+        const k = e.target.dataset.k;
+        state.vendedores[i][k] = e.target.value;
+        if (k === 'tipo') drawVendedores();
+      };
+    });
+    list.querySelectorAll('[data-rm]').forEach(b => {
+      b.onclick = () => {
+        state.vendedores.splice(Number(b.dataset.rm), 1);
+        drawVendedores();
+      };
+    });
+  }
+
+  drawVendedores();
+  btn('+ Adicionar outro vendedor', () => {
+    state.vendedores.push({ tipo: 'PF', nome: '', doc: '', nascimento: '', estadoCivil: 'Solteiro(a)', regimeBens: 'Não se aplica' });
+    drawVendedores();
+  }, 'sec');
+
+  btn('Continuar', () => {
+    step = 3;
+    render();
+  }, 'cta');
+  backBtn(1);
+}
+
+// 5. Situação do imóvel
+function renderStep5() {
+  title('Situação atual do imóvel');
+  el.insertAdjacentHTML('beforeend', `
+    <form id="f5">
+      <label style="font-size:.9rem;display:block;margin-bottom:4px">Ocupação (Mora alguém?)</label>
+      <select name="moraAlguem" required>
+        <option value="">Selecione...</option>
+        ${['Não (desocupado)', 'Sim, o proprietário', 'Sim, inquilino', 'Sim, outro ocupante', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.moraAlguem === o ? 'selected' : ''}>${o}</option>`).join('')}
+      </select>
+
+      <label style="font-size:.9rem;display:block;margin-bottom:4px">Condomínio?</label>
+      <select name="haCondominio" required>
+        <option value="">Selecione...</option>
+        ${['Sim', 'Não', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.haCondominio === o ? 'selected' : ''}>${o}</option>`).join('')}
+      </select>
+
+      <label style="font-size:.9rem;display:block;margin-bottom:4px">Reforma / Ampliação?</label>
+      <select name="houveReforma" required>
+        <option value="">Selecione...</option>
+        ${['Não', 'Sim, averbada na matrícula', 'Sim, sem averbação', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.houveReforma === o ? 'selected' : ''}>${o}</option>`).join('')}
+      </select>
+
+      <div class="row2">
+        <div>
+          <label style="font-size:.9rem;display:block;margin-bottom:4px">Financiamento?</label>
+          <select name="financiamento" required>
+            <option value="">Selecione...</option>
+            ${['Não', 'Sim', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.financiamento === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label style="font-size:.9rem;display:block;margin-bottom:4px">Inventário?</label>
+          <select name="inventario" required>
+            <option value="">Selecione...</option>
+            ${['Não', 'Sim', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.inventario === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label style="font-size:.9rem;display:block;margin-bottom:4px">Divórcio?</label>
+          <select name="divorcio" required>
+            <option value="">Selecione...</option>
+            ${['Não', 'Sim', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.divorcio === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label style="font-size:.9rem;display:block;margin-bottom:4px">Estado de Conservação?</label>
+          <select name="conservacao" required>
+            <option value="">Selecione...</option>
+            ${['Bom', 'Ruim', 'Inabitável', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.conservacao === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <label style="font-size:.9rem;display:block;margin-bottom:4px">Área de Risco?</label>
+      <select name="areaRisco" required>
+        <option value="">Selecione...</option>
+        ${['Não', 'Sim', 'A avaliar', 'Não informado'].map(o => `<option value="${o}" ${state.situacao.areaRisco === o ? 'selected' : ''}>${o}</option>`).join('')}
+      </select>
+
+      <button type="submit" class="cta">Continuar</button>
+    </form>
+  `);
+  document.getElementById('f5').onsubmit = e => {
+    e.preventDefault();
+    Object.assign(state.situacao, Object.fromEntries(new FormData(e.target)));
+    step = 4;
+    render();
+  };
+  backBtn(2);
+}
+
+// 6. Matrícula atualizada + Carnê IPTU
+function renderStep6() {
+  title('Matrícula do imóvel e IPTU');
+  el.insertAdjacentHTML('beforeend', `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px">Possui a matrícula atualizada?</div>
+      <select id="mat-possui">
+        <option value="">Selecione...</option>
+        <option value="Sim" ${state.matricula.possui === 'Sim' ? 'selected' : ''}>Sim, tenho o PDF da matrícula</option>
+        <option value="Não" ${state.matricula.possui === 'Não' ? 'selected' : ''}>Não tenho a matrícula</option>
+      </select>
+      <div id="mat-detalhes"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px">Possui o Carnê ou Notificação do IPTU do ano atual?</div>
+      <select id="iptu-possui">
+        <option value="">Selecione...</option>
+        <option value="Sim" ${state.iptuPossui === 'Sim' ? 'selected' : ''}>Sim, tenho o PDF do carnê do IPTU</option>
+        <option value="Não" ${state.iptuPossui === 'Não' ? 'selected' : ''}>Não tenho o carnê do IPTU</option>
+      </select>
+      <div id="iptu-detalhes"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px">Possui o Contrato de Compra e Venda?</div>
+      <select id="ccv-possui">
+        <option value="">Selecione...</option>
+        <option value="Sim" ${state.ccvPossui === 'Sim' ? 'selected' : ''}>Sim, tenho o PDF do contrato</option>
+        <option value="Não" ${state.ccvPossui === 'Não' ? 'selected' : ''}>Não tenho o contrato</option>
+      </select>
+      <div id="ccv-detalhes"></div>
+    </div>
+
+    <button type="button" id="btn6" class="cta">Continuar</button>
+  `);
+
+  const matPossui = document.getElementById('mat-possui');
+  const matDet = document.getElementById('mat-detalhes');
+
+  function drawMat() {
+    const val = matPossui.value;
+    state.matricula.possui = val;
+    if (val === 'Sim') {
+      matDet.innerHTML = `
+        <label style="font-size:.85rem;color:#cbd5e1;display:block;margin:8px 0 4px">Data de emissão da matrícula</label>
+        <input type="date" id="mat-data" value="${state.matricula.dataEmissao}">
+        <div id="mat-aviso"></div>
+        <label style="font-size:.85rem;color:#cbd5e1;display:block;margin:8px 0 4px">Anexar PDF da matrícula (máx. 5 MB)</label>
+        <input type="file" id="mat-file" accept="application/pdf">
+        <div id="mat-file-st" class="passo" style="margin-top:6px">${state.matricula.arquivo ? 'Anexado: ' + state.matricula.arquivo.name : ''}</div>
+      `;
+      const dataInp = document.getElementById('mat-data');
+      const aviso = document.getElementById('mat-aviso');
+      function checkData() {
+        state.matricula.dataEmissao = dataInp.value;
+        if (!dataInp.value) { aviso.innerHTML = ''; return; }
+        const diffDays = Math.floor((Date.now() - new Date(dataInp.value + 'T00:00:00').getTime()) / 86400000);
+        if (diffDays > 30) {
+          state.matricula.desatualizada = true;
+          aviso.innerHTML = `<div class="alerta">Atenção: esta matrícula tem ${diffDays} dias (mais de 30 dias). Ela será marcada como <b>desatualizada</b> no relatório.</div>`;
+        } else {
+          state.matricula.desatualizada = false;
+          aviso.innerHTML = '';
+        }
+      }
+      dataInp.onchange = checkData;
+      checkData();
+
+      document.getElementById('mat-file').onchange = async e => {
+        try {
+          const f = await readPdfFile(e.target.files[0]);
+          state.matricula.arquivo = f;
+          document.getElementById('mat-file-st').textContent = f ? 'Anexado: ' + f.name : '';
+        } catch (err) {
+          alert(err.message);
+          e.target.value = '';
+        }
+      };
+    } else if (val === 'Não') {
+      state.matricula.arquivo = null;
+      state.matricula.dataEmissao = '';
+      state.matricula.desatualizada = false;
+      matDet.innerHTML = `<div class="alerta"><b>Aviso importante:</b> sem a matrícula atualizada, não é possível confirmar quem é o proprietário oficial nem se há penhoras ou ônus. O relatório seguirá com alerta e não poderá receber sinal verde.</div>`;
+    } else {
+      matDet.innerHTML = '';
+    }
+  }
+
+  matPossui.onchange = drawMat;
+  drawMat();
+
+  const iptuPossui = document.getElementById('iptu-possui');
+  const iptuDet = document.getElementById('iptu-detalhes');
+
+  function drawIptu() {
+    const val = iptuPossui.value;
+    state.iptuPossui = val;
+    if (val === 'Sim') {
+      iptuDet.innerHTML = `
+        <label style="font-size:.85rem;color:#cbd5e1;display:block;margin:8px 0 4px">Anexar PDF do carnê do IPTU (máx. 5 MB)</label>
+        <input type="file" id="iptu-file" accept="application/pdf">
+        <div id="iptu-status" class="passo" style="margin-top:6px">${state.iptuCarne ? 'Anexado: ' + state.iptuCarne.name : ''}</div>
+      `;
+      document.getElementById('iptu-file').onchange = async e => {
+        try {
+          const f = await readPdfFile(e.target.files[0]);
+          state.iptuCarne = f;
+          document.getElementById('iptu-status').textContent = f ? 'Anexado: ' + f.name : '';
+        } catch (err) {
+          alert(err.message);
+          e.target.value = '';
+        }
+      };
+    } else if (val === 'Não') {
+      state.iptuCarne = null;
+      iptuDet.innerHTML = `<div class="alerta"><b>Aviso importante:</b> sem o carnê do IPTU, dados complementares como contribuinte e valor venal não poderão ser confirmados pelo documento.</div>`;
+    } else {
+      iptuDet.innerHTML = '';
+    }
+  }
+  iptuPossui.onchange = drawIptu;
+  drawIptu();
+
+  const ccvPossui = document.getElementById('ccv-possui');
+  const ccvDet = document.getElementById('ccv-detalhes');
+
+  function drawCcv() {
+    const val = ccvPossui.value;
+    state.ccvPossui = val;
+    if (val === 'Sim') {
+      ccvDet.innerHTML = `
+        <label style="font-size:.85rem;color:#cbd5e1;display:block;margin:8px 0 4px">Anexar PDF do contrato (máx. 5 MB)</label>
+        <input type="file" id="contrato-file" accept="application/pdf">
+        <div id="contrato-status" class="passo" style="margin-top:6px">${state.contratoCompraVenda ? 'Anexado: ' + state.contratoCompraVenda.name : ''}</div>
+      `;
+      document.getElementById('contrato-file').onchange = async e => {
+        try {
+          const f = await readPdfFile(e.target.files[0]);
+          state.contratoCompraVenda = f;
+          document.getElementById('contrato-status').textContent = f ? 'Anexado: ' + f.name : '';
+        } catch (err) {
+          alert(err.message);
+          e.target.value = '';
+        }
+      };
+    } else if (val === 'Não') {
+      state.contratoCompraVenda = null;
+      ccvDet.innerHTML = `<div class="alerta"><b>Aviso importante:</b> sem o Contrato de Compra e Venda, não será possível cruzar os dados do vendedor do contrato com o proprietário registrado na matrícula.</div>`;
+    } else {
+      ccvDet.innerHTML = '';
+    }
+  }
+  ccvPossui.onchange = drawCcv;
+  drawCcv();
+
+  document.getElementById('btn6').onclick = () => {
+    if (!state.matricula.possui) return alert('Informe se possui a matrícula atualizada.');
+    if (state.matricula.possui === 'Sim' && (!state.matricula.dataEmissao || !state.matricula.arquivo)) {
+      return alert('Informe a data de emissão e anexe o PDF da matrícula.');
+    }
+    step = 5;
+    render();
+  };
+  backBtn(3);
+}
+
+// 7. Certidões
+function renderStep7() {
+  title('Possui certidões do proprietário?', 'Se você já tiver alguma certidão em PDF, pode anexar agora. Caso contrário, seguimos direto.');
+  if (state.possuiCertidoes === undefined) state.possuiCertidoes = '';
+
+  if (state.possuiCertidoes !== 'Sim') {
+    btn('Sim, quero anexar certidões', () => { state.possuiCertidoes = 'Sim'; render(); }, 'cta');
+    btn('Não tenho certidões', () => {
+      state.possuiCertidoes = 'Não';
+      CERTIDOES.forEach(c => { state.certidoes[c.id] = { status: 'nao_tenho', arquivo: null }; });
+      render();
+    }, 'sec');
+    if (state.possuiCertidoes === 'Não') {
+      el.insertAdjacentHTML('beforeend', `<div class="alerta" style="margin-top:8px"><b>Aviso importante:</b> sem as certidões do proprietário e do imóvel, não é possível verificar ações judiciais, dívidas fiscais ou protestos. O relatório seguirá com alerta e não poderá receber sinal verde.</div>`);
+      btn('Continuar', () => { step = 6; render(); }, 'cta');
+    }
+    backBtn(4);
+    return;
+  }
+
+  title('Certidões do vendedor e do imóvel', 'Anexe os PDFs que já tiver. Se faltar alguma, marque "Não tenho" — ela aparecerá como "Não verificado" no relatório.');
+  const box = document.createElement('div');
+  el.append(box);
+
+  CERTIDOES.forEach(c => {
+    if (c.id === 'condominio' && state.situacao.haCondominio === 'Não') return;
+    if (!state.certidoes[c.id]) state.certidoes[c.id] = { status: 'nao_tenho', arquivo: null };
+    const st = state.certidoes[c.id];
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-title">${c.nome}</span>
+        <span class="badge" id="bdg-${c.id}">${st.arquivo ? 'Anexado' : 'Não tenho'}</span>
+      </div>
+      ${c.url ? `<a class="link-oficial" href="${c.url}" target="_blank" rel="noopener noreferrer">Abrir site oficial ↗</a>` : ''}
+      <p class="passo">${c.passo}</p>
+      <div class="file-row">
+        <input type="file" id="file-${c.id}" accept="application/pdf">
+        <label class="chk" style="margin:0">
+          <input type="checkbox" id="nt-${c.id}" ${st.status === 'nao_tenho' && !st.arquivo ? 'checked' : ''}>
+          <span>Não tenho esta certidão agora</span>
+        </label>
+      </div>
+    `;
+    box.append(card);
+
+    const fileInp = card.querySelector(`#file-${c.id}`);
+    const chk = card.querySelector(`#nt-${c.id}`);
+    const bdg = card.querySelector(`#bdg-${c.id}`);
+
+    fileInp.onchange = async e => {
+      try {
+        const f = await readPdfFile(e.target.files[0]);
+        if (f) {
+          st.arquivo = f;
+          st.status = 'anexado';
+          chk.checked = false;
+          bdg.textContent = 'Anexado: ' + f.name;
+        }
+      } catch (err) {
+        alert(err.message);
+        e.target.value = '';
+      }
+    };
+
+    chk.onchange = () => {
+      if (chk.checked) {
+        st.arquivo = null;
+        st.status = 'nao_tenho';
+        fileInp.value = '';
+        bdg.textContent = 'Não tenho';
+      }
+    };
+  });
+
+  btn('Continuar', () => { step = 6; render(); }, 'cta');
+  backBtn(4);
+}
+
+// 8. Consentimento e Envio
+function renderStep8() {
+  title('Termos e autorização');
+  el.insertAdjacentHTML('beforeend', `
+    <form id="f8">
+      <label class="chk">
+        <input type="checkbox" id="c-lgpd" ${state.consentimento.lgpd ? 'checked' : ''} required>
+        <span>Autorizo o tratamento dos dados e documentos enviados para fins de análise imobiliária, nos termos da LGPD.</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="c-prop" ${state.consentimento.autorizacaoProprietario ? 'checked' : ''} required>
+        <span>Declaro possuir autorização do proprietário/vendedor para realizar esta consulta com os documentos informados.</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="c-lim" ${state.consentimento.aceiteLimitacoes ? 'checked' : ''} required>
+        <span>Estou ciente de que este relatório é informativo e <b>não substitui</b> a análise de advogado, engenheiro ou cartório.</span>
+      </label>
+      <button type="submit" id="btn-enviar" class="cta">Gerar relatório de diligência</button>
+    </form>
+  `);
+
+  document.getElementById('f8').onsubmit = async e => {
+    e.preventDefault();
+    state.consentimento.lgpd = document.getElementById('c-lgpd').checked;
+    state.consentimento.autorizacaoProprietario = document.getElementById('c-prop').checked;
+    state.consentimento.aceiteLimitacoes = document.getElementById('c-lim').checked;
+
+    if (!URL_SCRIPT) {
+      alert('Etapa 1 concluída! O front-end está pronto. Na Etapa 2 vamos conectar ao Google Apps Script.');
+      return;
+    }
+
+    const b = document.getElementById('btn-enviar');
+    b.disabled = true;
+    b.textContent = 'Gerando relatório...';
+    const msgs = [
+      'Consultando GeoSampa e camadas territoriais...',
+      'Verificando documentos e cruzando informações...',
+      'Montando seu relatório em PDF, aguarde...'
+    ];
+    let mi = 0;
+    const ld = document.createElement('div');
+    ld.className = 'loading-box';
+    ld.innerHTML = '<div class="spinner"></div><span id="ld-txt">' + msgs[0] + '</span>';
+    b.insertAdjacentElement('afterend', ld);
+    const timer = setInterval(() => {
+      mi = (mi + 1) % msgs.length;
+      const t = document.getElementById('ld-txt');
+      if (t) t.textContent = msgs[mi];
+    }, 3500);
+    try {
+      const res = await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify({ acao: 'analisar', dados: state }) });
+      const d = await res.json();
+      clearInterval(timer);
+      if (!d.ok) throw new Error(d.erro || 'Erro ao processar');
+      bar.value = 8;
+      title('Relatório pronto');
+      btn('Baixar relatório em PDF', () => {
+        const a = document.createElement('a');
+        a.href = 'data:application/pdf;base64,' + d.pdf;
+        a.download = 'relatorio-diligencia-imovel.pdf';
+        a.click();
+        title('Relatório baixado!', 'Como deseja prosseguir?');
+        const w = document.createElement('a');
+        w.href = 'https://wa.me/5511985653852?text=' + encodeURIComponent('Olá! Acabei de gerar o relatório de diligência do imóvel (' + (state.imovel.endereco || '') + ') e gostaria de falar com um especialista.');
+        w.target = '_blank';
+        w.rel = 'noopener noreferrer';
+        w.style.textDecoration = 'none';
+        const bw = document.createElement('button');
+        bw.type = 'button';
+        bw.className = 'cta';
+        bw.style.background = '#16a34a';
+        bw.style.borderColor = '#16a34a';
+        bw.textContent = 'Falar com o Especialista (WhatsApp)';
+        w.append(bw);
+        el.append(w);
+        btn('Encerrar o Atendimento', () => {
+          title('Obrigado pela visita!', 'Você já pode fechar o formulário.');
+        }, 'sec');
+      }, 'cta');
+    } catch (err) {
+      clearInterval(timer);
+      if (ld.parentNode) ld.remove();
+      b.disabled = false;
+      b.textContent = 'Tentar novamente';
+      alert('Erro: ' + err.message);
+    }
+  };
+  backBtn(6);
+}
+
+render();
+</script>
+</body>
+</html>

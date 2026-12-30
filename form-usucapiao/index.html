@@ -63,7 +63,7 @@ function mostra(){
 function segue(){hist.push(i);i++;mostra()}
 function contato(){
  titulo('Para onde vai a sua análise?');
- el.insertAdjacentHTML('beforeend','<form><input type="text" name="nome" placeholder="Nome" required><input type="tel" name="whats" placeholder="WhatsApp com DDD" required><input type="email" name="email" placeholder="E-mail" required><label><input type="checkbox" required> Autorizo o uso dos meus dados e o contato da Regulariza SP.</label><button class="cta">Gerar minha análise</button></form>');
+ el.insertAdjacentHTML('beforeend','<form><input type="text" name="nome" placeholder="Nome" required><input type="tel" name="whats" placeholder="WhatsApp com DDD" required><input type="email" name="email" placeholder="E-mail" required><label><input type="checkbox" required> Autorizo o uso dos meus dados e o contato pela Mérito — Regularização.</label><button class="cta">Gerar minha análise</button></form>');
  el.querySelector('form').onsubmit=async e=>{e.preventDefault();Object.assign(r,Object.fromEntries(new FormData(e.target)));
   if(r.origem!=='Separação') delete r.abandono;
   const b=e.target.querySelector('button');b.disabled=true;b.textContent='Analisando...';

@@ -1,0 +1,1900 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rota de Entregas">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f172a'/%3E%3Ccircle cx='96' cy='96' r='56' fill='%233b82f6'/%3E%3Cpath d='M70 98l18 18 36-40' stroke='%23fff' stroke-width='14' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Rota de Entregas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-weight: 400 !important;
+      text-shadow: none !important;
+      -webkit-text-stroke: 0 !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f1f5f9;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      background: linear-gradient(160deg, #0f172a 0%, #172554 55%, #312e81 100%) fixed;
+      padding: calc(82px + env(safe-area-inset-top)) 14px calc(124px + env(safe-area-inset-bottom));
+    }
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    button {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    button:hover, button:focus-visible {
+      outline: none;
+      color: #fff;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-sm { min-height: 44px; padding: 8px 10px; font-size: 13px; font-weight: 500; color: #94a3b8; }
+    .btn-cta {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #fff;
+      border-radius: 10px;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-weight: 500 !important;
+    }
+    .btn-cta:hover { filter: brightness(1.08); }
+    .btn-danger { color: #fca5a5; }
+    input[type=text], input[type=tel], select {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 8px;
+      padding: 0 10px;
+      min-height: 36px;
+      height: 36px;
+    }
+    input:focus-visible, select:focus-visible {
+      border-color: #3b82f6;
+      box-shadow: none;
+      outline: none;
+      background: rgba(255, 255, 255, .05);
+    }
+    input::placeholder { color: #94a3b8; font-size: 12.5px; }
+    select option { background: #0f172a; color: #e2e8f0; }
+
+    /* Topo compacto fixo de ponta a ponta */
+    .header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, .72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 8px;
+    }
+    .header-inner { max-width: 430px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .route-title-wrap { min-width: 0; flex: 1; }
+    .route-badge {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    #top-route-name {
+      font-size: 15px;
+      font-weight: 500 !important;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* Cartões compactos */
+    .panel {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 0;
+      padding: 8px 0;
+      margin-bottom: 8px;
+    }
+    .endpoint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+    }
+    .endpoint-row + .endpoint-row {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+    .endpoint-info { min-width: 0; flex: 1; }
+    .endpoint-label { font-size: 11px; color: #94a3b8; font-weight: 400; text-transform: uppercase; }
+    .endpoint-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Formulário único Adicionar parada */
+    .add-grid {
+      display: grid;
+      grid-template-columns: 1fr 90px;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .add-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: 6px;
+      align-items: center;
+    }
+    .addr-preview {
+      font-size: 11px;
+      color: #cbd5e1;
+      min-height: 16px;
+    }
+    .addr-preview.ok { color: #86efac; }
+    .addr-preview.warn { color: #fcd34d; }
+    .addr-preview.err { color: #fca5a5; }
+
+    /* Lista de paradas */
+    .list-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    .list-header h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .stop-card {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 0;
+      overflow: hidden;
+    }
+    .stop-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+    .stop-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      border: 0;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stop-card.is-proxima .stop-num {
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
+    }
+    .stop-main { min-width: 0; flex: 1; }
+    .stop-title {
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stop-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stop-eta { color: #94a3b8; font-size: 11px; }
+    .btn-check {
+      flex: 0 0 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 10px;
+      background: transparent;
+      border: 0;
+      color: #94a3b8;
+      font-size: 17px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-check.done {
+      background: transparent;
+      border: 0;
+      color: #4ade80;
+    }
+    .stop-expand {
+      display: none;
+      padding: 10px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(0, 0, 0, .18);
+    }
+    .stop-card.open .stop-expand { display: block; }
+    .expand-grid {
+      display: grid;
+      grid-template-columns: 1fr 90px;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .full { grid-column: 1 / -1; }
+    .expand-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .btn-waze {
+      background: #0ea5e9;
+      border-color: #0ea5e9;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 6px 11px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    details.done-group {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    details.done-group summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 4px 0;
+    }
+
+    /* Rodapé fixo */
+    .footer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, .72);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+    .footer-inner { max-width: 430px; margin: 0 auto; }
+    .footer-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .stale-warn {
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .footer-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .footer-btns .btn-cta { flex: 1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 500; }
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 10px;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, .04);
+    }
+    .saved-info { min-width: 0; flex: 1; }
+    .saved-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .saved-meta { font-size: 12px; color: #94a3b8; }
+    .error-msg {
+      background: rgba(239, 68, 68, .18);
+      border: 1px solid rgba(239, 68, 68, .45);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .ac-wrap { position: relative; }
+    .ac-input-row { position: relative; display: flex; align-items: center; }
+    .ac-input-row input { padding-right: 38px; }
+    .ac-clear {
+      position: absolute;
+      right: 6px;
+      min-height: 30px;
+      height: 30px;
+      width: 30px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .ac-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #101c3d;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    }
+    .ac-item {
+      padding: 10px 12px;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .ac-item:last-child { border-bottom: 0; }
+    .ac-item:hover, .ac-item:active { background: rgba(37, 99, 235, .28); }
+    .ac-empty { padding: 10px 12px; font-size: 13px; color: #94a3b8; }
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .profile-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #2563eb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .placar-line {
+      font-size: 11px;
+      color: #94a3b8;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @keyframes trophyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.08); }
+    }
+    .trophy-anim {
+      font-size: 56px;
+      display: inline-block;
+      animation: trophyBounce 1.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trophy-anim { animation: none; }
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="header-bar">
+    <div class="header-inner">
+      <div class="topbar">
+        <div class="route-title-wrap">
+          <div class="route-badge" id="top-route-badge">Rota atual</div>
+          <div class="route-name" id="top-route-name">Nova rota</div>
+        </div>
+        <div class="topbar-btns">
+          <button type="button" id="btn-perfil" class="profile-btn" title="Perfil e placar">
+            <span id="top-avatar-wrap" class="profile-avatar">👤</span>
+            <span id="top-perfil-nome">Perfil</span>
+          </button>
+          <button type="button" id="btn-open-saved" class="btn-sm">Rotas salvas (0)</button>
+          <button type="button" id="btn-nova" class="btn-sm">Nova</button>
+        </div>
+      </div>
+      <div id="placar-line" class="placar-line"></div>
+    </div>
+  </header>
+  <main>
+
+    <div class="panel">
+      <div class="endpoint-row">
+        <div class="endpoint-info">
+          <div class="endpoint-label">Partida</div>
+          <div class="endpoint-text" id="txt-partida">Não definida</div>
+        </div>
+        <button type="button" class="btn-sm" id="btn-edit-partida">Editar</button>
+      </div>
+      <div class="endpoint-row">
+        <div class="endpoint-info">
+          <div class="endpoint-label">Final</div>
+          <div class="endpoint-text" id="txt-final">Volta para partida</div>
+        </div>
+        <button type="button" class="btn-sm" id="btn-edit-final">Editar</button>
+      </div>
+    </div>
+
+    <div class="panel" id="add-panel">
+      <div id="add-toggle-bar" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:2px 0;">
+        <span style="font-size:13px;color:#93c5fd;">Adicionar parada</span>
+        <span id="add-toggle-badge" style="width:26px;height:26px;border-radius:8px;background:rgba(37,99,235,.22);border:1px solid rgba(37,99,235,.45);color:#93c5fd;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;">+</span>
+      </div>
+      <div id="add-form-body" style="display:none;margin-top:10px;">
+        <div class="ac-wrap">
+          <div class="ac-input-row">
+            <input type="text" id="add-nome" placeholder="Buscar local salvo ou nome da parada...">
+            <button type="button" id="add-nome-clear" class="ac-clear" title="Limpar">×</button>
+          </div>
+          <div id="add-ac-list" class="ac-list"></div>
+        </div>
+        <div class="add-grid">
+          <input type="tel" id="add-cep" placeholder="CEP (00000-000)" maxlength="9" inputmode="numeric">
+          <input type="text" id="add-num" placeholder="Nº">
+        </div>
+        <div id="add-manual-rua-wrap" style="display:none;margin-top:8px;">
+          <input type="text" id="add-rua" placeholder="Digite a rua manualmente">
+        </div>
+        <div class="add-actions">
+          <div id="add-preview" class="addr-preview">Digite o CEP ou escolha um local salvo.</div>
+          <button type="button" id="btn-add-parada" class="btn-sm btn-cta" style="font-size:12.5px;height:36px;min-height:36px;padding:0 10px;border-radius:8px;background:#2563eb;">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="error-box" class="error-msg" role="alert"></div>
+
+    <div class="list-header">
+      <h2 id="list-count">Paradas (0)</h2>
+      <input type="text" id="inp-search-list" placeholder="Buscar na lista..." style="height:36px;min-height:36px;padding:0 10px;border-radius:8px;">
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 8px;">
+      <span id="route-status-badge" style="font-size:12px;color:#94a3b8;font-weight:500;">Ordem original</span>
+      <button type="button" id="btn-toggle-ordem" class="btn-sm" style="display:none;min-height:44px;padding:4px 8px;font-size:12px;">Ver ordem original</button>
+    </div>
+
+    <div id="stops-list" class="stops-list"></div>
+
+    <details id="done-group" class="done-group" style="display:none">
+      <summary id="done-summary">Entregues (0)</summary>
+      <div id="done-list" class="stops-list" style="margin-top:8px;"></div>
+    </details>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="footer-inner">
+      <div id="footer-progress-wrap" style="display:none;margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e1;margin-bottom:4px;font-weight:600;white-space:nowrap;overflow:hidden;gap:6px;">
+          <span id="footer-prog-left" style="overflow:hidden;text-overflow:ellipsis;">0/0 · 0%</span>
+          <span id="footer-prog-right" style="flex-shrink:0;color:#86efac;"></span>
+        </div>
+        <div style="height:10px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;">
+          <div id="footer-prog-bar" style="height:100%;width:0%;background:#16a34a;border-radius:999px;transition:width .2s;"></div>
+        </div>
+      </div>
+      <div class="footer-status" style="margin-bottom:4px;">
+        <span id="footer-summary" style="font-size:12px;color:#94a3b8;">Pronto para otimizar</span>
+        <span id="footer-stale" class="stale-warn" style="display:none">Rota desatualizada, otimize novamente</span>
+      </div>
+      <div class="footer-btns">
+        <button type="button" id="btn-salvar-nova" class="btn-sm" style="min-height:44px;padding:6px 10px;">Salvar</button>
+        <button type="button" id="btn-atualizar" class="btn-sm" style="display:none;min-height:44px;padding:6px 10px;">Atualizar</button>
+        <button type="button" id="btn-otimizar" class="btn-cta" style="min-height:44px;">Otimizar rota</button>
+        <button type="button" id="btn-encerrar-footer" class="btn-cta" style="display:none;min-height:44px;background:#16a34a;border-color:#16a34a;">Encerrar rota</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Rotas Salvas -->
+  <div id="modal-saved" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Rotas salvas</h3>
+        <button type="button" id="btn-close-saved" class="btn-sm">Fechar</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input type="text" id="inp-search-saved" placeholder="Buscar rota salva..." style="min-height:38px;padding:6px 10px;font-size:14px;">
+        <button type="button" id="btn-exportar" class="btn-sm">Exportar</button>
+        <button type="button" id="btn-importar" class="btn-sm">Importar</button>
+        <input type="file" id="inp-importar" accept=".json,application/json" style="display:none">
+      </div>
+      <div id="saved-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal Editar Partida / Final -->
+  <div id="modal-endpoint" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-ep-title">Editar ponto</h3>
+        <button type="button" id="btn-close-ep" class="btn-sm">Fechar</button>
+      </div>
+      <div class="ac-wrap" style="margin-bottom:8px;">
+        <div class="ac-input-row">
+          <input type="text" id="ep-search-local" placeholder="Buscar local salvo (nome, rua, bairro, CEP)...">
+          <button type="button" id="ep-search-clear" class="ac-clear" title="Limpar">×</button>
+        </div>
+        <div id="ep-ac-list" class="ac-list"></div>
+      </div>
+      <div class="expand-grid">
+        <input type="text" id="ep-nome" class="full" placeholder="Nome do local (ex: Minha casa)">
+        <input type="tel" id="ep-cep" placeholder="CEP" maxlength="9" inputmode="numeric">
+        <input type="text" id="ep-num" placeholder="Nº">
+        <input type="text" id="ep-rua" class="full" placeholder="Rua / Logradouro">
+        <input type="text" id="ep-bairro" placeholder="Bairro">
+        <input type="text" id="ep-cidade" placeholder="Cidade - UF">
+        <input type="text" id="ep-coords" class="full" placeholder="Corrigir ponto (lat, lon) opcional">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btn-ep-save" class="btn-cta" style="flex:1;">Salvar ponto</button>
+        <button type="button" id="btn-ep-save-local" class="btn-sm">Salvar nos locais</button>
+        <button type="button" id="btn-ep-clear" class="btn-sm btn-danger" style="display:none">Voltar p/ partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Perfil -->
+  <div id="modal-perfil" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Meu Perfil</h3>
+        <button type="button" id="btn-close-perfil" class="btn-sm">Fechar</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div id="perfil-preview-wrap" class="profile-avatar" style="width:52px;height:52px;font-size:22px;">👤</div>
+        <div style="flex:1;">
+          <input type="text" id="inp-perfil-nome" placeholder="Seu nome ou apelido">
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:4px;">Foto opcional (salva só no aparelho)</label>
+        <input type="file" id="inp-perfil-foto" accept="image/*" style="font-size:13px;">
+      </div>
+      <div id="perfil-placar-box" style="font-size:13px;color:#cbd5e1;background:rgba(255,255,255,.04);padding:10px;border-radius:10px;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="btn-salvar-perfil" class="btn-cta" style="flex:1;">Salvar perfil</button>
+        <button type="button" id="btn-remover-foto" class="btn-sm btn-danger">Remover foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela de Comemoração -->
+  <canvas id="confetti-canvas"></canvas>
+  <div id="modal-comemoracao" class="modal-backdrop" style="z-index:65;">
+    <div class="modal-box" style="text-align:center;padding:22px 16px;">
+      <div class="trophy-anim">🏆</div>
+      <h3 id="comem-titulo" style="font-size:20px;margin:10px 0 6px;"></h3>
+      <p id="comem-sub" style="font-size:14px;color:#86efac;font-weight:700;margin:0 0 8px;"></p>
+      <p id="comem-frase" style="font-size:13px;color:#cbd5e1;margin:0 0 18px;"></p>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="btn-comem-ver" class="btn-sm" style="flex:1;">Ver rota</button>
+        <button type="button" id="btn-comem-nova" class="btn-cta" style="flex:1;">Nova rota</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbx0UH7y7ej_xv8L93QsMCKsvD9WNOqn6AvupRSjJFKx-iDJGzuESHXF259SPtEWC6jg/exec';
+    const MAX_PARADAS = 50;
+    const KEY_RASCUNHO = 'rota_entregas_rascunho';
+    const KEY_SALVOS = 'rota_entregas_salvos';
+    const KEY_LOCAIS = 'rota_entregas_locais';
+    const KEY_PERFIL = 'rota_entregas_perfil';
+    const KEY_PLACAR = 'rota_entregas_placar';
+
+    let state = {
+      partida: { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' },
+      final: { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' },
+      paradas: [],
+      statusTexto: 'Ordem original',
+      retornoResumo: null,
+      ultimoResumo: null
+    };
+    let rotaEditandoIdx = null;
+    let rotaDesatualizada = false;
+    let temAlteracaoNaoSalva = false;
+    let ultimoResumo = null;
+    let addDraft = { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' };
+
+    const limparCep = v => (v || '').replace(/\D/g, '').slice(0, 8);
+    const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const formatarCep = v => {
+      const d = limparCep(v);
+      return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+    };
+    function parseCoords(str) {
+      const m = String(str || '').trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);
+      if (!m) return null;
+      const lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+      if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+      return { lat, lon };
+    }
+    function formatarDuracao(seg) {
+      const mTot = Math.round(seg / 60), h = Math.floor(mTot / 60), m = mTot % 60;
+      return h > 0 ? `${h}h ${m}min` : `${m} min`;
+    }
+    function formatarEndereco(a) {
+      const p = [];
+      if (a.rua) p.push(a.num ? `${a.rua}, ${a.num}` : a.rua);
+      if (a.bairro) p.push(a.bairro);
+      if (a.cidade) p.push(a.cidade);
+      return p.join(' - ');
+    }
+    function listarSalvos() {
+      try { return JSON.parse(localStorage.getItem(KEY_SALVOS) || '[]'); } catch { return []; }
+    }
+    function listarLocais() {
+      try { return JSON.parse(localStorage.getItem(KEY_LOCAIS) || '[]'); } catch { return []; }
+    }
+    function salvarRascunho() {
+      try { localStorage.setItem(KEY_RASCUNHO, JSON.stringify(state)); } catch {}
+    }
+
+    let verOrdemOriginal = false;
+    let retornoResumo = null;
+
+    function atualizarStatusBadge() {
+      const el = document.getElementById('route-status-badge');
+      const btnTog = document.getElementById('btn-toggle-ordem');
+      if (!el) return;
+      const st = state.statusTexto || 'Ordem original';
+      const otimizada = st.startsWith('Rota otimizada');
+      const desat = st.startsWith('Desatualizada');
+      el.textContent = verOrdemOriginal ? 'Visualizando: Ordem original' : st;
+      if (otimizada && !verOrdemOriginal) {
+        el.style.color = '#4ade80';
+      } else if (desat) {
+        el.style.color = '#fbbf24';
+      } else {
+        el.style.color = '#94a3b8';
+      }
+      el.style.background = 'transparent';
+      el.style.border = '0';
+      if (btnTog) {
+        btnTog.style.display = (otimizada || desat) ? 'inline-block' : 'none';
+        btnTog.textContent = verOrdemOriginal ? 'Ver rota otimizada' : 'Ver ordem original';
+      }
+    }
+
+    document.getElementById('btn-toggle-ordem').onclick = () => {
+      verOrdemOriginal = !verOrdemOriginal;
+      atualizarStatusBadge();
+      renderizarLista();
+    };
+
+    function marcarDesatualizada() {
+      temAlteracaoNaoSalva = true;
+      if (ultimoResumo || (state.statusTexto && state.statusTexto.startsWith('Rota otimizada'))) {
+        rotaDesatualizada = true;
+        state.statusTexto = 'Desatualizada, otimize novamente';
+        atualizarStatusBadge();
+        document.getElementById('footer-stale').style.display = 'inline';
+      }
+    }
+
+    function atualizarTopo() {
+      const salvos = listarSalvos();
+      document.getElementById('btn-open-saved').textContent = `Rotas salvas (${salvos.length})`;
+      const nameEl = document.getElementById('top-route-name');
+      const badgeEl = document.getElementById('top-route-badge');
+      const btnUpd = document.getElementById('btn-atualizar');
+      if (rotaEditandoIdx !== null && salvos[rotaEditandoIdx]) {
+        badgeEl.textContent = 'Rota aberta';
+        nameEl.textContent = salvos[rotaEditandoIdx].nome;
+        btnUpd.style.display = 'inline-block';
+      } else {
+        badgeEl.textContent = 'Rota atual';
+        nameEl.textContent = 'Nova rota';
+        btnUpd.style.display = 'none';
+      }
+
+      const p = state.partida;
+      document.getElementById('txt-partida').textContent = p.rua
+        ? `${p.localNome ? p.localNome + ' — ' : ''}${p.rua}${p.num ? ', ' + p.num : ''}`
+        : 'Não definida';
+
+      const f = state.final;
+      document.getElementById('txt-final').textContent = f.rua
+        ? `${f.localNome ? f.localNome + ' — ' : ''}${f.rua}${f.num ? ', ' + f.num : ''}`
+        : 'Volta para partida';
+    }
+
+    function setupAutocomplete(inputEl, clearEl, listEl, onSelect) {
+      const fechar = () => { listEl.style.display = 'none'; };
+      const atualizar = () => {
+        const raw = inputEl.value;
+        clearEl.style.display = raw ? 'flex' : 'none';
+        const q = norm(raw);
+        if (q.length < 2) { fechar(); return; }
+        const matches = listarLocais().filter(l => {
+          const alvo = norm(`${l.nome || ''} ${l.rua || ''} ${l.bairro || ''} ${l.cep || ''}`);
+          return alvo.includes(q);
+        }).slice(0, 6);
+
+        listEl.innerHTML = '';
+        if (!matches.length) {
+          listEl.innerHTML = '<div class="ac-empty">Nenhum local encontrado</div>';
+        } else {
+          matches.forEach(l => {
+            const div = document.createElement('div');
+            div.className = 'ac-item';
+            const end = [l.rua, l.num].filter(Boolean).join(', ') || formatarEndereco(l);
+            div.textContent = l.nome ? `${l.nome} - ${end}` : end;
+            div.onclick = () => {
+              onSelect(l);
+              fechar();
+            };
+            listEl.appendChild(div);
+          });
+        }
+        listEl.style.display = 'block';
+      };
+
+      inputEl.addEventListener('input', atualizar);
+      clearEl.onclick = () => {
+        inputEl.value = '';
+        clearEl.style.display = 'none';
+        fechar();
+        inputEl.focus();
+      };
+      document.addEventListener('click', (e) => {
+        if (!inputEl.contains(e.target) && !listEl.contains(e.target)) fechar();
+      });
+    }
+
+    function renumerarPendentes() {
+      const entregues = state.paradas.filter(p => p.entregue);
+      const maxEnt = entregues.reduce((m, x) => Math.max(m, x.ordemOtimizada || 0), entregues.length);
+      const pendentes = state.paradas
+        .filter(p => !p.entregue)
+        .sort((a, b) => (a.ordemOtimizada || 999) - (b.ordemOtimizada || 999));
+      pendentes.forEach((p, idx) => { p.ordemOtimizada = maxEnt + idx + 1; });
+    }
+
+    function atualizarDatalistLocais() {}
+
+    function renderizarLista() {
+      const filtro = norm(document.getElementById('inp-search-list').value || '');
+      const listEl = document.getElementById('stops-list');
+      const doneGroup = document.getElementById('done-group');
+      const doneList = document.getElementById('done-list');
+      listEl.innerHTML = '';
+      doneList.innerHTML = '';
+
+      const pendentesBase = state.paradas.filter(p => !p.entregue);
+      const pendentes = verOrdemOriginal
+        ? [...pendentesBase].sort((a, b) => (a.ordemOriginal || a.ordemAnterior || 999) - (b.ordemOriginal || b.ordemAnterior || 999))
+        : [...pendentesBase].sort((a, b) => (a.ordemOtimizada || 999) - (b.ordemOtimizada || 999));
+      const entregues = state.paradas
+        .filter(p => p.entregue)
+        .sort((a, b) => (a.ordemOtimizada || 999) - (b.ordemOtimizada || 999));
+
+      const totalParadas = state.paradas.length;
+      document.getElementById('list-count').textContent = `Paradas (${pendentes.length})`;
+      document.getElementById('btn-otimizar').textContent = `Otimizar rota (${pendentes.length})`;
+
+      const progWrap = document.getElementById('footer-progress-wrap');
+      const btnOtEl = document.getElementById('btn-otimizar');
+      const btnEncEl = document.getElementById('btn-encerrar-footer');
+      const totResumo = state.ultimoResumo || ultimoResumo;
+      const kmTempoTxt = totResumo ? `${totResumo.kmTotal} km · ${totResumo.tempoTotal}` : '';
+      if (totalParadas > 0) {
+        const pct = Math.round((entregues.length / totalParadas) * 100);
+        progWrap.style.display = 'block';
+        document.getElementById('footer-prog-left').textContent = `${entregues.length} de ${totalParadas} · ${pct}%`;
+        document.getElementById('footer-prog-right').textContent = pendentes.length === 0 ? 'Concluída' : `Faltam ${pendentes.length}`;
+        document.getElementById('footer-prog-bar').style.width = `${pct}%`;
+        document.getElementById('footer-summary').style.display = 'none';
+      } else {
+        progWrap.style.display = 'none';
+        document.getElementById('footer-summary').style.display = 'inline';
+      }
+      if (pendentes.length === 0 && entregues.length > 0) {
+        btnOtEl.style.display = 'none';
+        btnEncEl.style.display = 'block';
+        btnEncEl.style.flex = '1';
+      } else {
+        btnOtEl.style.display = 'block';
+        btnEncEl.style.display = 'none';
+      }
+
+      const criarCard = (p, idxVisivel, isDone, isProxima) => {
+        const txtBusca = norm(`${p.localNome || ''} ${p.rua || ''} ${p.num || ''} ${p.bairro || ''} ${p.cidade || ''}`);
+        if (filtro && !txtBusca.includes(filtro)) return null;
+
+        const card = document.createElement('div');
+        card.className = 'stop-card' + (isProxima ? ' is-proxima' : '');
+        const titulo = p.localNome || p.rua || 'Sem endereço';
+        const proximaBadge = isProxima ? `<span style="font-size:11px;color:#60a5fa;margin-left:6px;">Próxima</span>` : '';
+        const aproxIcon = (!isDone && p.aproximada) ? ` <span title="Local aproximado" style="color:#fbbf24;font-size:11px;">⚠</span>` : '';
+        const numExibido = verOrdemOriginal ? (p.ordemOriginal || idxVisivel) : (p.ordemOtimizada || idxVisivel);
+        const numStyle = isDone ? 'flex:0 0 auto;min-width:32px;padding:0 6px;border-radius:12px;font-size:11px;background:rgba(22,163,74,.25);border:1px solid rgba(74,222,128,.45);color:#86efac;box-shadow:none;' : '';
+        const linhaRuaBairro = [(`${p.rua || ''}${p.num ? ', ' + p.num : ''}`).trim(), p.bairro].filter(Boolean).join(' · ') || 'Sem rua';
+        const mostrarMetrics = !verOrdemOriginal && state.statusTexto && state.statusTexto !== 'Ordem original';
+        let etaTxt = '';
+        if (!isDone && mostrarMetrics && p.legDur && p.legKm) {
+          etaTxt = `<div class="stop-eta" style="font-size:12px;margin-top:2px;">${p.legDur} · ${p.legKm} km</div>`;
+        }
+        const erroGeoTxt = p.erroGeo ? `<div style="font-size:11px;color:#fca5a5;margin-top:2px;">⚠ ${p.erroGeo}</div>` : '';
+        const expandInfo = [];
+        if (p.cidade) expandInfo.push(p.cidade);
+        if (mostrarMetrics && p.totDur && p.totKm) expandInfo.push(`Total acumulado: ${p.totDur} · ${p.totKm} km`);
+        if (p.aproximada) expandInfo.push('⚠ Local aproximado');
+
+        const coordsParsed = parseCoords(p.coords) || (p.lat && p.lon ? { lat: p.lat, lon: p.lon } : null);
+        const wazeHref = coordsParsed
+          ? `https://waze.com/ul?ll=${coordsParsed.lat},${coordsParsed.lon}&navigate=yes`
+          : `https://waze.com/ul?q=${encodeURIComponent(formatarEndereco(p))}&navigate=yes`;
+        const mapHref = coordsParsed
+          ? `https://www.openstreetmap.org/?mlat=${coordsParsed.lat}&mlon=${coordsParsed.lon}#map=17/${coordsParsed.lat}/${coordsParsed.lon}`
+          : '';
+
+        card.innerHTML = `
+          <div class="stop-row">
+            <div class="stop-num" style="${numStyle}">${isDone ? `${numExibido} ✓` : numExibido}</div>
+            <div class="stop-main">
+              <div class="stop-title">${titulo}${proximaBadge}${aproxIcon}</div>
+              ${isDone ? '' : `<div class="stop-sub">${linhaRuaBairro}</div>${etaTxt}${erroGeoTxt}`}
+            </div>
+            <button type="button" class="btn-check ${isDone ? 'done' : ''}" title="${isDone ? 'Desfazer entregue' : 'Marcar como entregue'}">✓</button>
+          </div>
+          <div class="stop-expand">
+            ${expandInfo.length ? `<div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">${expandInfo.join(' · ')}</div>` : ''}
+            <div class="expand-grid">
+              <input type="text" class="ex-nome full" value="${(p.localNome || '').replace(/"/g, '&quot;')}" placeholder="Nome do local">
+              <input type="tel" class="ex-cep" value="${formatarCep(p.cep)}" placeholder="CEP" maxlength="9" inputmode="numeric">
+              <input type="text" class="ex-num" value="${(p.num || '').replace(/"/g, '&quot;')}" placeholder="Nº">
+              <input type="text" class="ex-rua full" value="${(p.rua || '').replace(/"/g, '&quot;')}" placeholder="Rua">
+              <input type="text" class="ex-coords full" value="${(p.coords || '').replace(/"/g, '&quot;')}" placeholder="Corrigir ponto (lat, lon)">
+            </div>
+            <div class="expand-btns">
+              <a class="btn-waze" href="${wazeHref}" target="_blank" rel="noopener">Abrir no Waze</a>
+              ${mapHref ? `<a class="btn-sm" style="color:#93c5fd;text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:10px;display:inline-flex;align-items:center;" href="${mapHref}" target="_blank" rel="noopener">Mapa</a>` : ''}
+              <button type="button" class="btn-sm ex-salvar-edit">Salvar edição</button>
+              <button type="button" class="btn-sm btn-danger ex-remover">Remover</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.stop-row').onclick = () => card.classList.toggle('open');
+
+        card.querySelector('.btn-check').onclick = (e) => {
+          e.stopPropagation();
+          if (!p.id) p.id = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          p.entregue = !p.entregue;
+          if (p.entregue) registrarEntregaPlacar(p.id);
+          const todasEntregues = state.paradas.length > 0 && state.paradas.every(x => x.entregue);
+          if (todasEntregues && !state.comemoracaoExibida) {
+            state.comemoracaoExibida = true;
+            registrarRotaConcluidaPlacar();
+            salvarRascunho();
+            renderizarLista();
+            abrirComemoracao();
+            return;
+          }
+          salvarRascunho();
+          renderizarLista();
+        };
+
+        card.querySelector('.ex-salvar-edit').onclick = () => {
+          p.localNome = card.querySelector('.ex-nome').value.trim();
+          p.cep = limparCep(card.querySelector('.ex-cep').value);
+          p.num = card.querySelector('.ex-num').value.trim();
+          p.rua = card.querySelector('.ex-rua').value.trim();
+          p.coords = card.querySelector('.ex-coords').value.trim();
+          p.lat = null; p.lon = null;
+          salvarRascunho();
+          marcarDesatualizada();
+          renderizarLista();
+        };
+
+        card.querySelector('.ex-remover').onclick = () => {
+          const idx = state.paradas.indexOf(p);
+          if (idx > -1) state.paradas.splice(idx, 1);
+          renumerarPendentes();
+          salvarRascunho();
+          marcarDesatualizada();
+          renderizarLista();
+        };
+
+        return card;
+      };
+
+      pendentes.forEach((p, i) => {
+        const c = criarCard(p, i + 1, false, !verOrdemOriginal && i === 0);
+        if (c) listEl.appendChild(c);
+      });
+
+      if (!verOrdemOriginal && (state.retornoResumo || retornoResumo) && state.paradas.length) {
+        const rr = state.retornoResumo || retornoResumo;
+        const ret = document.createElement('div');
+        ret.className = 'stop-card';
+        ret.style.borderStyle = 'dashed';
+        ret.innerHTML = `
+          <div class="stop-row" style="cursor:default;">
+            <div class="stop-num" style="background:rgba(139,92,246,.28);border:1px solid rgba(167,139,250,.5);color:#ddd6fe;box-shadow:none;">F</div>
+            <div class="stop-main">
+              <div class="stop-title">${rr.titulo}</div>
+              <div class="stop-sub">${rr.sub}</div>
+              <div class="stop-eta" style="margin-top:2px;">${rr.legDur} · ${rr.legKm} km (Total: ${rr.totDur} · ${rr.totKm} km)</div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(ret);
+      }
+
+      if (pendentes.length === 0 && entregues.length > 0) {
+        const btnEnc = document.createElement('button');
+        btnEnc.type = 'button';
+        btnEnc.className = 'btn-cta';
+        btnEnc.style.marginTop = '8px';
+        btnEnc.textContent = 'Cheguei, encerrar rota';
+        btnEnc.onclick = () => {
+          temAlteracaoNaoSalva = false;
+          document.getElementById('btn-nova').click();
+        };
+        listEl.appendChild(btnEnc);
+      }
+
+      if (entregues.length) {
+        doneGroup.style.display = 'block';
+        document.getElementById('done-summary').textContent = `Entregues (${entregues.length})`;
+        entregues.forEach((p, i) => {
+          const c = criarCard(p, i + 1, true, false);
+          if (c) doneList.appendChild(c);
+        });
+      } else {
+        doneGroup.style.display = 'none';
+      }
+    }
+
+    // Formulário único Adicionar parada (recolhido por padrão)
+    const addToggleBar = document.getElementById('add-toggle-bar');
+    const addToggleBadge = document.getElementById('add-toggle-badge');
+    const addFormBody = document.getElementById('add-form-body');
+    const addNomeEl = document.getElementById('add-nome');
+
+    addToggleBar.onclick = () => {
+      const aberto = addFormBody.style.display === 'block';
+      addFormBody.style.display = aberto ? 'none' : 'block';
+      addToggleBadge.textContent = aberto ? '+' : '−';
+      if (!aberto) addNomeEl.focus();
+    };
+
+    const addCepEl = document.getElementById('add-cep');
+    const addNumEl = document.getElementById('add-num');
+    const addRuaEl = document.getElementById('add-rua');
+    const addRuaWrap = document.getElementById('add-manual-rua-wrap');
+    const addPreviewEl = document.getElementById('add-preview');
+    let ultimoCepAdd = '';
+
+    setupAutocomplete(addNomeEl, document.getElementById('add-nome-clear'), document.getElementById('add-ac-list'), (loc) => {
+      addDraft = { ...loc, localNome: loc.nome || '' };
+      addNomeEl.value = loc.nome || '';
+      addCepEl.value = formatarCep(loc.cep);
+      addNumEl.value = loc.num || '';
+      addRuaEl.value = loc.rua || '';
+      addRuaWrap.style.display = 'none';
+      addPreviewEl.textContent = formatarEndereco(addDraft);
+      addPreviewEl.className = 'addr-preview ok';
+    });
+
+    addNomeEl.addEventListener('input', () => {
+      addDraft.localNome = addNomeEl.value.trim();
+    });
+
+    addCepEl.addEventListener('input', async () => {
+      addCepEl.value = formatarCep(addCepEl.value);
+      const cep = limparCep(addCepEl.value);
+      if (cep.length < 8) {
+        ultimoCepAdd = '';
+        addPreviewEl.textContent = 'Digite o CEP ou escolha um local salvo.';
+        addPreviewEl.className = 'addr-preview';
+        return;
+      }
+      if (cep === ultimoCepAdd) return;
+      ultimoCepAdd = cep;
+      addPreviewEl.textContent = 'Buscando CEP...';
+      addPreviewEl.className = 'addr-preview';
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const d = await res.json();
+        if (d.erro) {
+          addRuaWrap.style.display = 'block';
+          addPreviewEl.textContent = 'CEP não encontrado. Digite a rua.';
+          addPreviewEl.className = 'addr-preview err';
+          return;
+        }
+        addDraft.cep = cep;
+        addDraft.bairro = d.bairro || '';
+        addDraft.cidade = d.localidade ? `${d.localidade} - ${d.uf || ''}`.trim() : '';
+        if (d.logradouro) {
+          addDraft.rua = d.logradouro;
+          addRuaEl.value = d.logradouro;
+          addRuaWrap.style.display = 'none';
+          addPreviewEl.textContent = `${d.logradouro} - ${addDraft.bairro} - ${addDraft.cidade}`;
+          addPreviewEl.className = 'addr-preview ok';
+          addNumEl.focus();
+        } else {
+          addDraft.rua = '';
+          addRuaWrap.style.display = 'block';
+          addPreviewEl.textContent = 'CEP sem rua específica. Digite a rua.';
+          addPreviewEl.className = 'addr-preview warn';
+          addRuaEl.focus();
+        }
+      } catch {
+        addRuaWrap.style.display = 'block';
+        addPreviewEl.textContent = 'Erro no CEP. Digite a rua.';
+        addPreviewEl.className = 'addr-preview err';
+      }
+    });
+
+    document.getElementById('btn-add-parada').onclick = () => {
+      if (state.paradas.length >= MAX_PARADAS) {
+        alert(`Limite de ${MAX_PARADAS} paradas atingido.`);
+        return;
+      }
+      const rua = addRuaWrap.style.display === 'block' ? addRuaEl.value.trim() : (addDraft.rua || addRuaEl.value.trim());
+      if (!rua) {
+        alert('Informe o CEP ou a rua da parada.');
+        return;
+      }
+      const maxOrig = state.paradas.reduce((m, x) => Math.max(m, x.ordemOriginal || 0), 0);
+      const maxEnt = state.paradas.filter(p => p.entregue).reduce((m, x) => Math.max(m, x.ordemOtimizada || 0), state.paradas.filter(p => p.entregue).length);
+      const maxPend = state.paradas.filter(p => !p.entregue).reduce((m, x) => Math.max(m, x.ordemOtimizada || 0), maxEnt);
+      state.paradas.push({
+        cep: limparCep(addCepEl.value),
+        num: addNumEl.value.trim(),
+        rua,
+        bairro: addDraft.bairro || '',
+        cidade: addDraft.cidade || '',
+        coords: addDraft.coords || '',
+        localNome: addNomeEl.value.trim() || addDraft.localNome || '',
+        entregue: false,
+        ordemOriginal: maxOrig + 1,
+        ordemOtimizada: maxPend + 1
+      });
+      addDraft = { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' };
+      addNomeEl.value = '';
+      addCepEl.value = '';
+      addNumEl.value = '';
+      addRuaEl.value = '';
+      addRuaWrap.style.display = 'none';
+      addPreviewEl.textContent = 'Parada adicionada! Digite o próximo CEP.';
+      addPreviewEl.className = 'addr-preview ok';
+      ultimoCepAdd = '';
+      salvarRascunho();
+      marcarDesatualizada();
+      renderizarLista();
+      addCepEl.focus();
+    };
+
+    document.getElementById('inp-search-list').addEventListener('input', renderizarLista);
+
+    // Modal Partida / Final
+    let epTarget = 'partida';
+    const modalEp = document.getElementById('modal-endpoint');
+    function abrirModalEp(tipo) {
+      epTarget = tipo;
+      const d = state[tipo];
+      document.getElementById('modal-ep-title').textContent = tipo === 'partida' ? 'Editar Partida' : 'Editar Ponto Final';
+      document.getElementById('btn-ep-clear').style.display = tipo === 'final' ? 'inline-block' : 'none';
+      document.getElementById('ep-nome').value = d.localNome || '';
+      document.getElementById('ep-cep').value = formatarCep(d.cep);
+      document.getElementById('ep-num').value = d.num || '';
+      document.getElementById('ep-rua').value = d.rua || '';
+      document.getElementById('ep-bairro').value = d.bairro || '';
+      document.getElementById('ep-cidade').value = d.cidade || '';
+      document.getElementById('ep-coords').value = d.coords || '';
+      document.getElementById('ep-search-local').value = '';
+      document.getElementById('ep-search-clear').style.display = 'none';
+      document.getElementById('ep-ac-list').style.display = 'none';
+      modalEp.classList.add('open');
+    }
+
+    setupAutocomplete(document.getElementById('ep-search-local'), document.getElementById('ep-search-clear'), document.getElementById('ep-ac-list'), (l) => {
+      document.getElementById('ep-search-local').value = l.nome || '';
+      document.getElementById('ep-nome').value = l.nome || '';
+      document.getElementById('ep-cep').value = formatarCep(l.cep);
+      document.getElementById('ep-num').value = l.num || '';
+      document.getElementById('ep-rua').value = l.rua || '';
+      document.getElementById('ep-bairro').value = l.bairro || '';
+      document.getElementById('ep-cidade').value = l.cidade || '';
+      document.getElementById('ep-coords').value = l.coords || '';
+    });
+
+    document.getElementById('ep-cep').addEventListener('input', async (e) => {
+      e.target.value = formatarCep(e.target.value);
+      const cep = limparCep(e.target.value);
+      if (cep.length === 8) {
+        try {
+          const d = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();
+          if (!d.erro) {
+            if (d.logradouro) document.getElementById('ep-rua').value = d.logradouro;
+            document.getElementById('ep-bairro').value = d.bairro || '';
+            document.getElementById('ep-cidade').value = d.localidade ? `${d.localidade} - ${d.uf || ''}`.trim() : '';
+          }
+        } catch {}
+      }
+    });
+
+    document.getElementById('btn-edit-partida').onclick = () => abrirModalEp('partida');
+    document.getElementById('btn-edit-final').onclick = () => abrirModalEp('final');
+    document.getElementById('btn-close-ep').onclick = () => modalEp.classList.remove('open');
+
+    document.getElementById('btn-ep-save').onclick = () => {
+      state[epTarget] = {
+        localNome: document.getElementById('ep-nome').value.trim(),
+        cep: limparCep(document.getElementById('ep-cep').value),
+        num: document.getElementById('ep-num').value.trim(),
+        rua: document.getElementById('ep-rua').value.trim(),
+        bairro: document.getElementById('ep-bairro').value.trim(),
+        cidade: document.getElementById('ep-cidade').value.trim(),
+        coords: document.getElementById('ep-coords').value.trim()
+      };
+      modalEp.classList.remove('open');
+      salvarRascunho();
+      marcarDesatualizada();
+      atualizarTopo();
+    };
+
+    document.getElementById('btn-ep-save-local').onclick = () => {
+      const rua = document.getElementById('ep-rua').value.trim();
+      const nome = document.getElementById('ep-nome').value.trim() || prompt('Nome obrigatório para o local:');
+      if (!rua || !nome || !nome.trim()) return;
+      const locais = listarLocais();
+      locais.unshift({
+        nome: nome.trim(),
+        cep: limparCep(document.getElementById('ep-cep').value),
+        num: document.getElementById('ep-num').value.trim(),
+        rua,
+        bairro: document.getElementById('ep-bairro').value.trim(),
+        cidade: document.getElementById('ep-cidade').value.trim(),
+        coords: document.getElementById('ep-coords').value.trim()
+      });
+      localStorage.setItem(KEY_LOCAIS, JSON.stringify(locais));
+      atualizarDatalistLocais();
+      alert(`Local "${nome.trim()}" salvo!`);
+    };
+
+    document.getElementById('btn-ep-clear').onclick = () => {
+      state.final = { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' };
+      modalEp.classList.remove('open');
+      salvarRascunho();
+      marcarDesatualizada();
+      atualizarTopo();
+    };
+
+    // Modal Rotas Salvas
+    const modalSaved = document.getElementById('modal-saved');
+    function renderizarSalvosModal() {
+      const salvos = listarSalvos();
+      const filtro = norm(document.getElementById('inp-search-saved').value || '');
+      const list = document.getElementById('saved-list');
+      list.innerHTML = '';
+      const filtrados = salvos.map((s, i) => ({ s, i })).filter(x => !filtro || norm(x.s.nome || '').includes(filtro));
+      if (!filtrados.length) {
+        list.innerHTML = '<div class="saved-meta" style="padding:10px 0;">Nenhuma rota encontrada.</div>';
+        return;
+      }
+      filtrados.forEach(({ s, i }) => {
+        const div = document.createElement('div');
+        div.className = 'saved-item';
+        div.innerHTML = `
+          <div class="saved-info">
+            <div class="saved-name">${s.nome || 'Sem nome'}</div>
+            <div class="saved-meta">${s.data || ''} · ${s.kmTotal || '-'} km · ${s.tempoTotal || '-'}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn-sm btn-abrir">Abrir</button>
+            <button type="button" class="btn-sm btn-ren">Ren.</button>
+            <button type="button" class="btn-sm btn-danger btn-del">Excl.</button>
+          </div>
+        `;
+        div.querySelector('.btn-abrir').onclick = () => {
+          if (!s.nome || !s.nome.trim()) {
+            const nn = prompt('Esta rota está sem nome. Digite um nome:');
+            if (!nn || !nn.trim()) return;
+            const atual = listarSalvos();
+            atual[i].nome = nn.trim();
+            localStorage.setItem(KEY_SALVOS, JSON.stringify(atual));
+          }
+          state = JSON.parse(JSON.stringify(s.estado || { partida: {}, final: {}, paradas: [], statusTexto: 'Ordem original', retornoResumo: null, ultimoResumo: null }));
+          if (!Array.isArray(state.paradas)) state.paradas = [];
+          if (!state.statusTexto) state.statusTexto = 'Ordem original';
+          retornoResumo = state.retornoResumo || null;
+          ultimoResumo = state.ultimoResumo || (s.kmTotal && s.tempoTotal ? { kmTotal: s.kmTotal, tempoTotal: s.tempoTotal } : null);
+          rotaEditandoIdx = i;
+          temAlteracaoNaoSalva = false;
+          rotaDesatualizada = state.statusTexto.startsWith('Desatualizada');
+          document.getElementById('footer-stale').style.display = rotaDesatualizada ? 'inline' : 'none';
+          document.getElementById('footer-summary').textContent = ultimoResumo ? `${ultimoResumo.kmTotal} km · ${ultimoResumo.tempoTotal}` : 'Pronto para otimizar';
+          salvarRascunho();
+          atualizarTopo();
+          atualizarStatusBadge();
+          renderizarLista();
+          modalSaved.classList.remove('open');
+        };
+        div.querySelector('.btn-ren').onclick = () => {
+          const nn = prompt('Novo nome da rota:', s.nome || '');
+          if (!nn || !nn.trim()) return;
+          const atual = listarSalvos();
+          atual[i].nome = nn.trim();
+          localStorage.setItem(KEY_SALVOS, JSON.stringify(atual));
+          atualizarTopo();
+          renderizarSalvosModal();
+        };
+        div.querySelector('.btn-del').onclick = () => {
+          if (!confirm(`Excluir "${s.nome}"?`)) return;
+          const atual = listarSalvos();
+          atual.splice(i, 1);
+          if (rotaEditandoIdx === i) rotaEditandoIdx = null;
+          localStorage.setItem(KEY_SALVOS, JSON.stringify(atual));
+          atualizarTopo();
+          renderizarSalvosModal();
+        };
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById('btn-open-saved').onclick = () => { renderizarSalvosModal(); modalSaved.classList.add('open'); };
+    document.getElementById('btn-close-saved').onclick = () => modalSaved.classList.remove('open');
+    document.getElementById('inp-search-saved').addEventListener('input', renderizarSalvosModal);
+
+    document.getElementById('btn-exportar').onclick = () => {
+      const dados = { rotas: listarSalvos(), locais: listarLocais(), exportadoEm: new Date().toISOString() };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
+      a.download = `rotas-entregas-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+    document.getElementById('btn-importar').onclick = () => document.getElementById('inp-importar').click();
+    document.getElementById('inp-importar').onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (Array.isArray(d.rotas)) localStorage.setItem(KEY_SALVOS, JSON.stringify([...d.rotas, ...listarSalvos()].slice(0, 50)));
+        if (Array.isArray(d.locais)) localStorage.setItem(KEY_LOCAIS, JSON.stringify([...d.locais, ...listarLocais()]));
+        atualizarTopo(); atualizarDatalistLocais(); renderizarSalvosModal();
+        alert('Importado com sucesso!');
+      } catch { alert('Arquivo inválido.'); }
+      e.target.value = '';
+    };
+
+    // Nova rota
+    document.getElementById('btn-nova').onclick = () => {
+      if (temAlteracaoNaoSalva && !confirm('Há alterações não salvas. Deseja limpar tudo e começar uma nova rota?')) return;
+      state = { partida: { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' }, final: { cep: '', num: '', rua: '', bairro: '', cidade: '', coords: '', localNome: '' }, paradas: [], statusTexto: 'Ordem original', retornoResumo: null, ultimoResumo: null };
+      rotaEditandoIdx = null;
+      temAlteracaoNaoSalva = false;
+      rotaDesatualizada = false;
+      ultimoResumo = null;
+      retornoResumo = null;
+      document.getElementById('footer-summary').textContent = 'Pronto para otimizar';
+      document.getElementById('footer-stale').style.display = 'none';
+      localStorage.removeItem(KEY_RASCUNHO);
+      atualizarTopo();
+      atualizarPerfilUI();
+      atualizarStatusBadge();
+      renderizarLista();
+    };
+
+    document.getElementById('btn-encerrar-footer').onclick = () => {
+      temAlteracaoNaoSalva = false;
+      document.getElementById('btn-nova').click();
+    };
+
+    // Salvar como nova / Atualizar
+    document.getElementById('btn-salvar-nova').onclick = () => {
+      const sug = `Rota ${new Date().toLocaleDateString('pt-BR')} (${state.paradas.length} paradas)`;
+      const nome = prompt('Nome obrigatório para a rota:', sug);
+      if (!nome || !nome.trim()) return;
+      const salvos = listarSalvos();
+      salvos.unshift({
+        nome: nome.trim(),
+        data: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+        kmTotal: ultimoResumo ? ultimoResumo.kmTotal : '-',
+        tempoTotal: ultimoResumo ? ultimoResumo.tempoTotal : '-',
+        estado: JSON.parse(JSON.stringify(state))
+      });
+      localStorage.setItem(KEY_SALVOS, JSON.stringify(salvos.slice(0, 50)));
+      rotaEditandoIdx = 0;
+      temAlteracaoNaoSalva = false;
+      atualizarTopo();
+    };
+
+    document.getElementById('btn-atualizar').onclick = () => {
+      if (rotaEditandoIdx === null) return;
+      const salvos = listarSalvos();
+      if (!salvos[rotaEditandoIdx]) return;
+      salvos[rotaEditandoIdx] = {
+        ...salvos[rotaEditandoIdx],
+        data: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+        kmTotal: ultimoResumo ? ultimoResumo.kmTotal : salvos[rotaEditandoIdx].kmTotal,
+        tempoTotal: ultimoResumo ? ultimoResumo.tempoTotal : salvos[rotaEditandoIdx].tempoTotal,
+        estado: JSON.parse(JSON.stringify(state))
+      };
+      localStorage.setItem(KEY_SALVOS, JSON.stringify(salvos));
+      temAlteracaoNaoSalva = false;
+      atualizarTopo();
+      alert(`Rota "${salvos[rotaEditandoIdx].nome}" atualizada!`);
+    };
+
+    // Geocodificação com fallback automático: Photon (exato -> rua+cidade) -> Nominatim (1 req/s) -> CEP
+    let ultimoNominatimTs = 0;
+    async function buscarNominatim(q) {
+      const agora = Date.now();
+      const espera = 1050 - (agora - ultimoNominatimTs);
+      if (espera > 0) await new Promise(r => setTimeout(r, espera));
+      ultimoNominatimTs = Date.now();
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=3&q=${encodeURIComponent(q)}`);
+      if (!res.ok) return [];
+      return await res.json();
+    }
+
+    async function geocodificarPhoton(addr) {
+      addr.erroGeo = '';
+      const manual = parseCoords(addr.coords);
+      if (manual) { addr.geoValidado = true; addr.aproximada = false; return { lat: manual.lat, lon: manual.lon }; }
+      if (addr.geoValidado && addr.lat && addr.lon) return { lat: addr.lat, lon: addr.lon };
+
+      const cidadeFull = addr.cidade || 'São Paulo - SP';
+      const cidadeNome = norm(cidadeFull.split(' - ')[0]);
+      const semPrefixo = s => norm(s).replace(/^(rua|r|avenida|av|praca|pca|alameda|al|travessa|tv|estrada|est|rodovia|rod)\.?\s+/i, '').trim();
+      const ruaNorm = semPrefixo(addr.rua || '');
+
+      const matchCidadePhoton = (f) => {
+        const p = f.properties || {};
+        const fCity = norm(p.city || p.town || p.municipality || p.county || p.state || '');
+        return !cidadeNome || fCity.includes(cidadeNome) || cidadeNome.includes(fCity);
+      };
+      const matchRuaPhoton = (f) => {
+        const p = f.properties || {};
+        const fStreet = semPrefixo(p.street || p.name || '');
+        return !ruaNorm || (fStreet && (fStreet.includes(ruaNorm) || ruaNorm.includes(fStreet)));
+      };
+
+      const buscarPh = async q => {
+        const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5`);
+        return r.ok ? ((await r.json()).features || []) : [];
+      };
+
+      // 1) Photon: endereço completo
+      const qExata = [addr.rua, addr.num, addr.bairro, cidadeFull, 'Brasil'].filter(Boolean).join(', ');
+      let feats = (await buscarPh(qExata)).filter(f => matchCidadePhoton(f) && matchRuaPhoton(f));
+      if (feats.length) {
+        const exato = addr.num ? feats.find(f => String(f.properties?.housenumber || '').toLowerCase() === addr.num.toLowerCase()) : null;
+        const esc = exato || feats[0];
+        addr.geoValidado = true;
+        addr.aproximada = !exato && !!addr.num;
+        return { lon: esc.geometry.coordinates[0], lat: esc.geometry.coordinates[1] };
+      }
+
+      // 2) Photon: rua + cidade
+      if (addr.rua) {
+        const qRuaCidade = [addr.rua, cidadeFull, 'Brasil'].filter(Boolean).join(', ');
+        feats = (await buscarPh(qRuaCidade)).filter(matchCidadePhoton);
+        if (feats.length) {
+          addr.geoValidado = true;
+          addr.aproximada = true;
+          return { lon: feats[0].geometry.coordinates[0], lat: feats[0].geometry.coordinates[1] };
+        }
+      }
+
+      // 3) Nominatim: rua + bairro + cidade (máx 1 req/s)
+      if (addr.rua) {
+        const qNom = [addr.rua, addr.bairro, cidadeFull, 'Brasil'].filter(Boolean).join(', ');
+        const nom = (await buscarNominatim(qNom)).filter(item => {
+          const disp = norm(item.display_name || '');
+          return !cidadeNome || disp.includes(cidadeNome);
+        });
+        if (nom.length) {
+          addr.geoValidado = true;
+          addr.aproximada = true;
+          return { lon: parseFloat(nom[0].lon), lat: parseFloat(nom[0].lat) };
+        }
+      }
+
+      // 4) Fallback pelo CEP
+      const cepLimpo = limparCep(addr.cep);
+      if (cepLimpo.length === 8) {
+        const qCep = `${formatarCep(cepLimpo)}, ${cidadeFull}, Brasil`;
+        const nomCep = (await buscarNominatim(qCep)).filter(item => !cidadeNome || norm(item.display_name || '').includes(cidadeNome));
+        if (nomCep.length) {
+          addr.geoValidado = true;
+          addr.aproximada = true;
+          return { lon: parseFloat(nomCep[0].lon), lat: parseFloat(nomCep[0].lat) };
+        }
+      }
+
+      addr.erroGeo = 'Endereço não encontrado. Cole lat, lon em Editar.';
+      throw new Error(`Endereço não encontrado (${addr.localNome || addr.rua}). Cole lat, lon em Editar.`);
+    }
+
+    document.getElementById('btn-otimizar').onclick = async () => {
+      const errBox = document.getElementById('error-box');
+      errBox.style.display = 'none';
+      const pendentesBase = state.paradas.filter(p => !p.entregue);
+      const pendentes = verOrdemOriginal
+        ? [...pendentesBase].sort((a, b) => (a.ordemOriginal || a.ordemAnterior || 999) - (b.ordemOriginal || b.ordemAnterior || 999))
+        : pendentesBase;
+      const entregues = state.paradas.filter(p => p.entregue);
+
+      if (!state.partida.rua) {
+        errBox.textContent = 'Defina o ponto de partida antes de otimizar.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (!pendentes.length) {
+        errBox.textContent = 'Adicione pelo menos uma parada não entregue.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btnOt = document.getElementById('btn-otimizar');
+      btnOt.disabled = true;
+      btnOt.textContent = 'Localizando...';
+
+      try {
+        pendentes.forEach((p, idx) => { if (!p.ordemOriginal) p.ordemOriginal = idx + 1; });
+        const origem = entregues.length ? entregues[entregues.length - 1] : state.partida;
+        const destino = state.final.rua ? state.final : state.partida;
+        const pontos = [origem, ...pendentes, destino];
+
+        const geos = [];
+        for (let i = 0; i < pontos.length; i++) {
+          if (i > 0 && !pontos[i].lat) await new Promise(r => setTimeout(r, 120));
+          const g = await geocodificarPhoton(pontos[i]).catch(e => {
+            throw new Error(`Falha ao localizar endereço (${pontos[i].localNome || pontos[i].rua}): ${e.message}`);
+          });
+          pontos[i].lat = g.lat;
+          pontos[i].lon = g.lon;
+          geos.push(g);
+        }
+
+        btnOt.textContent = 'Otimizando...';
+        const coords = geos.map(g => `${g.lon},${g.lat}`).join(';');
+        const tRes = await fetch(`https://router.project-osrm.org/table/v1/driving/${coords}?annotations=duration,distance`).catch(() => {
+          throw new Error('Falha de rede ao conectar no servidor OSRM. Tente novamente em alguns segundos.');
+        });
+        const tData = await tRes.json();
+        if (tData.code !== 'Ok' || !tData.durations) throw new Error('Erro no OSRM Table.');
+
+        const dur = tData.durations, dist = tData.distances, n = pontos.length;
+        const custo = ord => {
+          let t = 0, d = 0;
+          for (let k = 0; k < ord.length - 1; k++) {
+            t += dur[ord[k]][ord[k + 1]] ?? 1e9;
+            d += dist[ord[k]][ord[k + 1]] ?? 1e9;
+          }
+          return { t, d };
+        };
+
+        let melhorOrdem = null;
+        if (pendentes.length <= 8) {
+          const meio = Array.from({ length: n - 2 }, (_, i) => i + 1);
+          let bT = Infinity, bD = Infinity;
+          (function perm(arr, l) {
+            if (l === arr.length) {
+              const cand = [0, ...arr, n - 1];
+              const { t, d } = custo(cand);
+              if (t < bT || (t === bT && d < bD)) { bT = t; bD = d; melhorOrdem = cand.slice(); }
+              return;
+            }
+            for (let i = l; i < arr.length; i++) {
+              [arr[l], arr[i]] = [arr[i], arr[l]];
+              perm(arr, l + 1);
+              [arr[l], arr[i]] = [arr[i], arr[l]];
+            }
+          })(meio, 0);
+        } else {
+          let ord = Array.from({ length: n }, (_, i) => i);
+          try {
+            const tr = await (await fetch(`https://router.project-osrm.org/trip/v1/driving/${coords}?source=first&destination=last&roundtrip=false`)).json();
+            if (tr.code === 'Ok' && tr.waypoints) {
+              ord = tr.waypoints.map((w, oi) => ({ oi, ti: w.waypoint_index })).sort((a, b) => a.ti - b.ti).map(x => x.oi);
+            }
+          } catch {}
+          let mel = true, bT = custo(ord).t;
+          while (mel) {
+            mel = false;
+            for (let i = 1; i < n - 2; i++) {
+              for (let j = i + 1; j < n - 1; j++) {
+                const c2 = [...ord.slice(0, i), ...ord.slice(i, j + 1).reverse(), ...ord.slice(j + 1)];
+                const t2 = custo(c2).t;
+                if (t2 < bT - 0.1) { ord = c2; bT = t2; mel = true; continue; }
+                const cS = ord.slice(); [cS[i], cS[j]] = [cS[j], cS[i]];
+                const tS = custo(cS).t;
+                if (tS < bT - 0.1) { ord = cS; bT = tS; mel = true; }
+              }
+            }
+          }
+          melhorOrdem = ord;
+        }
+
+        let tAcc = 0, dAcc = 0;
+        const maxEntregueNum = entregues.reduce((m, x) => Math.max(m, x.ordemOtimizada || 0), entregues.length);
+        const pendentesReordenados = [];
+        for (let k = 1; k < melhorOrdem.length - 1; k++) {
+          const u = melhorOrdem[k - 1], v = melhorOrdem[k];
+          const lDur = dur[u][v] || 0;
+          const lDist = dist[u][v] || 0;
+          tAcc += lDur;
+          dAcc += lDist;
+          const p = pontos[v];
+          p.ordemOtimizada = maxEntregueNum + k;
+          p.legDur = formatarDuracao(lDur);
+          p.legKm = (lDist / 1000).toFixed(1).replace('.', ',');
+          p.totDur = formatarDuracao(tAcc);
+          p.totKm = (dAcc / 1000).toFixed(1).replace('.', ',');
+          pendentesReordenados.push(p);
+        }
+
+        const lastU = melhorOrdem[melhorOrdem.length - 2], lastV = melhorOrdem[melhorOrdem.length - 1];
+        const retDur = dur[lastU][lastV] || 0, retDist = dist[lastU][lastV] || 0;
+        tAcc += retDur; dAcc += retDist;
+        retornoResumo = {
+          titulo: state.final.rua ? `Ponto final — ${state.final.localNome || state.final.rua}` : `Volta para partida — ${state.partida.localNome || state.partida.rua}`,
+          sub: formatarEndereco(destino),
+          legDur: formatarDuracao(retDur),
+          legKm: (retDist / 1000).toFixed(1).replace('.', ','),
+          totDur: formatarDuracao(tAcc),
+          totKm: (dAcc / 1000).toFixed(1).replace('.', ',')
+        };
+        state.retornoResumo = retornoResumo;
+        verOrdemOriginal = false;
+
+        state.paradas = [...pendentesReordenados, ...entregues];
+        const { t: totT, d: totD } = custo(melhorOrdem);
+        const kmTotal = (totD / 1000).toFixed(1).replace('.', ',');
+        const tempoTotal = formatarDuracao(totT);
+        ultimoResumo = { kmTotal, tempoTotal };
+        state.ultimoResumo = ultimoResumo;
+        rotaDesatualizada = false;
+        const horaAgora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        state.statusTexto = `Rota otimizada às ${horaAgora}`;
+        document.getElementById('footer-stale').style.display = 'none';
+        document.getElementById('footer-summary').textContent = `${kmTotal} km · ${tempoTotal}`;
+        salvarRascunho();
+        atualizarStatusBadge();
+        renderizarLista();
+      } catch (err) {
+        errBox.textContent = err.message || 'Erro ao otimizar.';
+        errBox.style.display = 'block';
+      } finally {
+        btnOt.disabled = false;
+        btnOt.textContent = `Otimizar rota (${state.paradas.filter(p => !p.entregue).length})`;
+      }
+    };
+
+    // Perfil, Placar e Comemoração
+    function lerPerfil() {
+      try { return JSON.parse(localStorage.getItem(KEY_PERFIL) || '{}'); } catch { return {}; }
+    }
+    function lerPlacar() {
+      const hoje = new Date().toISOString().slice(0, 10);
+      try {
+        const p = JSON.parse(localStorage.getItem(KEY_PLACAR) || '{}');
+        if (p.dataHoje !== hoje) {
+          p.entregasHojeIds = [];
+          p.dataHoje = hoje;
+        }
+        if (!Array.isArray(p.entregasHojeIds)) p.entregasHojeIds = [];
+        if (!Array.isArray(p.rotasConcluidasIds)) p.rotasConcluidasIds = [];
+        if (!p.diasSeguidos) p.diasSeguidos = 0;
+        return p;
+      } catch {
+        return { dataHoje: hoje, entregasHojeIds: [], rotasConcluidasIds: [], diasSeguidos: 0, ultimoDia: '' };
+      }
+    }
+    function salvarPlacar(p) {
+      try { localStorage.setItem(KEY_PLACAR, JSON.stringify(p)); } catch {}
+    }
+    function registrarEntregaPlacar(stopId) {
+      const p = lerPlacar();
+      const hoje = p.dataHoje;
+      if (!p.entregasHojeIds.includes(stopId)) p.entregasHojeIds.push(stopId);
+      if (p.ultimoDia !== hoje) {
+        const ontem = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        p.diasSeguidos = (p.ultimoDia === ontem) ? (p.diasSeguidos + 1) : 1;
+        p.ultimoDia = hoje;
+      }
+      salvarPlacar(p);
+      atualizarPerfilUI();
+    }
+    function registrarRotaConcluidaPlacar() {
+      const p = lerPlacar();
+      if (!state.rotaId) state.rotaId = 'r_' + Date.now();
+      if (!p.rotasConcluidasIds.includes(state.rotaId)) p.rotasConcluidasIds.push(state.rotaId);
+      salvarPlacar(p);
+      atualizarPerfilUI();
+    }
+    function atualizarPerfilUI() {
+      const perf = lerPerfil();
+      const placar = lerPlacar();
+      const wrap = document.getElementById('top-avatar-wrap');
+      const nomeEl = document.getElementById('top-perfil-nome');
+      const placarEl = document.getElementById('placar-line');
+      if (perf.foto) {
+        wrap.innerHTML = `<img src="${perf.foto}" class="profile-avatar" alt="">`;
+      } else {
+        wrap.textContent = perf.nome ? perf.nome[0].toUpperCase() : '👤';
+      }
+      nomeEl.textContent = perf.nome || 'Perfil';
+      const diasTxt = placar.diasSeguidos === 1 ? '1 dia seguido' : `${placar.diasSeguidos} dias seguidos`;
+      placarEl.textContent = `Hoje: ${placar.entregasHojeIds.length} entregas · ${placar.rotasConcluidasIds.length} rotas concluídas · ${diasTxt}`;
+    }
+
+    const modalPerfil = document.getElementById('modal-perfil');
+    document.getElementById('btn-perfil').onclick = () => {
+      const perf = lerPerfil();
+      const placar = lerPlacar();
+      document.getElementById('inp-perfil-nome').value = perf.nome || '';
+      const prev = document.getElementById('perfil-preview-wrap');
+      prev.innerHTML = perf.foto ? `<img src="${perf.foto}" class="profile-avatar" style="width:52px;height:52px;">` : (perf.nome ? perf.nome[0].toUpperCase() : '👤');
+      document.getElementById('perfil-placar-box').textContent = `Entregas hoje: ${placar.entregasHojeIds.length} · Rotas concluídas: ${placar.rotasConcluidasIds.length} · Dias seguidos: ${placar.diasSeguidos}`;
+      modalPerfil.classList.add('open');
+    };
+    document.getElementById('btn-close-perfil').onclick = () => modalPerfil.classList.remove('open');
+
+    let fotoTemp = null;
+    document.getElementById('inp-perfil-foto').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 120; c.height = 120;
+        const ctx = c.getContext('2d');
+        const min = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 120, 120);
+        fotoTemp = c.toDataURL('image/jpeg', 0.75);
+        document.getElementById('perfil-preview-wrap').innerHTML = `<img src="${fotoTemp}" class="profile-avatar" style="width:52px;height:52px;">`;
+      };
+      img.src = URL.createObjectURL(f);
+    };
+    document.getElementById('btn-remover-foto').onclick = () => {
+      fotoTemp = '';
+      const perf = lerPerfil();
+      delete perf.foto;
+      localStorage.setItem(KEY_PERFIL, JSON.stringify(perf));
+      document.getElementById('perfil-preview-wrap').textContent = perf.nome ? perf.nome[0].toUpperCase() : '👤';
+      atualizarPerfilUI();
+    };
+    document.getElementById('btn-salvar-perfil').onclick = () => {
+      const perf = lerPerfil();
+      perf.nome = document.getElementById('inp-perfil-nome').value.trim();
+      if (fotoTemp) perf.foto = fotoTemp;
+      localStorage.setItem(KEY_PERFIL, JSON.stringify(perf));
+      fotoTemp = null;
+      modalPerfil.classList.remove('open');
+      atualizarPerfilUI();
+    };
+
+    const FRASES_INCENTIVO = [
+      'Cada entrega no prazo faz a diferença!',
+      'Mais um dia vencido com eficiência!',
+      'Rota limpa, cliente satisfeito!',
+      'Excelente ritmo de trabalho hoje!'
+    ];
+    let confettiTimer = null;
+    function soltarConfetes() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+      const cores = ['#2563eb', '#16a34a', '#eab308', '#ec4899', '#0ea5e9'];
+      const pecas = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 6,
+        vy: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        cor: cores[Math.floor(Math.random() * cores.length)]
+      }));
+      const fim = Date.now() + 3000;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pecas.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          ctx.fillStyle = p.cor;
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+        });
+        if (Date.now() < fim && canvas.style.display === 'block') {
+          confettiTimer = requestAnimationFrame(frame);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      frame();
+    }
+    function abrirComemoracao() {
+      const perf = lerPerfil();
+      const qtd = state.paradas.length;
+      const km = (state.ultimoResumo && state.ultimoResumo.kmTotal) || (ultimoResumo && ultimoResumo.kmTotal) || '0,0';
+      document.getElementById('comem-titulo').textContent = perf.nome
+        ? `Mandou bem, ${perf.nome}! Todas as ${qtd} entregas concluídas`
+        : `Parabéns pelo trabalho de hoje! Todas as ${qtd} entregas concluídas`;
+      document.getElementById('comem-sub').textContent = `${qtd} entregas · ${km} km planejados`;
+      document.getElementById('comem-frase').textContent = FRASES_INCENTIVO[Math.floor(Math.random() * FRASES_INCENTIVO.length)];
+      document.getElementById('modal-comemoracao').classList.add('open');
+      soltarConfetes();
+    }
+    function fecharComemoracao() {
+      document.getElementById('modal-comemoracao').classList.remove('open');
+      document.getElementById('confetti-canvas').style.display = 'none';
+      if (confettiTimer) cancelAnimationFrame(confettiTimer);
+    }
+    document.getElementById('btn-comem-ver').onclick = fecharComemoracao;
+    document.getElementById('btn-comem-nova').onclick = () => {
+      fecharComemoracao();
+      temAlteracaoNaoSalva = false;
+      document.getElementById('btn-nova').click();
+    };
+
+    // Inicialização sem apagar dados existentes
+    (function init() {
+      try {
+        const raw = localStorage.getItem(KEY_RASCUNHO);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.partida) state.partida = parsed.partida;
+          if (parsed && parsed.final) state.final = parsed.final;
+          if (parsed && Array.isArray(parsed.paradas)) {
+            state.paradas = parsed.paradas;
+            state.paradas.forEach((p, idx) => { if (!p.ordemOriginal) p.ordemOriginal = idx + 1; });
+            const maxEnt = state.paradas.filter(p => p.entregue).reduce((m, x) => Math.max(m, x.ordemOtimizada || 0), state.paradas.filter(p => p.entregue).length);
+            const precisaFix = state.paradas.some(p => !p.entregue && (!p.ordemOtimizada || p.ordemOtimizada <= maxEnt));
+            if (precisaFix) { renumerarPendentes(); salvarRascunho(); }
+          }
+          if (parsed && parsed.statusTexto) state.statusTexto = parsed.statusTexto;
+          if (parsed && parsed.retornoResumo) { state.retornoResumo = parsed.retornoResumo; retornoResumo = parsed.retornoResumo; }
+          if (parsed && parsed.ultimoResumo) {
+            state.ultimoResumo = parsed.ultimoResumo;
+            ultimoResumo = parsed.ultimoResumo;
+            document.getElementById('footer-summary').textContent = `${ultimoResumo.kmTotal} km · ${ultimoResumo.tempoTotal}`;
+          }
+        }
+      } catch {}
+      atualizarTopo();
+      atualizarPerfilUI();
+      atualizarStatusBadge();
+      atualizarDatalistLocais();
+      renderizarLista();
+      // Preenche bairro/cidade pelo CEP nas paradas antigas que não têm esses dados
+      (async () => {
+        let alterou = false;
+        for (const p of state.paradas) {
+          const cep = limparCep(p.cep);
+          if (cep.length === 8 && (!p.bairro || !p.cidade)) {
+            try {
+              const d = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();
+              if (!d.erro) {
+                if (!p.bairro && d.bairro) { p.bairro = d.bairro; alterou = true; }
+                if (!p.cidade && d.localidade) { p.cidade = `${d.localidade} - ${d.uf || ''}`.trim(); alterou = true; }
+              }
+            } catch {}
+          }
+        }
+        if (alterou) { salvarRascunho(); renderizarLista(); }
+      })();
+    })();
+  </script>
+</body>
+</html>
