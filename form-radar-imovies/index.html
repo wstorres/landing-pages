@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Radar de Imóveis | Leilões e Vendas da Caixa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0d2154, #101c3d 50%, #121828) fixed;
+      padding: 104px 16px 48px;
+      line-height: 1.45;
+    }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Cabeçalho fixo idêntico ao form-usucapiao */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(13, 27, 66, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      height: 58px;
+      width: 58px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+      box-shadow: 0 0 18px rgba(255, 255, 255, .45);
+      flex-shrink: 0;
+    }
+    .brand-name { font-size: 1.05rem; font-weight: 700; line-height: 1.2; color: #fff; }
+    .brand-sub {
+      display: block;
+      font-size: .75rem;
+      font-weight: 400;
+      color: #cbd5e1;
+      border-bottom: 2px solid #9C7A3C;
+      padding-bottom: 3px;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    h1 { font-size: 1.85rem; margin: 0 0 8px; }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; color: #e2e8f0; }
+    h3 { font-size: 1rem; margin: 0 0 8px; color: #fff; }
+    .muted { color: #cbd5e1; font-size: .9rem; }
+
+    /* Caixas e controles no padrão form-usucapiao */
+    .card {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    button, select, input[type=text], input[type=number] {
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    select option { background: #101c3d; color: #fff; }
+    button { cursor: pointer; transition: border-color .15s, background .15s; }
+    button:hover, button:focus-visible, select:focus-visible, input:focus-visible {
+      border-color: #2563eb;
+      outline: none;
+      background: rgba(37, 99, 235, .15);
+    }
+    input::placeholder { color: #aab6d3; font-weight: 400; }
+
+    .cta, .cta:hover { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: .84rem; border-radius: 9px; }
+    .btn-success, .btn-success:hover { background: #16a34a; border-color: #16a34a; }
+    .btn-ghost { background: transparent; border-color: rgba(255,255,255,.18); color: #cbd5e1; }
+
+    /* Zona de arrastar CSV */
+    .dropzone {
+      border: 2px dashed rgba(255, 255, 255, .28);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(255, 255, 255, .03);
+      transition: border-color .15s, background .15s;
+    }
+    .dropzone.dragover {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, .16);
+    }
+
+    /* Grids */
+    .grid-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: .78rem; color: #cbd5e1; font-weight: 600; }
+    .field input, .field select { width: 100%; }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Lista de imóveis */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .prop-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .prop-card.match-profile {
+      border-color: rgba(156, 122, 60, .65);
+    }
+    .prop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .score-badge {
+      flex-shrink: 0;
+      min-width: 54px;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .95rem;
+      background: rgba(37, 99, 235, .22);
+      border: 1px solid #2563eb;
+    }
+    .score-badge.high { background: rgba(22, 163, 74, .22); border-color: #16a34a; color: #86efac; }
+    .score-badge.mid { background: rgba(156, 122, 60, .25); border-color: #9C7A3C; color: #fde68a; }
+    .fav-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .fav-btn.is-fav {
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, .55);
+      background: rgba(239, 68, 68, .12);
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .price-main { font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .price-eval { font-size: .82rem; color: #aab6d3; }
+    .price-eval.has-discount { text-decoration: line-through; }
+    .discount-pill {
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, .22);
+      color: #86efac;
+      border: 1px solid rgba(22, 163, 74, .5);
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: .76rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .08);
+      color: #e2e8f0;
+    }
+    .why-score {
+      font-size: .8rem;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, .18);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 15, 36, .78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #101c3d;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .cities-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 8px;
+      background: rgba(0, 0, 0, .2);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+    .cities-checks label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .84rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 92px 12px 32px; }
+      .topbar { padding: 10px 14px; }
+      .logo { height: 44px; width: 44px; }
+      h1 { font-size: 1.45rem; }
+      .results-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="./logo-merito-branco.svg" alt="Mérito">
+      <div class="brand-name">
+        Radar de Imóveis
+        <span class="brand-sub">Leilões e Vendas da Caixa</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-sm" id="btn-toggle-perfil">Meu Perfil &amp; Pesos</button>
+      <button type="button" class="btn-sm" id="btn-export-json">Exportar JSON</button>
+      <button type="button" class="btn-sm" id="btn-import-json">Importar JSON</button>
+      <input type="file" id="input-json" accept=".json" class="hidden">
+    </div>
+  </header>
+
+  <main>
+    <!-- Painel de Importação CSV -->
+    <section class="card">
+      <div class="row-actions" style="margin-bottom: 10px;">
+        <div>
+          <h1>Importar listas da Caixa</h1>
+          <p class="muted" style="margin:0;">Arraste <code>Lista_imoveis_SP.csv</code> e <code>Lista_imoveis_MG.csv</code> (latin-1, separados por <code>;</code>).</p>
+        </div>
+        <div id="db-stats" class="muted">Carregando banco...</div>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <strong>Arraste os arquivos CSV aqui</strong> ou clique para selecionar
+        <div class="muted" style="margin-top:4px;">Os dados ficam salvos no seu navegador (IndexedDB).</div>
+        <input type="file" id="input-csv" accept=".csv" multiple class="hidden">
+      </div>
+      <div id="import-log" class="muted" style="margin-top:10px;"></div>
+      <div id="csv-status-box" class="muted" style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;"></div>
+    </section>
+
+    <!-- Painel Editável: Meu Perfil & Pesos -->
+    <section id="panel-perfil" class="card hidden">
+      <div class="row-actions" style="margin-bottom:12px;">
+        <h2>Meu Perfil &amp; Pesos da Nota (0–100)</h2>
+        <button type="button" class="btn-sm btn-ghost" id="btn-close-perfil">Fechar</button>
+      </div>
+      <div class="grid-filters">
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="cfg-cidades">Cidades preferidas (até 250 km de SP — Itapeva é somente MG)</label>
+          <input type="text" id="cfg-cidades">
+        </div>
+        <div class="field">
+          <label for="cfg-tipos">Tipos padrão (separados por vírgula)</label>
+          <input type="text" id="cfg-tipos">
+        </div>
+        <div class="field">
+          <label for="cfg-peso-cidade">Peso: Cidade preferida</label>
+          <input type="number" id="cfg-peso-cidade" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="cfg-peso-tipo">Peso: Casa / Tipo padrão</label>
+          <input type="number" id="cfg-peso-tipo" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="cfg-peso-terreno">Peso: Tamanho do terreno</label>
+          <input type="number" id="cfg-peso-terreno" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="cfg-peso-preco">Peso: Preço</label>
+          <input type="number" id="cfg-peso-preco" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="cfg-peso-desconto">Peso: Desconto</label>
+          <input type="number" id="cfg-peso-desconto" min="0" max="100">
+        </div>
+      </div>
+      <div class="row-actions">
+        <span class="muted">Os pesos são normalizados automaticamente para somar 100 pontos.</span>
+        <button type="button" class="cta btn-sm" id="btn-save-perfil">Salvar perfil e recalcular notas</button>
+      </div>
+    </section>
+
+    <!-- Painel de Filtros -->
+    <section class="card">
+      <div class="row-actions" style="margin-bottom:12px;">
+        <div class="flex-wrap">
+          <h2 style="margin:0;">Filtros de Busca</h2>
+          <button type="button" class="cta btn-sm" id="btn-meu-filtro">Meu Filtro</button>
+          <button type="button" class="btn-sm" id="btn-edit-meu-filtro">Editar Meu Filtro</button>
+        </div>
+        <div class="flex-wrap">
+          <select id="saved-filters-select" aria-label="Filtros salvos">
+            <option value="">Filtros salvos...</option>
+          </select>
+          <button type="button" class="btn-sm" id="btn-save-filter">Salvar filtro atual</button>
+          <button type="button" class="btn-sm btn-ghost" id="btn-del-filter">Excluir salvo</button>
+        </div>
+      </div>
+
+      <div class="grid-filters">
+        <div class="field">
+          <label for="f-uf">Estado (UF)</label>
+          <select id="f-uf"><option value="">Todos</option></select>
+        </div>
+        <div class="field">
+          <label for="f-cidade">Cidade</label>
+          <select id="f-cidade"><option value="">Todas</option></select>
+        </div>
+        <div class="field">
+          <label for="f-tipo">Tipo</label>
+          <select id="f-tipo">
+            <option value="">Todos</option>
+            <option value="__CASA_TERRENO__">Casa e Terreno</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-preco-max">Preço máximo (R$)</label>
+          <input type="number" id="f-preco-max" placeholder="Ex: 350000" min="0" step="1000">
+        </div>
+        <div class="field">
+          <label for="f-area-min">Área mín. terreno (m²)</label>
+          <input type="number" id="f-area-min" placeholder="Ex: 250" min="0" step="10">
+        </div>
+        <div class="field">
+          <label for="f-desc-min">Desconto mínimo (%)</label>
+          <input type="number" id="f-desc-min" placeholder="Ex: 20" min="0" max="100" step="1">
+        </div>
+        <div class="field">
+          <label for="f-modalidade">Modalidade</label>
+          <select id="f-modalidade"><option value="">Todas</option></select>
+        </div>
+        <div class="field">
+          <label for="f-financiamento">Financiamento</label>
+          <select id="f-financiamento">
+            <option value="">Todos</option>
+            <option value="sim">Aceita financiamento</option>
+            <option value="nao">Não aceita</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-texto">Busca livre (bairro/endereço)</label>
+          <input type="text" id="f-texto" placeholder="Ex: centro, chácara...">
+        </div>
+        <div class="field">
+          <label for="f-ordem">Ordenar por</label>
+          <select id="f-ordem">
+            <option value="nota">Maior nota (0–100)</option>
+            <option value="preco_asc">Menor preço</option>
+            <option value="desconto_desc">Maior desconto</option>
+            <option value="area_desc">Maior terreno</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-actions">
+        <div class="flex-wrap" style="gap:16px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;">
+            <input type="checkbox" id="f-apenas-perfil"> Apenas cidades do meu perfil
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;">
+            <input type="checkbox" id="f-apenas-favoritos"> Apenas favoritos
+          </label>
+        </div>
+        <div class="flex-wrap">
+          <button type="button" class="btn-sm btn-ghost" id="btn-clear-filters">Limpar filtros</button>
+          <button type="button" class="cta btn-sm" id="btn-apply-filters">Aplicar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados -->
+    <section>
+      <div class="row-actions" style="margin-bottom:12px;">
+        <h2 id="results-count" style="margin:0;">0 imóveis encontrados</h2>
+        <div class="flex-wrap" id="pagination"></div>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Editar Meu Filtro -->
+  <div id="modal-meu-filtro" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row-actions" style="margin-bottom:12px;">
+        <h2 style="margin:0;">Editar Meu Filtro</h2>
+        <button type="button" class="btn-sm btn-ghost" id="btn-mf-cancelar">Cancelar</button>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Cidades do Meu Filtro (marque/desmarque)</label>
+        <div id="mf-cidades" class="cities-checks"></div>
+      </div>
+      <div class="grid-filters">
+        <div class="field">
+          <label for="mf-tipo">Tipo</label>
+          <select id="mf-tipo">
+            <option value="__CASA_TERRENO__">Casa e Terreno</option>
+            <option value="">Todos</option>
+            <option value="Casa">Casa</option>
+            <option value="Terreno">Terreno</option>
+            <option value="Apartamento">Apartamento</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mf-preco-max">Preço máximo (R$)</label>
+          <input type="number" id="mf-preco-max" min="0" step="1000">
+        </div>
+        <div class="field">
+          <label for="mf-area-min">Área mín. terreno (m²)</label>
+          <input type="number" id="mf-area-min" min="0" step="10">
+        </div>
+        <div class="field">
+          <label for="mf-desc-min">Desconto mínimo (%)</label>
+          <input type="number" id="mf-desc-min" min="0" max="100" step="1">
+        </div>
+        <div class="field">
+          <label for="mf-modalidade">Modalidade</label>
+          <select id="mf-modalidade"><option value="">Todas</option></select>
+        </div>
+        <div class="field">
+          <label for="mf-financiamento">Financiamento</label>
+          <select id="mf-financiamento">
+            <option value="">Todos</option>
+            <option value="sim">Aceita financiamento</option>
+            <option value="nao">Não aceita</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-actions" style="margin-top:12px;">
+        <button type="button" class="btn-sm btn-ghost" id="btn-mf-restaurar">Restaurar padrão</button>
+        <button type="button" class="cta btn-sm" id="btn-mf-salvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'RadarImoveisDB';
+    const DB_VERSION = 1;
+    const PAGE_SIZE = 30;
+
+    const DEFAULT_CONFIG = {
+      cidades: [
+        'Extrema', 'Poços de Caldas', 'São Lourenço', 'Itajubá', 'Itapeva',
+        'Camanducaia', 'Caldas', 'Andradas', 'Toledo', 'Socorro', 'Serra Negra',
+        'Águas de Lindóia', 'Amparo', 'Bragança Paulista', 'Joanópolis', 'Atibaia'
+      ],
+      tipos: ['Casa', 'Terreno'],
+      pesos: { cidade: 30, tipo: 20, terreno: 20, preco: 15, desconto: 15 },
+      filtrosSalvos: [],
+      meuFiltro: {
+        cidades: null, // null = todas as cidades do perfil
+        tipo: '__CASA_TERRENO__',
+        precoMax: 300000,
+        areaMin: 0,
+        descMin: 0,
+        modalidade: '',
+        financiamento: ''
+      }
+    };
+
+    let db = null;
+    let allImoveis = [];
+    let config = structuredClone(DEFAULT_CONFIG);
+    let currentPage = 1;
+
+    // --- IndexedDB ---
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('imoveis')) {
+            d.createObjectStore('imoveis', { keyPath: 'numero' });
+          }
+          if (!d.objectStoreNames.contains('config')) {
+            d.createObjectStore('config', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbGetAll(store) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, 'readonly');
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPutMany(store, items) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, 'readwrite');
+        const os = tx.objectStore(store);
+        items.forEach(item => os.put(item));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function dbPut(store, item) {
+      return dbPutMany(store, [item]);
+    }
+
+    // --- Utilitários de texto e parsing ---
+    const norm = (s) => (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+    function parseBRNumber(str) {
+      if (!str) return 0;
+      const cleaned = str.toString().trim().replace(/[^\d.,-]/g, '');
+      if (!cleaned) return 0;
+      if (cleaned.includes(',')) {
+        return parseFloat(cleaned.replace(/\./g, '').replace(',', '.')) || 0;
+      }
+      return parseFloat(cleaned) || 0;
+    }
+
+    function fmtBRL(v) {
+      return (v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function extractFromDescricao(desc) {
+      const d = desc || '';
+      // Tipo: primeira palavra/expressão antes da vírgula
+      const rawTipo = d.split(',')[0].trim();
+      const tipo = rawTipo ? rawTipo.charAt(0).toUpperCase() + rawTipo.slice(1).toLowerCase() : 'Outro';
+
+      // Quartos
+      const qMatch = d.match(/(\d+)\s*quarto/i);
+      const quartos = qMatch ? parseInt(qMatch[1], 10) : 0;
+
+      // Área do terreno: número antes de "de área do terreno"
+      const tMatch = d.match(/([\d.,]+)\s*(?:m[²2]?\s*)?de\s+[áa]rea\s*(?:do\s*)?terreno/i)
+        || d.match(/[áa]rea\s*(?:do\s*)?terreno\s*[=:]\s*([\d.,]+)\s*m?/i);
+      const areaTerreno = tMatch ? parseBRNumber(tMatch[1]) : 0;
+
+      // Área construída / privativa / total
+      const cMatch = d.match(/[áa]rea\s*(?:privativa|constru[ií]da|total)\s*[=:]\s*([\d.,]+)\s*m/i);
+      const areaConstruida = cMatch ? parseBRNumber(cMatch[1]) : 0;
+
+      return { tipo, quartos, areaTerreno, areaConstruida };
+    }
+
+    function parseCaixaCSV(text) {
+      const lines = text.split(/\r?\n/);
+      let headerIdx = -1;
+      let dataGeracao = '';
+      for (let i = 0; i < Math.min(lines.length, 30); i++) {
+        const lNorm = norm(lines[i]);
+        if (!dataGeracao && lNorm.includes('data de geracao')) {
+          const m = lines[i].match(/(\d{2}\/\d{2}\/\d{4}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)/);
+          if (m) dataGeracao = m[1];
+        }
+        if (lNorm.startsWith('n° do imovel') || lNorm.startsWith('nº do imovel') || lNorm.startsWith('no do imovel')) {
+          headerIdx = i;
+          break;
+        }
+      }
+      if (headerIdx === -1) {
+        throw new Error('Cabeçalho "N° do imóvel" não encontrado no CSV.');
+      }
+
+      const items = [];
+      for (let i = headerIdx + 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const cols = line.split(';').map(c => c.replace(/^"|"$/g, '').trim());
+        if (cols.length < 10) continue;
+
+        const numero = cols[0];
+        if (!numero) continue;
+
+        const uf = (cols[1] || '').toUpperCase();
+        const cidade = cols[2] || '';
+        const bairro = cols[3] || '';
+        const endereco = cols[4] || '';
+        const preco = parseBRNumber(cols[5]);
+        const avaliacao = parseBRNumber(cols[6]);
+        const desconto = parseBRNumber(cols[7]);
+        // Alguns CSVs da Caixa têm financiamento antes ou depois da descrição; detectamos pelo padrão
+        const col8 = cols[8] || '';
+        const col9 = cols[9] || '';
+        const col10 = cols[10] || '';
+        const col11 = cols[11] || '';
+
+        let financiamento = '', descricao = '', modalidade = '', link = '';
+        if (cols.length >= 12) {
+          financiamento = col8;
+          descricao = col9;
+          modalidade = col10;
+          link = col11;
+        } else {
+          descricao = col8;
+          modalidade = col9;
+          link = col10;
+        }
+
+        const extra = extractFromDescricao(descricao);
+        items.push({
+          numero, uf, cidade, bairro, endereco,
+          preco, avaliacao, desconto,
+          financiamento, descricao, modalidade, link,
+          ...extra,
+          updatedAt: new Date().toISOString()
+        });
+      }
+      return { items, dataGeracao };
+    }
+
+    // --- Nota (0 a 100) ---
+    function isCidadePreferida(imovel) {
+      const cNorm = norm(imovel.cidade);
+      // Regra explícita: Itapeva é a de MG, não a de SP
+      if (cNorm === 'itapeva' && imovel.uf !== 'MG') return false;
+      return config.cidades.some(c => norm(c) === cNorm);
+    }
+
+    function calcularNota(imovel) {
+      const p = config.pesos;
+      const somaPesos = (p.cidade + p.tipo + p.terreno + p.preco + p.desconto) || 1;
+      const razoes = [];
+
+      // 1. Cidade preferida
+      const matchCidade = isCidadePreferida(imovel);
+      const ptsCidade = matchCidade ? p.cidade : 0;
+      if (matchCidade) razoes.push(`Cidade do perfil (+${Math.round((ptsCidade / somaPesos) * 100)})`);
+
+      // 2. Tipo padrão
+      const matchTipo = config.tipos.some(t => norm(t) === norm(imovel.tipo));
+      const ptsTipo = matchTipo ? p.tipo : 0;
+      if (matchTipo) razoes.push(`Tipo ${imovel.tipo} (+${Math.round((ptsTipo / somaPesos) * 100)})`);
+
+      // 3. Tamanho do terreno (mais pontos a partir de 300 m²)
+      const area = imovel.areaTerreno || 0;
+      let fatorTerreno = 0;
+      if (area >= 300) {
+        fatorTerreno = 0.7 + Math.min(0.3, ((area - 300) / 700) * 0.3);
+      } else if (area > 0) {
+        fatorTerreno = (area / 300) * 0.4;
+      }
+      const ptsTerreno = p.terreno * fatorTerreno;
+      if (area > 0) razoes.push(`Terreno ${area} m² (+${Math.round((ptsTerreno / somaPesos) * 100)})`);
+
+      // 4. Preço (menor preço = maior nota; referência R$ 100k a R$ 600k)
+      const preco = imovel.preco || 0;
+      let fatorPreco = 0;
+      if (preco > 0) {
+        fatorPreco = preco <= 150000 ? 1 : preco >= 600000 ? 0.1 : 1 - ((preco - 150000) / 450000) * 0.9;
+      }
+      const ptsPreco = p.preco * fatorPreco;
+      if (preco > 0) razoes.push(`Preço (+${Math.round((ptsPreco / somaPesos) * 100)})`);
+
+      // 5. Desconto (escala até 50%)
+      const desc = imovel.desconto || 0;
+      const fatorDesc = desc >= 50 ? 1 : desc > 0 ? desc / 50 : 0;
+      const ptsDesconto = p.desconto * fatorDesc;
+      if (desc > 0) razoes.push(`Desconto ${desc.toFixed(1)}% (+${Math.round((ptsDesconto / somaPesos) * 100)})`);
+
+      const nota = Math.round(((ptsCidade + ptsTipo + ptsTerreno + ptsPreco + ptsDesconto) / somaPesos) * 100);
+      return { nota, razoes };
+    }
+
+    // --- UI & Render ---
+    function populateFilterOptions() {
+      const ufs = [...new Set(allImoveis.map(i => i.uf).filter(Boolean))].sort();
+      const cidades = [...new Set(allImoveis.map(i => i.cidade).filter(Boolean))].sort();
+      const tipos = [...new Set(allImoveis.map(i => i.tipo).filter(Boolean))].sort();
+      const mods = [...new Set(allImoveis.map(i => i.modalidade).filter(Boolean))].sort();
+
+      const fill = (id, list, first) => {
+        const el = document.getElementById(id);
+        const cur = el.value;
+        el.innerHTML = `<option value="">${first}</option>` + list.map(v => `<option value="${v}">${v}</option>`).join('');
+        if (list.includes(cur)) el.value = cur;
+      };
+      fill('f-uf', ufs, 'Todos');
+      fill('f-cidade', cidades, 'Todas');
+      const tipoEl = document.getElementById('f-tipo');
+      const curTipo = tipoEl.value;
+      tipoEl.innerHTML = `<option value="">Todos</option><option value="__CASA_TERRENO__">Casa e Terreno</option>` +
+        tipos.map(v => `<option value="${v}">${v}</option>`).join('');
+      if (curTipo === '__CASA_TERRENO__' || tipos.includes(curTipo)) tipoEl.value = curTipo;
+      fill('f-modalidade', mods, 'Todas');
+    }
+
+    let meuFiltroAtivo = false;
+    const LS_FILTER_KEY = 'radar_filtros_atuais';
+
+    function saveCurrentFilters() {
+      localStorage.setItem(LS_FILTER_KEY, JSON.stringify({
+        meuFiltroAtivo,
+        estado: getFilterState()
+      }));
+    }
+
+    function getFilterState() {
+      return {
+        uf: document.getElementById('f-uf').value,
+        cidade: document.getElementById('f-cidade').value,
+        tipo: document.getElementById('f-tipo').value,
+        precoMax: parseFloat(document.getElementById('f-preco-max').value) || 0,
+        areaMin: parseFloat(document.getElementById('f-area-min').value) || 0,
+        descMin: parseFloat(document.getElementById('f-desc-min').value) || 0,
+        modalidade: document.getElementById('f-modalidade').value,
+        financiamento: document.getElementById('f-financiamento').value,
+        texto: norm(document.getElementById('f-texto').value),
+        apenasPerfil: document.getElementById('f-apenas-perfil').checked,
+        apenasFavoritos: document.getElementById('f-apenas-favoritos').checked,
+        ordem: document.getElementById('f-ordem').value
+      };
+    }
+
+    function applyFilterState(f) {
+      document.getElementById('f-uf').value = f.uf || '';
+      document.getElementById('f-cidade').value = f.cidade || '';
+      document.getElementById('f-tipo').value = f.tipo || '';
+      document.getElementById('f-preco-max').value = f.precoMax || '';
+      document.getElementById('f-area-min').value = f.areaMin || '';
+      document.getElementById('f-desc-min').value = f.descMin || '';
+      document.getElementById('f-modalidade').value = f.modalidade || '';
+      document.getElementById('f-financiamento').value = f.financiamento || '';
+      document.getElementById('f-texto').value = f.texto || '';
+      document.getElementById('f-apenas-perfil').checked = !!f.apenasPerfil;
+      document.getElementById('f-apenas-favoritos').checked = !!f.apenasFavoritos;
+      document.getElementById('f-ordem').value = f.ordem || 'nota';
+    }
+
+    function renderResults() {
+      const f = getFilterState();
+      let list = allImoveis.map(im => ({ im, score: calcularNota(im) }));
+
+      list = list.filter(({ im }) => {
+        if (f.apenasFavoritos) return !!im.favorito;
+        if (im.favorito) return true; // Favoritos nunca somem
+        if (f.uf && im.uf !== f.uf) return false;
+        if (f.cidade && im.cidade !== f.cidade) return false;
+        if (f.tipo === '__CASA_TERRENO__') {
+          if (!['Casa', 'Terreno'].includes(im.tipo)) return false;
+        } else if (f.tipo && im.tipo !== f.tipo) {
+          return false;
+        }
+        if (f.precoMax && im.preco > f.precoMax) return false;
+        if (f.areaMin && (im.areaTerreno || 0) < f.areaMin) return false;
+        if (f.descMin && (im.desconto || 0) < f.descMin) return false;
+        if (f.modalidade && im.modalidade !== f.modalidade) return false;
+        if (f.financiamento === 'sim' && !/sim|aceita/i.test(im.financiamento)) return false;
+        if (f.financiamento === 'nao' && /sim|aceita/i.test(im.financiamento)) return false;
+        if (f.apenasPerfil && !isCidadePreferida(im)) return false;
+        if (Array.isArray(f.cidadesCustom) && f.cidadesCustom.length) {
+          const cNorm = norm(im.cidade);
+          if (cNorm === 'itapeva' && im.uf !== 'MG') return false;
+          if (!f.cidadesCustom.some(c => norm(c) === cNorm)) return false;
+        }
+        if (f.texto) {
+          const hay = norm(`${im.cidade} ${im.bairro} ${im.endereco} ${im.descricao} ${im.numero}`);
+          if (!hay.includes(f.texto)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (f.ordem === 'preco_asc') return (a.im.preco || 9e12) - (b.im.preco || 9e12);
+        if (f.ordem === 'desconto_desc') return (b.im.desconto || 0) - (a.im.desconto || 0);
+        if (f.ordem === 'area_desc') return (b.im.areaTerreno || 0) - (a.im.areaTerreno || 0);
+        return b.score.nota - a.score.nota;
+      });
+
+      const total = list.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      document.getElementById('results-count').textContent = `${total} imóveis encontrados`;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = list.slice(start, start + PAGE_SIZE);
+
+      const grid = document.getElementById('results-grid');
+      if (!slice.length) {
+        grid.innerHTML = '<div class="card muted">Nenhum imóvel encontrado com os filtros atuais. Importe um CSV da Caixa ou ajuste os filtros.</div>';
+      } else {
+        grid.innerHTML = slice.map(({ im, score }) => {
+          const pref = isCidadePreferida(im);
+          const badgeCls = score.nota >= 70 ? 'high' : score.nota >= 45 ? 'mid' : '';
+          return `
+            <article class="prop-card ${pref ? 'match-profile' : ''}">
+              <div class="prop-top">
+                <div>
+                  <h3>${im.cidade} — ${im.uf}</h3>
+                  <div class="muted">${im.bairro || 'Bairro não informado'} • Nº ${im.numero}</div>
+                </div>
+                <div class="flex-wrap" style="gap:6px;flex-shrink:0;">
+                  <button type="button" class="fav-btn ${im.favorito ? 'is-fav' : ''}" data-fav="${im.numero}" title="${im.favorito ? 'Remover dos favoritos' : 'Favoritar'}">${im.favorito ? '♥' : '♡'}</button>
+                  <div class="score-badge ${badgeCls}" title="Nota de aderência ao seu perfil">${score.nota}/100</div>
+                </div>
+              </div>
+              <div class="price-row">
+                <span class="price-main">${fmtBRL(im.preco)}</span>
+                ${im.avaliacao ? `<span class="price-eval ${im.desconto > 0 ? 'has-discount' : ''}">${fmtBRL(im.avaliacao)}</span>` : ''}
+                ${im.desconto > 0 ? `<span class="discount-pill">-${im.desconto.toFixed(1)}%</span>` : ''}
+              </div>
+              <div class="tags">
+                <span class="tag">${im.tipo}</span>
+                ${im.quartos ? `<span class="tag">${im.quartos} quarto(s)</span>` : ''}
+                ${im.areaTerreno ? `<span class="tag">Terreno: ${im.areaTerreno} m²</span>` : ''}
+                ${im.modalidade ? `<span class="tag">${im.modalidade}</span>` : ''}
+                ${/leil[aã]o/i.test(im.modalidade || '') && im.preco > 300000 && im.preco <= 500000 ? `<span class="tag" style="background:rgba(156,122,60,.28);color:#fde68a;border:1px solid #9C7A3C;">pode caber no 2º leilão, conferir valor</span>` : ''}
+              </div>
+              <div class="muted" style="font-size:.82rem;">${im.endereco}</div>
+              <div class="why-score"><strong>Porquê da nota:</strong> ${score.razoes.join(' • ') || 'Sem critérios pontuados'}</div>
+              <div class="row-actions">
+                ${im.link ? `<a href="${im.link}" target="_blank" rel="noopener">Abrir na Caixa</a>` : '<span></span>'}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Paginação
+      const pag = document.getElementById('pagination');
+      pag.innerHTML = '';
+      if (totalPages > 1) {
+        const prev = document.createElement('button');
+        prev.className = 'btn-sm';
+        prev.textContent = 'Anterior';
+        prev.disabled = currentPage === 1;
+        prev.onclick = () => { currentPage--; renderResults(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+        const info = document.createElement('span');
+        info.className = 'muted';
+        info.textContent = `Página ${currentPage} de ${totalPages}`;
+
+        const next = document.createElement('button');
+        next.className = 'btn-sm';
+        next.textContent = 'Próxima';
+        next.disabled = currentPage === totalPages;
+        next.onclick = () => { currentPage++; renderResults(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+        pag.append(prev, info, next);
+      }
+    }
+
+    function updateStats() {
+      const byUF = allImoveis.reduce((acc, i) => {
+        acc[i.uf] = (acc[i.uf] || 0) + 1;
+        return acc;
+      }, {});
+      const parts = Object.entries(byUF).map(([uf, n]) => `${uf}: ${n}`).join(' | ');
+      document.getElementById('db-stats').textContent = `${allImoveis.length} imóveis salvos${parts ? ' (' + parts + ')' : ''}`;
+    }
+
+    function renderSavedFilters() {
+      const sel = document.getElementById('saved-filters-select');
+      sel.innerHTML = '<option value="">Filtros salvos...</option>' +
+        (config.filtrosSalvos || []).map((f, idx) => `<option value="${idx}">${f.nome}</option>`).join('');
+    }
+
+    function fillPerfilForm() {
+      document.getElementById('cfg-cidades').value = config.cidades.join(', ');
+      document.getElementById('cfg-tipos').value = config.tipos.join(', ');
+      document.getElementById('cfg-peso-cidade').value = config.pesos.cidade;
+      document.getElementById('cfg-peso-tipo').value = config.pesos.tipo;
+      document.getElementById('cfg-peso-terreno').value = config.pesos.terreno;
+      document.getElementById('cfg-peso-preco').value = config.pesos.preco;
+      document.getElementById('cfg-peso-desconto').value = config.pesos.desconto;
+    }
+
+    const LS_CSV_DATES_KEY = 'radar_csv_dates';
+
+    function getBrasiliaNow() {
+      const parts = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const get = (t) => parts.find(p => p.type === t)?.value || '00';
+      return {
+        dd: get('day'), mm: get('month'), yyyy: get('year'),
+        hour: parseInt(get('hour'), 10),
+        dateStr: `${get('day')}/${get('month')}/${get('year')}`
+      };
+    }
+
+    function parseBRDateToNum(str) {
+      const m = (str || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (!m) return 0;
+      return Number(`${m[3]}${m[2]}${m[1]}`);
+    }
+
+    function renderCsvStatus() {
+      const box = document.getElementById('csv-status-box');
+      if (!box) return;
+      let dates = {};
+      try { dates = JSON.parse(localStorage.getItem(LS_CSV_DATES_KEY) || '{}'); } catch {}
+
+      const br = getBrasiliaNow();
+      const todayNum = parseBRDateToNum(br.dateStr);
+      const ontem = new Date(Date.now() - 86400000);
+      const ontemStr = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(ontem);
+      const ontemNum = parseBRDateToNum(ontemStr);
+
+      const links = {
+        SP: 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_SP.csv',
+        MG: 'https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_MG.csv'
+      };
+
+      box.innerHTML = ['SP', 'MG'].map(uf => {
+        const info = dates[uf] || {};
+        const gen = info.dataGeracao || '';
+        const genNum = parseBRDateToNum(gen);
+        const isToday = genNum === todayNum;
+
+        const proxima = (br.hour < 22 && !isToday) ? 'Hoje às 22h (Brasília)' : 'Amanhã às 22h (Brasília)';
+        const latestAvailableNum = br.hour >= 22 ? todayNum : ontemNum;
+        const precisaAtualizar = genNum > 0 && genNum < latestAvailableNum;
+
+        return `
+          <div style="background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:.84rem;">
+            <div><strong>${uf}</strong> — Última atualização: <strong>${gen || 'Não importada'}</strong></div>
+            <div>Próxima renovação: ${proxima}</div>
+            ${precisaAtualizar ? `<div style="color:#fde68a;margin-top:4px;">⚠ Baixe a lista atualizada: <a href="${links[uf]}" target="_blank" rel="noopener">Lista_imoveis_${uf}.csv</a></div>` : `<div style="margin-top:4px;"><a href="${links[uf]}" target="_blank" rel="noopener">Link oficial ${uf}</a></div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Eventos de Importação CSV ---
+    async function handleFiles(files) {
+      const log = document.getElementById('import-log');
+      const byUF = {};
+      const errors = [];
+      let dates = {};
+      try { dates = JSON.parse(localStorage.getItem(LS_CSV_DATES_KEY) || '{}'); } catch {}
+
+      for (const file of files) {
+        try {
+          const text = await new Promise((res, rej) => {
+            const reader = new FileReader();
+            reader.onload = () => res(reader.result);
+            reader.onerror = () => rej(reader.error);
+            reader.readAsText(file, 'ISO-8859-1');
+          });
+          const { items, dataGeracao } = parseCaixaCSV(text);
+          const existingMap = new Map(allImoveis.map(x => [x.numero, x]));
+          items.forEach(p => {
+            const old = existingMap.get(p.numero);
+            if (old && old.favorito) p.favorito = true;
+          });
+          await dbPutMany('imoveis', items);
+          let mainUf = '';
+          items.forEach(p => {
+            const uf = p.uf || 'N/I';
+            if (!mainUf && (uf === 'SP' || uf === 'MG')) mainUf = uf;
+            byUF[uf] = (byUF[uf] || 0) + 1;
+          });
+          if (!mainUf) {
+            if (/sp/i.test(file.name)) mainUf = 'SP';
+            else if (/mg/i.test(file.name)) mainUf = 'MG';
+          }
+          if (mainUf && dataGeracao) {
+            dates[mainUf] = { dataGeracao };
+          }
+        } catch (err) {
+          errors.push(`${file.name}: erro (${err.message})`);
+        }
+      }
+      localStorage.setItem(LS_CSV_DATES_KEY, JSON.stringify(dates));
+      renderCsvStatus();
+      allImoveis = await dbGetAll('imoveis');
+      populateFilterOptions();
+      updateStats();
+      currentPage = 1;
+      renderResults();
+      const ufSummary = Object.entries(byUF).map(([uf, n]) => `${uf}: ${n} imóveis`).join(' | ');
+      log.textContent = [ufSummary ? `Lidos agora — ${ufSummary}` : '', ...errors].filter(Boolean).join(' • ');
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    const inputCsv = document.getElementById('input-csv');
+    dropzone.onclick = () => inputCsv.click();
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('dragover'); };
+    dropzone.ondragleave = () => dropzone.classList.remove('dragover');
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    };
+    inputCsv.onchange = () => { if (inputCsv.files.length) handleFiles(inputCsv.files); inputCsv.value = ''; };
+
+    // --- Eventos de Perfil & Pesos ---
+    document.getElementById('btn-toggle-perfil').onclick = () => {
+      document.getElementById('panel-perfil').classList.toggle('hidden');
+    };
+    document.getElementById('btn-close-perfil').onclick = () => {
+      document.getElementById('panel-perfil').classList.add('hidden');
+    };
+    document.getElementById('btn-save-perfil').onclick = async () => {
+      config.cidades = document.getElementById('cfg-cidades').value.split(',').map(s => s.trim()).filter(Boolean);
+      config.tipos = document.getElementById('cfg-tipos').value.split(',').map(s => s.trim()).filter(Boolean);
+      config.pesos = {
+        cidade: Number(document.getElementById('cfg-peso-cidade').value) || 0,
+        tipo: Number(document.getElementById('cfg-peso-tipo').value) || 0,
+        terreno: Number(document.getElementById('cfg-peso-terreno').value) || 0,
+        preco: Number(document.getElementById('cfg-peso-preco').value) || 0,
+        desconto: Number(document.getElementById('cfg-peso-desconto').value) || 0
+      };
+      await dbPut('config', { id: 'main', ...config });
+      renderResults();
+      document.getElementById('panel-perfil').classList.add('hidden');
+    };
+
+    // Favoritar / Desfavoritar card
+    document.getElementById('results-grid').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.fav-btn');
+      if (!btn) return;
+      const num = btn.getAttribute('data-fav');
+      const im = allImoveis.find(x => x.numero === num);
+      if (!im) return;
+      im.favorito = !im.favorito;
+      await dbPut('imoveis', im);
+      renderResults();
+    });
+
+    // --- Eventos de Filtros ---
+    document.getElementById('btn-meu-filtro').onclick = () => {
+      meuFiltroAtivo = false;
+      const mf = config.meuFiltro || DEFAULT_CONFIG.meuFiltro;
+      const estado = {
+        tipo: mf.tipo ?? '__CASA_TERRENO__',
+        precoMax: mf.precoMax ?? 300000,
+        areaMin: mf.areaMin || 0,
+        descMin: mf.descMin || 0,
+        modalidade: mf.modalidade || '',
+        financiamento: mf.financiamento || '',
+        apenasPerfil: !Array.isArray(mf.cidades) || mf.cidades.length === config.cidades.length,
+        cidadesCustom: Array.isArray(mf.cidades) ? mf.cidades : null,
+        ordem: 'nota'
+      };
+      applyFilterState(estado);
+      saveCurrentFilters();
+      currentPage = 1;
+      renderResults();
+    };
+
+    // Modal Editar Meu Filtro
+    function openMeuFiltroModal() {
+      const mf = config.meuFiltro || DEFAULT_CONFIG.meuFiltro;
+      const selected = new Set((mf.cidades || config.cidades).map(norm));
+      const box = document.getElementById('mf-cidades');
+      box.innerHTML = config.cidades.map(c => `
+        <label><input type="checkbox" value="${c}" ${selected.has(norm(c)) ? 'checked' : ''}> ${c}</label>
+      `).join('');
+
+      const mods = [...new Set(allImoveis.map(i => i.modalidade).filter(Boolean))].sort();
+      const modEl = document.getElementById('mf-modalidade');
+      modEl.innerHTML = '<option value="">Todas</option>' + mods.map(m => `<option value="${m}">${m}</option>`).join('');
+
+      document.getElementById('mf-tipo').value = mf.tipo ?? '__CASA_TERRENO__';
+      document.getElementById('mf-preco-max').value = mf.precoMax ?? 300000;
+      document.getElementById('mf-area-min').value = mf.areaMin || '';
+      document.getElementById('mf-desc-min').value = mf.descMin || '';
+      modEl.value = mf.modalidade || '';
+      document.getElementById('mf-financiamento').value = mf.financiamento || '';
+      document.getElementById('modal-meu-filtro').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-edit-meu-filtro').onclick = openMeuFiltroModal;
+    document.getElementById('btn-mf-cancelar').onclick = () => document.getElementById('modal-meu-filtro').classList.add('hidden');
+    document.getElementById('btn-mf-restaurar').onclick = async () => {
+      config.meuFiltro = structuredClone(DEFAULT_CONFIG.meuFiltro);
+      await dbPut('config', { id: 'main', ...config });
+      openMeuFiltroModal();
+    };
+    document.getElementById('btn-mf-salvar').onclick = async () => {
+      const checkedCities = [...document.querySelectorAll('#mf-cidades input:checked')].map(i => i.value);
+      config.meuFiltro = {
+        cidades: checkedCities.length === config.cidades.length ? null : checkedCities,
+        tipo: document.getElementById('mf-tipo').value,
+        precoMax: parseFloat(document.getElementById('mf-preco-max').value) || 0,
+        areaMin: parseFloat(document.getElementById('mf-area-min').value) || 0,
+        descMin: parseFloat(document.getElementById('mf-desc-min').value) || 0,
+        modalidade: document.getElementById('mf-modalidade').value,
+        financiamento: document.getElementById('mf-financiamento').value
+      };
+      await dbPut('config', { id: 'main', ...config });
+      document.getElementById('modal-meu-filtro').classList.add('hidden');
+      document.getElementById('btn-meu-filtro').click();
+    };
+    document.getElementById('btn-apply-filters').onclick = () => {
+      meuFiltroAtivo = false;
+      saveCurrentFilters();
+      currentPage = 1;
+      renderResults();
+    };
+    document.getElementById('btn-clear-filters').onclick = () => {
+      meuFiltroAtivo = false;
+      applyFilterState({});
+      localStorage.setItem(LS_FILTER_KEY, JSON.stringify({ meuFiltroAtivo: false, estado: {} }));
+      currentPage = 1;
+      renderResults();
+    };
+    ['f-uf', 'f-cidade', 'f-tipo', 'f-preco-max', 'f-area-min', 'f-desc-min', 'f-modalidade', 'f-financiamento', 'f-texto', 'f-ordem', 'f-apenas-perfil', 'f-apenas-favoritos'].forEach(id => {
+      document.getElementById(id).addEventListener('change', saveCurrentFilters);
+    });
+    document.getElementById('f-apenas-favoritos').addEventListener('change', () => {
+      currentPage = 1;
+      renderResults();
+    });
+    document.getElementById('btn-save-filter').onclick = async () => {
+      const nome = prompt('Nome para este filtro:');
+      if (!nome) return;
+      config.filtrosSalvos = config.filtrosSalvos || [];
+      config.filtrosSalvos.push({ nome: nome.trim(), estado: getFilterState() });
+      await dbPut('config', { id: 'main', ...config });
+      renderSavedFilters();
+    };
+    document.getElementById('saved-filters-select').onchange = (e) => {
+      const idx = e.target.value;
+      if (idx === '') return;
+      const item = config.filtrosSalvos[Number(idx)];
+      if (item) {
+        applyFilterState(item.estado);
+        currentPage = 1;
+        renderResults();
+      }
+    };
+    document.getElementById('btn-del-filter').onclick = async () => {
+      const sel = document.getElementById('saved-filters-select');
+      if (sel.value === '') return;
+      config.filtrosSalvos.splice(Number(sel.value), 1);
+      await dbPut('config', { id: 'main', ...config });
+      renderSavedFilters();
+    };
+
+    // --- Backup JSON ---
+    document.getElementById('btn-export-json').onclick = () => {
+      const payload = { exportedAt: new Date().toISOString(), config, imoveis: allImoveis };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `radar-imoveis-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+    document.getElementById('btn-import-json').onclick = () => document.getElementById('input-json').click();
+    document.getElementById('input-json').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (data.config) {
+          config = { ...DEFAULT_CONFIG, ...data.config };
+          await dbPut('config', { id: 'main', ...config });
+        }
+        if (Array.isArray(data.imoveis)) {
+          await dbPutMany('imoveis', data.imoveis);
+        }
+        allImoveis = await dbGetAll('imoveis');
+        fillPerfilForm();
+        renderSavedFilters();
+        populateFilterOptions();
+        updateStats();
+        renderResults();
+        alert('Backup JSON restaurado com sucesso!');
+      } catch (err) {
+        alert('Erro ao importar JSON: ' + err.message);
+      }
+      e.target.value = '';
+    };
+
+    // --- Inicialização ---
+    (async () => {
+      db = await openDB();
+      const savedCfg = (await dbGetAll('config')).find(c => c.id === 'main');
+      if (savedCfg) config = { ...DEFAULT_CONFIG, ...savedCfg };
+      allImoveis = await dbGetAll('imoveis');
+
+      // Corrige tipo e áreas dos imóveis já salvos
+      const toUpdate = [];
+      allImoveis.forEach(im => {
+        const extra = extractFromDescricao(im.descricao);
+        if (im.tipo !== extra.tipo || im.areaTerreno !== extra.areaTerreno || im.areaConstruida !== extra.areaConstruida) {
+          Object.assign(im, extra);
+          toUpdate.push(im);
+        }
+      });
+      if (toUpdate.length) await dbPutMany('imoveis', toUpdate);
+
+      fillPerfilForm();
+      renderSavedFilters();
+      populateFilterOptions();
+
+      // Restaura filtros salvos (na 1ª vez, "Apenas cidades do meu perfil" vem marcada)
+      const rawSaved = localStorage.getItem(LS_FILTER_KEY);
+      if (rawSaved) {
+        try {
+          const parsed = JSON.parse(rawSaved);
+          meuFiltroAtivo = !!parsed.meuFiltroAtivo;
+          applyFilterState(parsed.estado || {});
+        } catch {
+          applyFilterState({ apenasPerfil: true });
+        }
+      } else {
+        applyFilterState({ apenasPerfil: true });
+      }
+
+      renderCsvStatus();
+      updateStats();
+      renderResults();
+    })();
+  </script>
+</body>
+</html>
